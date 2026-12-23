@@ -6,9 +6,10 @@ authors:
   - family-names: Bruns
     email: vndz2rjydk@icloud.com
 version: 0.1.0
+doi: 10.5281/zenodo.25574347
 date-released: 2026-12-23
 license: MIT
-repository-code: "https://github.com/vndz2rjydk-lab/dcflow"
+repository-code: "https://github.com/vndz2rjydk-lab/dcflow_public"
 abstract: >-
   Numerical study of a drift-reset equation and its Yosida approximation as a
   piecewise deterministic Markov process (PDMP). Measures are represented as

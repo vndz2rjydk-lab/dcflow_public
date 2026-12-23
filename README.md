@@ -1,5 +1,7 @@
 # dcflow
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
+
 Numerical study of a **Yosida semigroup as a piecewise deterministic Markov process (PDMP)**.
 Measures are represented as **Dirac combs** in the space M(ℝ) (predual C₀(ℝ)) and evolved as a
 Lagrangian simulation. Convergence is measured with **RKHS distances (MMD)** and the
@@ -50,8 +52,8 @@ All paths are relative to `src/dcflow/` and the project root, respectively.
 Requires Python ≥ 3.10.
 
 ```bash
-git clone https://github.com/vndz2rjydk-lab/dcflow.git
-cd dcflow
+git clone https://github.com/vndz2rjydk-lab/dcflow_public.git
+cd dcflow_public
 pip install -e ".[dev]"                 # numpy, scipy, numba, matplotlib, pytest
 pip install -e ".[interactive,docs]"    # optional: plotly views, documentation
 ```
@@ -122,8 +124,9 @@ Questions, comments and ideas for applications are welcome.
 
 ## Citation
 
-If you use this software, please cite it. GitHub shows a "Cite this repository" button based on
-[`CITATION.cff`](CITATION.cff).
+If you use this software, please cite it via its DOI
+[10.5281/zenodo.25574347](https://doi.org/10.5281/zenodo.25574347) (archived on Zenodo). GitHub also
+shows a "Cite this repository" button based on [`CITATION.cff`](CITATION.cff).
 
 ## License
 
