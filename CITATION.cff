@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "dcflow: Ergodicity of a Yosida semigroup as a piecewise deterministic Markov process"
+type: software
+authors:
+  - family-names: Bruns
+    email: vndz2rjydk@icloud.com
+version: 0.1.0
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/vndz2rjydk-lab/dcflow"
+abstract: >-
+  Numerical study of a drift-reset equation and its Yosida approximation as a
+  piecewise deterministic Markov process (PDMP). Measures are represented as
+  Dirac combs and evolved as Lagrangian simulations; convergence to the
+  stationary measure is measured with RKHS distances (MMD) and the Wasserstein
+  metric W1. Includes 1D and planar (Riemann sphere) models, a variant with
+  diffusion, a damped quantum oscillator with reset, and a proton in a double
+  well, each checked against exact reference solutions. A potential use case
+  is the formation of power-law cosmic-ray spectra by Fermi acceleration with
+  particle escape (leaky-box model).
+keywords:
+  - cosmic rays
+  - Fermi acceleration
+  - piecewise deterministic Markov process
+  - Yosida approximation
+  - ergodicity
+  - Birkhoff ergodic theorem
+  - Wasserstein metric
+  - maximum mean discrepancy
+  - reproducing kernel Hilbert space
+  - Dirac comb

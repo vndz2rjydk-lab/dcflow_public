@@ -1,0 +1,130 @@
+# dcflow
+
+Numerical study of a **Yosida semigroup as a piecewise deterministic Markov process (PDMP)**.
+Measures are represented as **Dirac combs** in the space M(ℝ) (predual C₀(ℝ)) and evolved as a
+Lagrangian simulation. Convergence is measured with **RKHS distances (MMD)** and the
+**Wasserstein metric W₁**. The goal is to study **ergodicity** (Birkhoff).
+
+> The detailed documentation, the code comments and the docstrings are written in German.
+
+## Model
+
+The basic model is a drift-reset equation on (0, α₀]:
+
+```
+∂_t ρ = k ∂_α(α ρ) − λ ρ + λ δ(α − α₀)
+```
+
+A particle drifts towards 0 with velocity −kα and is reset to α₀ at rate λ. The stationary density
+ρ∞(α) = (λ/k) α₀^(−λ/k) α^(λ/k − 1), its moments, the autocorrelation e^(−(λ+k)τ) and the coupling
+rate are known in closed form and serve as references for every numerical result.
+
+### Potential use case: cosmic rays
+
+With the opposite sign (`sign = +1`) the same equation is a simple **Fermi acceleration** (leaky-box)
+model for cosmic rays: particles injected at energy E₀ gain energy at rate 1/τ_acc and escape at rate
+1/τ_esc = λ. The stationary spectrum is then a power law, N(E) ∝ E^(−(1 + τ_acc/τ_esc)), the mechanism
+usually invoked for the power-law spectra of cosmic rays. The variant with diffusion in ln E also
+covers stochastic (second-order) Fermi acceleration. The tools in this project (exact references,
+Lagrangian trajectories, W₁ and MMD convergence, ergodicity tests) can serve to study how such spectra
+form and how fast they relax. Here cosmic rays are only a motivation; the code does not compare to
+measured spectra.
+
+The project extends this model in several directions, each with exact references and acceptance
+criteria:
+
+| Model | Code | Experiment |
+|---|---|---|
+| 1D drift-reset (Euler and Lagrange view) | `model/generators.py`, `solvers/semigroup.py` | `experiments/ergodicity.py` |
+| Planar spiral on the Riemann sphere ℝ̂² ≅ S² | `model/planar.py` | `experiments/ergodicity_2d.py` |
+| Planar spiral with diffusion and Gaussian reset | `model/planar_diffusion.py` | `experiments/planar_diffusion.py` |
+| Diffusion in ln α and Schrödinger form | `model/log_diffusion.py`, `solvers/schroedinger.py` | `experiments/schroedinger.py` |
+| Yosida approximation exp(−tH_ν), 1D and planar | `solvers/yosida.py`, `solvers/yosida_planar.py` | `experiments/yosida.py`, `experiments/yosida_planar.py` |
+| Damped quantum oscillator with reset (Lindblad) | `model/quantum.py`, `solvers/lindblad.py` | `experiments/quantum.py` |
+| Proton in a double well | `model/proton.py`, `solvers/proton.py` | `experiments/proton.py` |
+
+All paths are relative to `src/dcflow/` and the project root, respectively.
+
+## Installation
+
+Requires Python ≥ 3.10.
+
+```bash
+git clone https://github.com/vndz2rjydk-lab/dcflow.git
+cd dcflow
+pip install -e ".[dev]"                 # numpy, scipy, numba, matplotlib, pytest
+pip install -e ".[interactive,docs]"    # optional: plotly views, documentation
+```
+
+Alternatively with conda: `conda env create -f environment.yml && conda activate pde`, then
+`pip install -e ".[dev]"`.
+
+## Usage
+
+```bash
+pytest -q                                # tests
+python experiments/ergodicity.py         # acceptance criteria 1–4 → results/
+```
+
+All experiments are run **from the project root** and write to `results/`. Random numbers come from
+fixed seeds and are reproducible per trajectory, so results do not depend on the number of worker
+processes.
+
+Minimal example:
+
+```python
+import numpy as np
+from dcflow.model.generators import DriftResetGenerator, stationary_measure, stationary_mean
+from dcflow.model.measures import DiracMeasure
+from dcflow.solvers.semigroup import SemiGroupEvolution
+from dcflow.solvers.trajectories import PDMPSimulator
+from dcflow.analysis.observables import Observables
+
+g = DriftResetGenerator(k=1.0, lam=0.5, alpha0=1.0)
+mu0 = DiracMeasure(np.array([1.0]), np.array([1.0]))          # δ_{α0}
+
+# Euler view: measure at time t and distance to μ∞
+mu_t = SemiGroupEvolution(g, n_nodes=256).evolve(mu0, t=5.0)
+print(Observables().wasserstein1(mu_t, stationary_measure(g)))
+
+# Lagrange view: ensemble mean against the exact value α0 λ/(λ+k)
+paths = PDMPSimulator(g, seed=0).ensemble_paths(1.0, [0.0, 20.0], n_traj=10_000)
+print(paths[:, -1].mean(), stationary_mean(g))
+```
+
+## Documentation
+
+The documentation (theory, architecture, experiments, tests and an API reference generated from the
+docstrings) is built with MkDocs:
+
+```bash
+pip install -e ".[docs]"
+mkdocs serve     # live preview at http://127.0.0.1:8000
+```
+
+## Project layout
+
+```text
+src/dcflow/
+├── model/       data types, generators, exact references (imports nothing outside model/)
+├── solvers/     solvers and trajectory simulators (import only model/)
+├── analysis/    observables, MMD, W₁, ergodicity statistics (never import solvers)
+└── viz/         plotting helpers
+experiments/     scripts that combine everything → results/
+tests/           pytest
+docs/            MkDocs documentation
+```
+
+## Contact
+
+Dr. Bruns, [vndz2rjydk@icloud.com](mailto:vndz2rjydk@icloud.com).
+Questions, comments and ideas for applications are welcome.
+
+## Citation
+
+If you use this software, please cite it. GitHub shows a "Cite this repository" button based on
+[`CITATION.cff`](CITATION.cff).
+
+## License
+
+[MIT](LICENSE) © 2026 Dr. Bruns

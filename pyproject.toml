@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dcflow"
+version = "0.1.0"
+description = "Ergodicity of a Yosida semigroup as a piecewise deterministic Markov process"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Bruns", email = "vndz2rjydk@icloud.com" }]
+keywords = ["PDMP", "Yosida approximation", "ergodicity", "Wasserstein", "MMD", "cosmic rays",
+            "Fermi acceleration"]
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "numba", "matplotlib"]
+
+[project.optional-dependencies]
+pde = ["py-pde"]
+dev = ["pytest"]
+interactive = ["plotly>=5"]
+docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
