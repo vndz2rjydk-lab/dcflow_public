@@ -395,4 +395,5 @@ def main(k=1.0, omega=3.0, lam=0.5, D=0.05, x0=(1.0, 0.0), v0=0.01, other=(-0.3,
 
 
 if __name__ == "__main__":
-    main(fresh="--neu" in sys.argv[1:])
+    # Exit-Code 1, wenn ein Kriterium auffällig ist (für CI)
+    sys.exit(0 if all(main(fresh="--neu" in sys.argv[1:]).values()) else 1)

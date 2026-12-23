@@ -1,0 +1,2 @@
+# Von CI erzeugt: keine Textdiffs, nicht in der Sprachstatistik
+docs/interactive/*.html -diff linguist-generated

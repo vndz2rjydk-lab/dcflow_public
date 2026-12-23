@@ -108,7 +108,8 @@ Die exakten Referenzen stehen in model/generators.py (nur sign = −1).
 - Zufall: feste Seeds, reproduzierbar pro Trajektorie. Trajektorie i nutzt
   SeedSequence(seed, spawn_key=(i,)). Resetzeiten sind präfixstabil (gleich für
   jedes T), gleicher Index heißt gleiche Resetzeiten (Kopplung).
-- Daten (data/, results/) nie committen.
+- Daten (data/, results/) nie committen. Ausnahme: docs/interactive/ wird von CI erzeugt
+  und committet (.github/workflows/yosida_planar.yml), nicht von Hand ändern.
 
 ## Verifikation (Abnahmekriterien)
 1. Monte-Carlo-Mittel ≈ α0 λ / (λ + k), Abweichung innerhalb des Standardfehlers.

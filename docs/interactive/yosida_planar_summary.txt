@@ -1,0 +1,42 @@
+Parameter: k=1, ω=3, λ=0.5, D=0.05, x0=(1.0, 0.0), v0=0.01, seed=0
+Gitter: J=1500 Ringe bis R=2.789 (h=1.86e-03), Moden |m| ≤ 64, 97501 komplexe Unbekannte
+
+[Z1] Alle Rechnungen, t ≤ 120: max|M − 1| = 2.6e-11, negative Masse ≤ 2.2e-09
+    -> OK (1e−8, 1e−6)
+
+[Z2] μ∞ aus einer Resolvente gegen Gauß-Kamm (1528 Pakete): TV 1.6e-05, Ordnung in h 2.00
+    Mittel und zweite Momente gegen exakt: 3.2e-06
+    Alle drei Starts (auch δ_∞) bei t=120 gegen μ∞: TV 2.6e-11
+    -> OK (TV 1e−3, Ordnung 2 ± 0.2, Momente 1e−3, 1e−8)
+
+[Z3] TV gegen den exakten Gauß-Kamm bei t=1
+    ν=    32: Yosida 3.05e-01, Euler 1.97e-01
+    ν=   128: Yosida 1.19e-01, Euler 6.65e-02
+    ν=   512: Yosida 3.56e-02, Euler 1.85e-02
+    ν=  2048: Yosida 9.43e-03, Euler 4.76e-03
+    Steigung (letzte zwei ν): Yosida -0.96, Euler -0.98; Yosida/Euler = 1.980
+    -> OK (Steigung −1 ± 0.1, Verhältnis 2 ± 0.1)
+
+[Z4] Start im zweiten Paket, Rate νE/(ν+E): Realteil Dämpfung, −Imaginärteil Frequenz
+    ν= 0.5: Rate 0.4615 (H: 1.5), Frequenz 0.0577 (H: 3), max Abweichung 3.0e-06
+    ν=   2: Rate 1.3412 (H: 1.5), Frequenz 0.5647 (H: 3), max Abweichung 3.2e-06
+    ν=  16: Rate 1.7891 (H: 1.5), Frequenz 2.4362 (H: 3), max Abweichung 3.2e-06
+    -> OK (1e−3)
+
+[Z5] δ_∞ gegen Resetpaket: rel. Abweichung von 2e^(−νλt/(ν+λ)) 2.2e-09; zwei endliche Starts darunter: ja
+    -> OK (1e−6)
+
+[Z6] Abel-Mittel → μ∞ für ν → 0: Steigung 0.9998; δ_∞ gegen Resetpaket, rel. Abweichung von 2ν/(ν+λ) 1.9e-09
+    -> OK (Steigung 1 ± 0.01, 1e−6, Schranke)
+
+[Z7] Simulation, N=20000, t=30: z (x1, x2, |x|², P(|x|≤r) bei 10, 50, 90 %) = +0.28, -1.18, -0.13, -0.64, -0.23, +0.62
+    -> OK (|z| < 3)
+
+[Z8] sign = +1, R=1e+06: P(|x|>r) ~ r^(−q), exakt q = λ/k = 0.5, v_∞ = 1.0078e-03
+    J=4000        q = 0.497634, max rel. Fehler gegen Gauß-Kamm 2.3e-02, v_∞ = 1.0365e-03 (rel. Fehler 2.9e-02)
+    J=8000        q = 0.498814, max rel. Fehler gegen Gauß-Kamm 1.1e-02, v_∞ = 1.0217e-03 (rel. Fehler 1.4e-02)
+    extrapoliert  q = 0.499995, max rel. Fehler gegen Gauß-Kamm 8.0e-04, v_∞ = 1.0070e-03 (rel. Fehler 7.6e-04)
+    -> OK (extrapoliert: q rel. 1e−3, 5e−3, 5e−3)
+
+Ergebnis: Z1 OK, Z2 OK, Z3 OK, Z4 OK, Z5 OK, Z6 OK, Z7 OK, Z8 OK
+Laufzeit 47.5 s

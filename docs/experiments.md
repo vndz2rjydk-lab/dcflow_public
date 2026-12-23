@@ -354,6 +354,10 @@ Interaktive Ansicht der Yosida-Approximation auf der Riemann-Sphäre, Aufbau und
 - Kontrollen vor dem Schreiben: Masse (5e−3), \(\mu_\infty\) aus der Resolvente gegen den Gauß-Kamm (rel. 3e−2), Abstand zu
   \(e^{-tH}\) fällt mit \(\nu\). Bei Verletzung bricht das Skript ab.
 - Teilergebnisse in `data/yosida_planar/` (rund 270 MB), `--neu` rechnet neu.
+- **CI:** `.github/workflows/yosida_planar.yml` rechnet bei jedem Push auf `main`, der Modell, Löser oder
+  diese Skripte ändert (oder von Hand über „Run workflow"), erst `yosida_planar.py` (bricht ab, wenn ein
+  Kriterium Z1–Z8 auffällig ist), dann diese Ansicht. HTML und Zusammenfassung werden nach
+  `docs/interactive/` committet, nur wenn sich etwas geändert hat. Teilergebnisse liegen im Actions-Cache.
 
 ---
 
