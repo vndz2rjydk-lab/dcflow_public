@@ -32,6 +32,7 @@ ergodicity.main(lam=1.0, n_ens=5_000)
     | [`weak_convergence.py`](#weak_convergencepy) | \(\lvert\mu_t(f)-\mu_\infty(f)\rvert\) gegen \(2\lVert f\rVert e^{-\lambda t}\) | `weak_convergence.png` |
     | [`plot_weak_star.py`](#plot_weak_starpy) | Schwach*-Konvergenz auf \(\hat{\mathbb R}\cong S^1\) | `weak_star_circle_plus.png`, `weak_star_circle_minus.png` |
     | [`plot_circle.py`](#plot_circlepy) | Ein Atom wandert nach \(\infty\) (sign = +1) | `circle.png` |
+    | [`validation_cern_protons.py`](#validation_cern_protonspy) | Ensemble-Vergleich \(\mu_\infty\) (Pareto) gegen Proton-\(p_T\)-Spektren (HEPData/CERN) | `validation_cern_protons.png`, `validation_cern_protons_summary.txt` |
 
 Gemeinsame Modellparameter: `k` (Driftrate, Standard 1.0), `lam` (Resetrate λ, 0.5), `alpha0` (Resetpunkt, 1.0).
 
@@ -497,3 +498,53 @@ Parameter: `sign` (+1), `t_max` (12), `n_snap` (7). Helfer: `bump`, `ramp`, `to_
 
 Bahn eines einzelnen Atoms \(\alpha_0 e^{kt}\) auf \(S^1\) mit Masse \(e^{-\lambda t}\) (nur `sign = +1`).
 Parameter: `t_max` (12).
+
+---
+
+## `validation_cern_protons.py`
+
+!!! success "Ergebnisse"
+    Ausführliche Auswertung mit allen Zahlen: [Validierung (ALICE-Protonen)](validation.md).
+    Kurz: ab \(p_T \gtrsim 4\) GeV gemeinsames \(\lambda/k = 4.42 \pm 0.02 \pm 0.03\) in allen zehn
+    Multiplizitätsklassen; über den vollen Bereich verworfen.
+
+Ensemble-Vergleich (keine Ergodizität): das stationäre Maß der `sign = +1`-Variante ist die
+Pareto-Verteilung \(P(p>a)=(a/p_0)^{-r}\), \(r=\lambda/k\). Mit \(\alpha=p_0/p\) ist das das
+`sign = −1`-Modell mit \(\alpha_0=1\), also gelten \(F_\infty(a)=a^r\) und
+\(E_\infty[\alpha^q]=r/(r+q)\) aus `model/generators.py`. Beobachtbar ist nur \(r\) (mit Abschneidung
+zusätzlich \(kt\)), nicht \(k\), \(\lambda\) einzeln. Plan: `validation-chat.txt` (außerhalb des Repositorys), Abschnitt 3.
+Kommandozeile statt `main(...)`-Parametern:
+
+| Option | Standard | Bedeutung |
+|---|---|---|
+| `--list YAML` | – | Spalten und Qualifier einer HEPData-Tabelle anzeigen |
+| `--table YAML …` | – | HEPData-Tabelle(n) (Download „YAML“) |
+| `--column` | 0 | abhängige Variable, oder `all` (alle Spalten aller Tabellen, mit Universalitätstest für \(r\)) |
+| `--syst-label LABEL` | alle | nur diese systematischen Fehler (wiederholbar); ALICE: `"full syst."` |
+| `--show` | 0 | welche Spalte in Spektrum und Pulls gezeigt wird |
+| `--invariant` | aus | Werte sind \(\frac{1}{2\pi p_T}\frac{d^2N}{dp_T\,dy}\) (Umrechnung mit Binmitte) |
+| `--ptmin`, `--ptmax` | 3, ∞ | Tail-Bereich in GeV |
+| `--syst-corr` | 0 | Korrelation \(\rho\) der systematischen Fehler (0 und ≈1 klammern ein) |
+| `--tracks FILE`, `--p0` | –, 3 | ungebinnte \(p_T\)-Werte einzelner Spuren (ohne Effizienzkorrektur) |
+
+| Teil | Vorgehen | Verwendete API |
+|---|---|---|
+| A Modell | PDMP-Ensemble `sign = +1`, \(T=40/\lambda\): Hill-Schätzer, Momente, KS/AD mit Bootstrap, \(W_1\) in \(\arctan\alpha\) gegen \(\mu_\infty\) – muss bestehen | `PDMPSimulator.ensemble_paths`, `hill_estimate`, `hill_plot`, `pareto_gof`, `Observables.wasserstein1`, `stationary_measure` |
+| A Kontrolle | Tsallis-Stichprobe (\(n=7\), \(C=0.18\) GeV) – muss durchfallen (Hill-Index driftet) | dieselben |
+| B HEPData | χ² mit Kovarianz für Pareto (Mehrfachstart), Pareto mit Abschneidung \(p_{\max}=p_0e^{kt}\), Tsallis; AIC auf demselben Bereich; lokaler Index \(r(p_{T,\min})\); mit `--column all` Universalität von \(r\) und Einsatz des Potenzgesetzes je Spalte | `load_hepdata_table`, `invariant_to_dndpt`, `spectrum_covariance`, `fit_binned`, `*_shape`, `power_law_onset` |
+| C Spuren | wie A für gemessene Werte | wie A |
+
+Daten in `data/validation/cern/` (nie committen):
+
+| HEPData | Inhalt | Verwendung |
+|---|---|---|
+| `ins1784041` (ALICE, pp 13 TeV) | Tabellen 5, 6: \(p+\bar p\), \(\frac{d^2N}{dy\,dp_T}\), 0.3–20 GeV, V0M-Klassen I–X; Fehler `stat`, `full syst.`, `unc. syst.` (Teil von `full syst.`) | Hauptdatensatz: Tail-Fit und Universalität von \(r\) |
+| `ins1608166` (CMS, pp 13 TeV) | \(\pi, K, p\) über \(dE/dx\), 0.1–1.7 GeV, auch Multiplizitätsklassen | nur voller Bereich (kein Tail) |
+| `ins1123117` (CMS, pp 0.9/2.76/7 TeV) | wie oben, ältere Energien | nur voller Bereich |
+
+```bash
+python experiments/validation_cern_protons.py \
+    --table data/validation/cern/HEPData-ins1784041-v1/Table_5.yaml \
+            data/validation/cern/HEPData-ins1784041-v1/Table_6.yaml \
+    --column all --syst-label "full syst." --ptmin 3
+```

@@ -12,6 +12,7 @@ und als Lagrange-Simulation evolviert. Konvergenz wird mit **RKHS-Abständen (MM
 | [Modell und Mathematik](theory.md) | Gleichung, Erhaltungsform, exakte Referenzen 1D/2D, [Diffusion und Schrödinger-Form](theory.md#schroedinger), Quantenmodelle, Zuordnung Symbol ↔ Code |
 | [Architektur](architecture.md) | Schichten, Abhängigkeiten, Klassendiagramm, Datenfluss, Designentscheidungen |
 | [Experimente](experiments.md) | Alle Skripte in `experiments/`: Zweck, Parameter, Ausgaben, verwendete API |
+| [Validierung (ALICE-Protonen)](validation.md) | Vergleich von \(\mu_\infty\) (`sign = +1`) mit gemessenen Proton-Spektren: gemeinsames \(\lambda/k = 4.42\) ab 4 GeV in allen Multiplizitätsklassen, voller Bereich verworfen |
 | [Tests](tests.md) | Was die Tests in `tests/` absichern |
 | [API-Referenz](reference/index.md) | Automatisch aus den Docstrings erzeugt: alle Klassen, Funktionen, Parameter |
 

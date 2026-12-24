@@ -12,3 +12,5 @@ werden als Zahlen oder Callables übergeben.
 ::: dcflow.analysis.quantum
 
 ::: dcflow.analysis.proton
+
+::: dcflow.analysis.spectra

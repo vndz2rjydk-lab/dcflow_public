@@ -91,8 +91,23 @@ Die exakten Referenzen stehen in model/generators.py (nur sign = −1).
   (PlanarYosidaSolver, Winkelmoden, nur v0 > 0), experiments/yosida_planar.py: Kriterien Z1–Z8,
   Teilergebnisse in data/yosida_planar/. experiments/yosida_planar_sphere_3d.py: interaktive Ansicht
   von exp(−tH_ν) auf S² (HTML; zufällige Uhr: spawn_key=(i, 5)). Tests: tests/test_yosida.py, tests/test_yosida_planar.py.
+- Validierung gegen Messdaten (Plan: ../validation-chat.txt, außerhalb des Repos; Ergebnisse
+  maßgeblich in docs/validation.md): nur Ensemble-Vergleich, μ∞ (sign = +1,
+  Pareto, r = λ/k) gegen Proton-p_T-Spektren. analysis/spectra.py (Hill/MLE, Momententest,
+  Bootstrap-KS/AD, χ²-Fits Pareto/abgeschnitten/Tsallis, HEPData-YAML-Leser),
+  experiments/validation_cern_protons.py, tests/test_spectra.py. Daten in data/validation/cern/:
+  HEPData ins1784041 (ALICE pp 13 TeV, p+p̄ Tabellen 5/6, V0M-Klassen I–X, bis 20 GeV;
+  „unc. syst.“ ist ein Teil von „full syst.“, nie beide addieren: „full syst.“ für die Form,
+  „unc. syst.“ für den Vergleich der Klassen), ins1608166 und ins1123117 (CMS, nur bis
+  1.7 GeV, kein Tail). Ergebnisse in docs/validation.md (und README): ab p_T ≳ 4 GeV gemeinsames
+  λ/k = 4.42 ± 0.02 ± 0.03 (± ~0.1 korreliert) in allen zehn Klassen (Konstanz χ² = 6.2/9 mit
+  „unc. syst.“), voller Bereich verworfen (χ² ≈ 4000/42), Tsallis passt. fit_binned braucht bei
+  stark korrelierter Systematik Mehrfachstarts (Nebenminima). Einsatz des Potenzgesetzes
+  (unc. syst.): 2.4 GeV (Klasse X) bis 3.2 GeV (I, II); Index knapp darüber noch verzerrt, daher
+  λ/k ab 4 GeV. Noch offen: CMS Λ → pπ⁻ (CMSSW, Docker, Netzzugang).
 - Tests: tests/test_semigroup.py, tests/test_ergodicity.py, tests/test_planar.py,
-  tests/test_planar_diffusion.py, tests/test_quantum.py, tests/test_proton.py (pytest -q).
+  tests/test_planar_diffusion.py, tests/test_quantum.py, tests/test_proton.py,
+  tests/test_spectra.py (pytest -q).
 - Dokumentation: MkDocs + Material + mkdocstrings (mkdocs.yml, docs/). API-Referenz kommt
   aus den Docstrings (NumPy-Stil). Bei neuen/geänderten öffentlichen Funktionen Docstring
   pflegen; neue Experimente in docs/experiments.md eintragen. mkdocs serve / mkdocs build.

@@ -100,3 +100,20 @@ Ausführen mit `pytest -q` (läuft auch in der CI, `.github/workflows/ci.yml`).
 | `test_jump_segments_number_integral_and_prefix` | \(\int\langle n\rangle ds = -\ln S/2k\), Parität ±1, Präfixstabilität |
 | `test_q1_q3_trajectories_match_master_equation` | Ensemble- und Zeitmittel gegen exakt, Parallelität |
 | `test_invalid_input` | Fehlermeldungen |
+
+## `tests/test_spectra.py` – Ensemble-Vergleich mit Spektren
+
+| Test | Prüft |
+|---|---|
+| `test_hill_recovers_index` | Hill-Schätzer trifft \(r\), Standardfehler \(r/\sqrt n\) |
+| `test_hill_ignores_values_below_threshold` | Schwelle, `hill_plot` |
+| `test_moments_match_model_references` | \(r/(r+q)\) = `stationary_moment` (sign = −1, \(\alpha_0=1\)) |
+| `test_gof_accepts_pareto_and_rejects_lognormal` | Bootstrap-p-Werte von `pareto_gof` |
+| `test_pdmp_plus_ensemble_is_pareto` | PDMP-Ensemble mit sign = +1: \(p_0/p\) folgt `stationary_cdf` |
+| `test_binned_pareto_fit_exact` | `fit_binned` auf exakten Binmitteln: \(r\), \(A\), \(\chi^2=0\), Fehler |
+| `test_multistart_keeps_lowest_chi2` | Mehrfachstart findet bei \(\rho=0.9\) das globale Minimum |
+| `test_power_law_onset` | Einsatzpunkt: dauerhaftes Bestehen, Reihenfolge, NaN-Fälle |
+| `test_truncated_pareto_reduces_to_pareto` | Abschneidung bei großem \(p_{\max}\) wirkungslos |
+| `test_binned_tsallis_fit_and_pareto_rejection` | Tsallis-Fit trifft \((n, C)\), Pareto wird abgelehnt |
+| `test_covariance_limits` | \(\rho=0\) und \(\rho=1\) |
+| `test_load_hepdata_table` | YAML-Leser: Binränder, Qualifier, %-Fehler, asymmetrische Fehler, „-“, Auswahl der Fehlerlabels |

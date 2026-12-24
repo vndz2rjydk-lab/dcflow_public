@@ -29,8 +29,48 @@ model for cosmic rays: particles injected at energy E₀ gain energy at rate 1/�
 usually invoked for the power-law spectra of cosmic rays. The variant with diffusion in ln E also
 covers stochastic (second-order) Fermi acceleration. The tools in this project (exact references,
 Lagrangian trajectories, W₁ and MMD convergence, ergodicity tests) can serve to study how such spectra
-form and how fast they relax. Here cosmic rays are only a motivation; the code does not compare to
-measured spectra.
+form and how fast they relax. Cosmic rays are only a motivation here; the one comparison with
+measured data uses proton spectra from the LHC (next section).
+
+## Comparison with measured data: ALICE proton spectra
+
+The stationary measure of the `sign = +1` variant is a power law, dN/dp ∝ p^(−(λ/k + 1)). We compared
+it with the published proton + antiproton transverse-momentum spectra from ALICE in proton–proton
+collisions at √s = 13 TeV, in ten event-multiplicity classes
+([HEPData ins1784041](https://www.hepdata.net/record/ins1784041), tables 5 and 6).
+
+**Main outcomes**
+
+| Question | Result |
+|---|---|
+| Does μ∞ describe the full p_T range (0.3–20 GeV)? | **No.** χ²/ndf ≈ 3500–4500 / 42 in every class; a Tsallis form fits (χ²/ndf ≈ 9–32 / 41). |
+| Does μ∞ describe the high-p_T tail? | **Yes, for p_T ≳ 4 GeV**, in all ten classes, also with strict error assumptions (p ≥ 0.6). |
+| Is λ/k the same in all multiplicity classes? | **Yes, above 4 GeV:** λ/k = **4.42 ± 0.02 (stat.) ± 0.03 (threshold) ± ~0.1 (correlated syst.)**, constancy χ² = 6.2/9 (p = 0.72). Between 3 and 4 GeV it is not (χ² = 63.5/9): high-multiplicity events still curve there. |
+| What does multiplicity change? | Only where the power law begins: from 2.4 GeV in the lowest class to 3.2 GeV in the two highest (strict errors). Just above that onset the fitted index is still slightly biased; it agrees across classes from 4 GeV on. |
+| Power law or Tsallis in the tail? | Indistinguishable (ΔAIC ≲ 2); Tsallis tends to a power law there. |
+
+In short: dN/dp_T ∝ p_T^(−5.4) for p_T ≳ 4 GeV, with one common index in all multiplicity classes.
+
+**Limits.** This tests only the shape of a single snapshot distribution. Only the ratio λ/k is
+observable, not k or λ separately, and nothing about the dynamics (ergodicity, coherence,
+relaxation). A universal power-law tail is also expected from hard QCD scattering, so the data are
+consistent with the model but do not single it out. The value differs from cosmic rays (λ/k ≈ 1.7).
+
+Code: `src/dcflow/analysis/spectra.py`, `experiments/validation_cern_protons.py`,
+`tests/test_spectra.py`. Full results, error treatment and reproduction steps (in German):
+[`docs/validation.md`](docs/validation.md).
+
+```bash
+pip install -e ".[validation]"   # PyYAML for the HEPData reader
+python experiments/validation_cern_protons.py \
+    --table data/validation/cern/HEPData-ins1784041-v1/Table_5.yaml \
+            data/validation/cern/HEPData-ins1784041-v1/Table_6.yaml \
+    --column all --syst-label "unc. syst." --ptmin 4
+```
+
+The HEPData tables must be downloaded separately (YAML format) into `data/validation/cern/`.
+
+## Model extensions
 
 The project extends this model in several directions, each with exact references and acceptance
 criteria:
@@ -44,6 +84,7 @@ criteria:
 | Yosida approximation exp(−tH_ν), 1D and planar | `solvers/yosida.py`, `solvers/yosida_planar.py` | `experiments/yosida.py`, `experiments/yosida_planar.py` |
 | Damped quantum oscillator with reset (Lindblad) | `model/quantum.py`, `solvers/lindblad.py` | `experiments/quantum.py` |
 | Proton in a double well | `model/proton.py`, `solvers/proton.py` | `experiments/proton.py` |
+| Comparison with ALICE proton spectra (μ∞ for `sign = +1`) | `analysis/spectra.py` | `experiments/validation_cern_protons.py` |
 
 All paths are relative to `src/dcflow/` and the project root, respectively.
 

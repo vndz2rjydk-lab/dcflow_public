@@ -18,6 +18,7 @@ dependencies = ["numpy", "scipy", "numba", "matplotlib"]
 pde = ["py-pde"]
 dev = ["pytest"]
 interactive = ["plotly>=5"]
+validation = ["pyyaml"]
 docs = ["mkdocs-material>=9.5", "mkdocstrings[python]>=0.26"]
 
 [tool.setuptools.packages.find]
