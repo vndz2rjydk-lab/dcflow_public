@@ -358,6 +358,11 @@ Interaktive Ansicht der Yosida-Approximation auf der Riemann-Sphäre, Aufbau und
   diese Skripte ändert (oder von Hand über „Run workflow"), erst `yosida_planar.py` (bricht ab, wenn ein
   Kriterium Z1–Z8 auffällig ist), dann diese Ansicht. HTML und Zusammenfassung werden nach
   `docs/interactive/` committet, nur wenn sich etwas geändert hat. Teilergebnisse liegen im Actions-Cache.
+- **GitHub Pages:** `.github/workflows/pages.yml` läuft nur im öffentlichen Repo `dcflow_public`. Bei einem Push auf
+  `main`, der `docs/interactive/` oder `pages/` ändert (oder von Hand), veröffentlicht es die Ansicht mit der Startseite
+  `pages/index.html`, ohne selbst zu rechnen: <https://vndz2rjydk-lab.github.io/dcflow_public/>
+  (Ansicht direkt unter `…/dcflow_public/yosida_planar_sphere_3d.html`). Einmalig in `dcflow_public`:
+  Settings → Pages → Source „GitHub Actions".
 
 ---
 

@@ -109,7 +109,9 @@ Die exakten Referenzen stehen in model/generators.py (nur sign = −1).
   SeedSequence(seed, spawn_key=(i,)). Resetzeiten sind präfixstabil (gleich für
   jedes T), gleicher Index heißt gleiche Resetzeiten (Kopplung).
 - Daten (data/, results/) nie committen. Ausnahme: docs/interactive/ wird von CI erzeugt
-  und committet (.github/workflows/yosida_planar.yml), nicht von Hand ändern.
+  und committet (.github/workflows/yosida_planar.yml), nicht von Hand ändern. Veröffentlicht wird
+  die Ansicht samt Startseite pages/index.html nur im öffentlichen Repo dcflow_public
+  (.github/workflows/pages.yml, GitHub Pages), nicht im privaten dcflow.
 
 ## Verifikation (Abnahmekriterien)
 1. Monte-Carlo-Mittel ≈ α0 λ / (λ + k), Abweichung innerhalb des Standardfehlers.

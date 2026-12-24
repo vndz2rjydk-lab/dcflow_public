@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dcflow – Yosida-Approximation auf S²</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 48rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+    a.button { display: inline-block; padding: .6rem 1rem; background: #3f51b5; color: #fff; border-radius: .3rem; text-decoration: none; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>dcflow – Yosida-Approximation der 2D-Spirale auf S²</h1>
+  <p>Interaktive Ansicht von e<sup>−tH<sub>ν</sub></sup> auf der Riemann-Sphäre, erzeugt von der CI
+     (<code>experiments/yosida_planar_sphere_3d.py</code>). Die Datei ist rund 17&nbsp;MB groß, das Laden dauert etwas.</p>
+  <p><a class="button" href="yosida_planar_sphere_3d.html">3D-Ansicht öffnen</a></p>
+  <h2>Kriterien Z1–Z8</h2>
+  <p><a href="yosida_planar_summary.txt">yosida_planar_summary.txt</a></p>
+  <pre id="summary">wird geladen …</pre>
+  <script>
+    fetch("yosida_planar_summary.txt").then(r => r.text())
+      .then(t => { document.getElementById("summary").textContent = t; })
+      .catch(() => { document.getElementById("summary").textContent = "Zusammenfassung nicht gefunden."; });
+  </script>
+</body>
+</html>

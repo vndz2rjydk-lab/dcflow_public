@@ -1,0 +1,53 @@
+name: GitHub Pages
+
+# Veröffentlicht die von yosida_planar.yml erzeugte Ansicht (docs/interactive/) samt Startseite
+# pages/index.html als GitHub Pages. Rechnet nichts selbst.
+# Läuft nur im öffentlichen Repo dcflow_public, nicht im privaten Hauptrepo:
+#   https://vndz2rjydk-lab.github.io/dcflow_public/
+# Einmalig nötig in dcflow_public: Settings → Pages → Source: „GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/interactive/**"
+      - "pages/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'vndz2rjydk-lab/dcflow_public'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Seite zusammenstellen
+        run: |
+          mkdir -p _site
+          cp pages/index.html _site/
+          cp docs/interactive/yosida_planar_sphere_3d.html docs/interactive/yosida_planar_summary.txt _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

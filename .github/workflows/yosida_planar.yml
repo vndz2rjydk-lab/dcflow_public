@@ -2,6 +2,7 @@ name: Yosida planar 3D
 
 # Rechnet die Yosida-Approximation der 2D-Spirale (Kriterien Z1–Z8) und erzeugt die
 # interaktive Ansicht auf S². Das Ergebnis wird nach docs/interactive/ committet.
+# Veröffentlicht wird es erst im öffentlichen Repo dcflow_public (pages.yml).
 # Läuft nur, wenn sich etwas geändert hat, das die Ansicht beeinflusst, oder von Hand.
 
 on:
@@ -25,7 +26,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: yosida-planar-3d
@@ -37,6 +38,8 @@ jobs:
     if: github.repository == 'vndz2rjydk-lab/dcflow'
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -86,7 +89,9 @@ jobs:
             echo "Ansicht unverändert, kein Commit."
             exit 0
           fi
-          git commit -m "Update Yosida planar 3D view [skip ci]"
+          # kein [skip ci]: Pushes mit GITHUB_TOKEN lösen hier ohnehin nichts aus, und in dcflow_public
+          # soll derselbe Commit pages.yml starten
+          git commit -m "Update Yosida planar 3D view"
           # andere Änderungen im Runner (z. B. durch die Installation) beiseitelegen, nicht committen
           git pull --rebase --autostash origin main
           git push origin HEAD:main
