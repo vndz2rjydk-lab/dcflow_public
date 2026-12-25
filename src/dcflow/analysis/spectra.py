@@ -254,6 +254,32 @@ def fit_binned(lo, hi, y, cov, shape, x0, bounds, starts=None) -> dict:
                 pulls=(y - model) / np.sqrt(np.diag(cov)))
 
 
+def local_index(density, pt, h: float = 1e-3):
+    """Lokaler Pareto-Index r_loc(p_T) = −d ln(dN/dp_T)/d ln p_T − 1.
+
+    Für ein reines Potenzgesetz dN/dp_T ∝ p_T^(−(r+1)) ist r_loc = r an jeder Stelle; damit
+    ist r_loc direkt mit λ/k aus dem Pareto-Fit vergleichbar, auch wenn das Knie einer Form
+    jenseits der Daten liegt und ihr asymptotischer Index nicht bestimmt ist.
+
+    Parameters
+    ----------
+    density : callable
+        dN/dp_T bis auf einen Faktor, vektorisiert in p_T.
+    pt : array_like
+        Stellen p_T > 0.
+    h : float, default 1e-3
+        Schrittweite der zentralen Differenz in ln p_T.
+
+    Returns
+    -------
+    np.ndarray
+        r_loc an den Stellen `pt`.
+    """
+    pt = np.asarray(pt, dtype=float)
+    up, dn = density(pt * np.exp(h)), density(pt * np.exp(-h))
+    return -(np.log(up) - np.log(dn)) / (2 * h) - 1.0
+
+
 def power_law_onset(pmin, p_values, level: float = 0.05) -> float:
     """Beginn des Potenzgesetzes: kleinste Schwelle, ab der der Pareto-Fit besteht.
 

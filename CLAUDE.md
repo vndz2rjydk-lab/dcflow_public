@@ -105,9 +105,39 @@ Die exakten Referenzen stehen in model/generators.py (nur sign = −1).
   stark korrelierter Systematik Mehrfachstarts (Nebenminima). Einsatz des Potenzgesetzes
   (unc. syst.): 2.4 GeV (Klasse X) bis 3.2 GeV (I, II); Index knapp darüber noch verzerrt, daher
   λ/k ab 4 GeV. Noch offen: CMS Λ → pπ⁻ (CMSSW, Docker, Netzzugang).
+- Tsallis aus dem Pareto-Modell (Herleitung docs/tsallis.md): model/tsallis.py
+  (AffineDriftResetGenerator: Drift k(α + c), konjugiert zum Pareto-Modell unter α ↦ α + c,
+  μ∞ = q-Exponential mit q = (r+2)/(r+1), T = (α0+c)/(r+1); ModulatedAffineGenerator: (k_j, λ_j)
+  wechseln mit Markov-Umgebung Q, μ∞ exakt P(α > a) = π exp(B ln((a+c)/(α0+c))) 1,
+  B = (Q − Λ)K⁻¹, Schwanzindex r_eff = −max Re spec B), ModulatedPDMPSimulator in
+  solvers/trajectories.py (Umgebung: spawn_key=(i, 6), Resets über kumulierte Rate, exakt).
+  experiments/tsallis_modulated.py: Teil A (Konstruktion), B1 freie Fits M1/M2/Tsallis (voller
+  Bereich), B2 lokaler Index r_loc bei 5/10/15 GeV (analysis/spectra.local_index), B3 gemeinsames
+  hartes Regime r_h über alle Klassen (Profil-χ², Universalitätstest, nur mit „unc. syst.“ gültig).
+  Beobachtung α = m_T − m, Reset 0, dN/dp_T = ρ(E) p_T/m_T; gegenüber Lévy-Tsallis fehlt ein Faktor m_T.
+  Lauf 1 (full syst., ρ = 0.5, Ergebnisse docs/tsallis.md §6.1): M1 313/409, Tsallis 267/409,
+  M2 100/379; M1/Tsallis bei hoher Multiplizität über ~7 GeV zu steil, M2 (1–2 % hartes Regime) behebt
+  das; asymptotischer Index im vollen Bereich nicht bestimmt (r–c-Entartung, Knie am Datenrand), daher
+  lokaler Index. Lauf 2 (unc. syst., §6.2): M1 1317/409, Tsallis 1158/409 (beide verworfen), M2 657/379;
+  r_loc(10 GeV) M1/Tsallis 5–6.8, M2 3.9–4.5; gemeinsames r_h: Universalität Δχ² = 1.9/9, aber Profil-
+  Minimum am Rasterrand r_h = 2.5, bei 4.42 Δχ² ≈ 26 → 4.42 in M2 eher Übergangssteigung, kein λ/k.
+  T_s = c/(r_s+1) 0.60 → 0.24 GeV (I–IX), π_h 0.9 % → 0.2 %; Klasse X vermutlich Nebenminimum.
+  Lauf 3 (§6.3; M2 über (r_h, Δ, lg π_h, lg s, T_s), c = T_s(r_s+1), Raster 0.5–7, Nachbar-Starts,
+  beide Fehlerannahmen): Minima echt (keine Verbesserung); r_h unbestimmt, nur nach oben beschränkt
+  (Profil flach bis ≈ 2.2 streng / 3.5 full; Δχ²(4.42) = 27.3 / 5.6); bei s/k ~ 1–8 ist r_eff, nicht r_h,
+  der asymptotische Index → „r_h = 4.42?“ schlecht gestellt; r_loc(10 GeV) 3.9–4.5. Robust in beiden
+  Läufen: T_s 0.60 → 0.18 GeV, r_s 24 → 5.3, π_h 0.9 % → 0.1 % (I → X). Klasse X nur mit unc. syst.
+  abseits (Strukturen 0.3–0.9 GeV). Offen: Daten > 20 GeV oder Annahme r_h ≥ 2.
+  _gauss_laguerre: Gewichte jetzt über Christoffel-Formel (log), Golub-Welsch-Gewichte waren für hintere
+  Knoten Rauschen (Momente schwerer Schwänze falsch).
+  experiments/tsallis_sphere_3d.py: interaktive Ansicht von μ_t der angepassten M1/M2-Modelle auf S² (HTML),
+  Ebene = p_T-Ebene (GeV), Reset am Südpol, Azimut nach jedem Reset gleichverteilt (spawn_key=(i, 7)).
+  μ∞ dort exakt über P∞ zellweise, nicht als Laguerre-Kamm (Knotenabstand bei p_T → 0 > Kernbreite → Ringe).
+  CI: .github/workflows/tsallis_sphere.yml (wie yosida_planar.yml, ohne Messdaten; Fitparameter MODELS im Skript,
+  nach neuem Fit von Hand nachziehen).
 - Tests: tests/test_semigroup.py, tests/test_ergodicity.py, tests/test_planar.py,
   tests/test_planar_diffusion.py, tests/test_quantum.py, tests/test_proton.py,
-  tests/test_spectra.py (pytest -q).
+  tests/test_spectra.py, tests/test_tsallis.py (pytest -q).
 - Dokumentation: MkDocs + Material + mkdocstrings (mkdocs.yml, docs/). API-Referenz kommt
   aus den Docstrings (NumPy-Stil). Bei neuen/geänderten öffentlichen Funktionen Docstring
   pflegen; neue Experimente in docs/experiments.md eintragen. mkdocs serve / mkdocs build.
@@ -124,7 +154,7 @@ Die exakten Referenzen stehen in model/generators.py (nur sign = −1).
   SeedSequence(seed, spawn_key=(i,)). Resetzeiten sind präfixstabil (gleich für
   jedes T), gleicher Index heißt gleiche Resetzeiten (Kopplung).
 - Daten (data/, results/) nie committen. Ausnahme: docs/interactive/ wird von CI erzeugt
-  und committet (.github/workflows/yosida_planar.yml), nicht von Hand ändern. Veröffentlicht wird
+  und committet (.github/workflows/yosida_planar.yml, tsallis_sphere.yml), nicht von Hand ändern. Veröffentlicht wird
   die Ansicht samt Startseite pages/index.html nur im öffentlichen Repo dcflow_public
   (.github/workflows/pages.yml, GitHub Pages), nicht im privaten dcflow.
 

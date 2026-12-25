@@ -1,0 +1,46 @@
+....F.....F....                                                          [100%]
+=================================== FAILURES ===================================
+________________________ test_moments_comb_and_duhamel _________________________
+
+g_aff = <dcflow.model.tsallis.AffineDriftResetGenerator object at 0x119d87ce0>
+
+    def test_moments_comb_and_duhamel(g_aff):
+        mu = stationary_measure(g_aff, 300)
+>       assert mu.integrate(lambda a: np.where(np.isfinite(a), a, 0.0)) == pytest.approx(
+            stationary_mean_affine(g_aff), rel=1e-6)
+E       assert 5.5099255705880686e+26 == 0.23529411764705888 ± 2.4e-07
+E         
+E         comparison failed
+E         Obtained: 5.5099255705880686e+26
+E         Expected: 0.23529411764705888 ± 2.4e-07
+
+tests/test_tsallis.py:64: AssertionError
+_________________________ test_modulated_moments_comb __________________________
+
+    def test_modulated_moments_comb():
+        g = g_mod()
+        mu = stationary_measure_modulated(g, 400)
+        for p in (1.0, 2.0):
+            cb = mu.integrate(lambda a: np.where(np.isfinite(a), (a + g.c) ** p, 0.0))
+>           assert cb == pytest.approx(stationary_shifted_moment_modulated(g, p), rel=1e-5)
+E           assert 2.253827376219204e+69 == 1.094736842105263 ± 1.1e-05
+E             
+E             comparison failed
+E             Obtained: 2.253827376219204e+69
+E             Expected: 1.094736842105263 ± 1.1e-05
+
+tests/test_tsallis.py:127: AssertionError
+=============================== warnings summary ===============================
+tests/test_tsallis.py::test_modulated_moments_comb
+  /Users/philippbruns/dcflow/src/dcflow/model/tsallis.py:375: RuntimeWarning: overflow encountered in exp
+    base = np.exp(np.log(w) + x) / rate                   # ∫ … du ≈ Σ base_j p(u_j) …; w e^x ohne Überlauf
+
+tests/test_tsallis.py::test_modulated_moments_comb
+  /Users/philippbruns/dcflow/src/dcflow/model/tsallis.py:377: RuntimeWarning: invalid value encountered in multiply
+    W = np.maximum(P, 0.0) * base[None, :]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_tsallis.py::test_moments_comb_and_duhamel - assert 5.509925...
+FAILED tests/test_tsallis.py::test_modulated_moments_comb - assert 2.25382737...
+2 failed, 13 passed, 2 warnings in 0.80s

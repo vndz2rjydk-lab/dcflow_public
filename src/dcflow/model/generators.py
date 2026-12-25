@@ -100,12 +100,40 @@ def _gauss_laguerre(n: int):
 
     scipy.special.roots_laguerre wertet L_n über Rekursion aus und läuft für
     großes n (≳ 200) über (Gewichte inf/nan, je nach Version alle). Die
-    Jacobi-Matrix (Diagonale 2i+1, Nebendiagonale i) ist dagegen stabil;
-    Gewicht_j = (erste Komponente des Eigenvektors j)², da ∫ e^{−x} dx = 1.
+    Jacobi-Matrix (Diagonale 2i+1, Nebendiagonale i) ist dagegen stabil und liefert die Knoten.
+
+    Gewichte nicht als (erste Eigenvektorkomponente)²: die ist nur absolut genau (~1e−32),
+    für die hinteren Knoten (wahres Gewicht ~e^{−x}) also reines Rundungsrauschen. Bei
+    unbeschränkten Integranden (Momente schwerer Schwänze, Atome ~e^{x/r}) wird daraus
+    Unsinn. Stattdessen Christoffel-Formel w_j = 1/Σ_{m<n} L_m(x_j)² (L_m orthonormal
+    bezüglich e^{−x}), logarithmisch skaliert, also relativ genau. Unterlaufende Gewichte
+    (x ≳ 745) werden 0.
     """
     i = np.arange(n, dtype=float)
-    x, V = eigh_tridiagonal(2 * i + 1, i[1:])
-    return x, V[0] ** 2
+    x = eigh_tridiagonal(2 * i + 1, i[1:], eigvals_only=True)
+    return x, np.exp(_laguerre_log_weights(x, n))
+
+
+def _laguerre_log_weights(x, n: int) -> np.ndarray:
+    """ln w_j = −ln Σ_{m<n} L_m(x_j)², Dreitermrekursion mit Umskalierung gegen Überlauf."""
+    x = np.asarray(x, dtype=float)
+    p_prev = np.ones_like(x)
+    if n == 1:
+        return np.zeros_like(x)
+    p = 1.0 - x
+    S = p_prev ** 2 + p ** 2
+    log_scale = np.zeros_like(x)          # wahre Werte = gespeicherte · e^{log_scale}
+    step = 100.0 * np.log(10.0)
+    for m in range(1, n - 1):
+        p_prev, p = p, ((2 * m + 1 - x) * p - m * p_prev) / (m + 1)
+        S = S + p ** 2
+        big = np.abs(p) > 1e100
+        if big.any():
+            p[big] *= 1e-100
+            p_prev[big] *= 1e-100
+            S[big] *= 1e-200
+            log_scale[big] += step
+    return -(np.log(S) + 2.0 * log_scale)
 
 
 def stationary_measure(g: Generator, n: int = 200) -> DiracMeasure:

@@ -39,4 +39,4 @@ Gitter: J=1500 Ringe bis R=2.789 (h=1.86e-03), Moden |m| ≤ 64, 97501 komplexe 
     -> OK (extrapoliert: q rel. 1e−3, 5e−3, 5e−3)
 
 Ergebnis: Z1 OK, Z2 OK, Z3 OK, Z4 OK, Z5 OK, Z6 OK, Z7 OK, Z8 OK
-Laufzeit 5.8 s
+Laufzeit 6.9 s

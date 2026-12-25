@@ -34,6 +34,7 @@ nav:
   - Architektur: architecture.md
   - Experimente: experiments.md
   - Validierung (ALICE-Protonen): validation.md
+  - Tsallis aus dem Pareto-Modell: tsallis.md
   - Tests: tests.md
   - API-Referenz:
       - reference/index.md

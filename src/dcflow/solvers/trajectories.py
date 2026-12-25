@@ -91,9 +91,20 @@ class PDMPSimulator:
                             self.g.flow(x0, times))
 
     def _segment_integral(self, a, L, p):
-        """∫_0^L φ_s(a)^p ds = a^p (e^{s p k L} − 1) / (s p k), exakt."""
+        """∫_0^L φ_s(a)^p ds = a^p (e^{s p k L} − 1) / (s p k), exakt.
+
+        Affine Drift (Generator mit Attribut c ≠ 0, z. B. AffineDriftResetGenerator):
+        ∫_0^L φ_s(a) ds = (a + c)(e^{kL} − 1)/k − cL, nur für p = 1 (sonst p = 0).
+        """
         if p == 0:
             return np.asarray(L, dtype=float)
+        c = getattr(self.g, "c", 0.0)
+        if c != 0.0:
+            if p != 1:
+                raise NotImplementedError("affine Drift: exakte Zeitintegrale nur für p = 1")
+            k = self.g.k
+            with np.errstate(over="ignore", invalid="ignore"):
+                return (np.asarray(a, dtype=float) + c) * np.expm1(k * L) / k - c * L
         rate = self.g.sign * p * self.g.k
         with np.errstate(over="ignore", invalid="ignore"):
             return np.asarray(a, dtype=float) ** p * np.expm1(rate * L) / rate
@@ -522,6 +533,118 @@ class PlanarDiffusionSimulator(PDMPSimulator):
     def ensemble_time_integrals(self, x0, T_check, n_traj: int, dt: float = 0.01) -> np.ndarray:
         """Feld (n_traj, len(T_check), 2) der Zeitintegrale, parallel."""
         return self._map("time_integral", n_traj, (x0, np.asarray(T_check, dtype=float), dt))
+
+
+class ModulatedPDMPSimulator(PDMPSimulator):
+    """Lagrange-Simulator für ModulatedAffineGenerator: Raten (k_j, λ_j) wechseln mit der Umgebung.
+
+    Exakt, ohne Zeitschritt. Die Umgebung J_t (Markov-Kette mit Generator Q) kommt aus dem
+    Strom spawn_key=(i, 6): erst eine Gleichverteilte für den Startzustand (aus π, falls
+    kein j0 gegeben ist), dann blockweise Haltezeiten und Sprungziele. Die Resets sind die
+    Zeitpunkte, an denen die kumulierte Rate Λ(t) = ∫_0^t λ_{J_s} ds die Punkte eines
+    Poisson-Prozesses mit Rate 1 überschreitet (Strom spawn_key=(i,), wie bei PDMPSimulator).
+    Zwischen den Ereignissen gilt α_t + c = (α_start + c) exp(K(t) − K(t_start)) mit
+    K(t) = ∫_0^t k_{J_s} ds.
+
+    Beides ist präfixstabil. Gleicher Index heißt gleiche Umgebung und gleiche Resetzeiten,
+    auch bei verschiedenem Startpunkt (synchrone Kopplung).
+
+    Parameters
+    ----------
+    generator : ModulatedAffineGenerator
+        Modell.
+    seed : int, default 0
+        Wurzel aller Zufallsströme.
+    n_workers : int, optional
+        Zahl der Prozesse für Ensembles (Ergebnis unabhängig davon).
+    """
+
+    def environment(self, i: int, T: float, j0: int | None = None):
+        """Wechselzeiten s_0 = 0 < s_1 < … ≤ T und Zustände j_m auf [s_m, s_{m+1}).
+
+        Returns
+        -------
+        s : np.ndarray
+            Wechselzeiten, beginnend mit 0.
+        states : np.ndarray of int
+            Umgebungszustand ab der jeweiligen Wechselzeit.
+        """
+        g = self.g
+        rng = np.random.default_rng(np.random.SeedSequence(self.seed, spawn_key=(i, 6)))
+        u0 = rng.random()
+        if j0 is None:
+            j0 = int(min(np.searchsorted(np.cumsum(g.pi), u0, side="right"), g.n_states - 1))
+        rates = -np.diag(g.Q)
+        jump = np.where(rates[:, None] > 0,
+                        (g.Q - np.diag(np.diag(g.Q))) / np.where(rates > 0, rates, 1.0)[:, None],
+                        0.0)
+        cum_jump = np.cumsum(jump, axis=1)
+        s, states, t, j = [0.0], [j0], 0.0, j0
+        while t <= T:
+            E = rng.exponential(size=_BLOCK)
+            U = rng.random(size=_BLOCK)
+            for e, u in zip(E, U):
+                if rates[j] <= 0:
+                    t = np.inf
+                    break
+                t += e / rates[j]
+                if t > T:
+                    break
+                j = int(min(np.searchsorted(cum_jump[j], u, side="right"), g.n_states - 1))
+                s.append(t)
+                states.append(j)
+        return np.asarray(s), np.asarray(states, dtype=int)
+
+    def _unit_points(self, i: int, L_max: float) -> np.ndarray:
+        """Poisson-Punkte mit Rate 1 in (0, L_max], blockweise (präfixstabil)."""
+        rng = self.rng(i)
+        chunks, last = [], 0.0
+        while last <= L_max:
+            r = last + np.cumsum(rng.exponential(1.0, size=_BLOCK))
+            chunks.append(r)
+            last = r[-1]
+        r = np.concatenate(chunks)
+        return r[r <= L_max]
+
+    @staticmethod
+    def _cumulative(s, rates_seg, t):
+        """∫_0^t rate ds für stückweise konstante Raten auf [s_m, s_{m+1})."""
+        knots = np.concatenate([[0.0], np.cumsum(rates_seg[:-1] * np.diff(s))])
+        m = np.searchsorted(s, t, side="right") - 1
+        return knots[m] + rates_seg[m] * (t - s[m]), knots
+
+    def resets(self, i: int, T: float, j0: int | None = None) -> np.ndarray:
+        """Resetzeiten in (0, T] (Zeitwechsel der Rate über Λ(t))."""
+        s, js = self.environment(i, T, j0)
+        lam = self.g.lam[js]
+        L_T, knots = self._cumulative(s, lam, np.asarray(T, dtype=float))
+        e = self._unit_points(i, float(L_T))
+        m = np.searchsorted(knots, e, side="right") - 1
+        return s[m] + (e - knots[m]) / lam[m]
+
+    def path(self, i: int, x0: float, times, j0: int | None = None) -> np.ndarray:
+        """α(t) auf einem aufsteigenden Zeitgitter, exakt."""
+        times = np.asarray(times, dtype=float)
+        T = float(times[-1])
+        s, js = self.environment(i, T, j0)
+        r = self.resets(i, T, j0)
+        K_t, _ = self._cumulative(s, self.g.k[js], times)
+        n = np.searchsorted(r, times, side="right")
+        last = np.concatenate([[0.0], r])[n]
+        K_last, _ = self._cumulative(s, self.g.k[js], last)
+        start = np.where(n > 0, self.g.reset_point, x0)
+        with np.errstate(over="ignore"):
+            return (start + self.g.c) * np.exp(K_t - K_last) - self.g.c
+
+    def environment_path(self, i: int, times, j0: int | None = None) -> np.ndarray:
+        """Umgebungszustand J_t auf einem Zeitgitter (gleicher Strom wie `path`)."""
+        times = np.asarray(times, dtype=float)
+        s, js = self.environment(i, float(times[-1]), j0)
+        return js[np.searchsorted(s, times, side="right") - 1]
+
+    def time_integral(self, i, x0, T_check, p=1.0):
+        """Nicht implementiert (Zeitmittel über `path` auf feinem Gitter bilden)."""
+        raise NotImplementedError("Zeitintegrale für die modulierte Umgebung fehlen noch")
 
 
 def _run_chunk(job):

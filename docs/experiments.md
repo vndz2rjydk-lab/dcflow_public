@@ -32,6 +32,7 @@ ergodicity.main(lam=1.0, n_ens=5_000)
     | [`weak_convergence.py`](#weak_convergencepy) | \(\lvert\mu_t(f)-\mu_\infty(f)\rvert\) gegen \(2\lVert f\rVert e^{-\lambda t}\) | `weak_convergence.png` |
     | [`plot_weak_star.py`](#plot_weak_starpy) | Schwach*-Konvergenz auf \(\hat{\mathbb R}\cong S^1\) | `weak_star_circle_plus.png`, `weak_star_circle_minus.png` |
     | [`plot_circle.py`](#plot_circlepy) | Ein Atom wandert nach \(\infty\) (sign = +1) | `circle.png` |
+    | [`tsallis_sphere_3d.py`](#tsallis_sphere_3dpy) | Maßentwicklung der angepassten Tsallis-Modelle auf \(S^2\) (\(p_T\)-Ebene), interaktiv | `tsallis_sphere_3d.html`, `tsallis_sphere_3d_summary.txt` |
     | [`validation_cern_protons.py`](#validation_cern_protonspy) | Ensemble-Vergleich \(\mu_\infty\) (Pareto) gegen Proton-\(p_T\)-Spektren (HEPData/CERN) | `validation_cern_protons.png`, `validation_cern_protons_summary.txt` |
 
 Gemeinsame Modellparameter: `k` (Driftrate, Standard 1.0), `lam` (Resetrate λ, 0.5), `alpha0` (Resetpunkt, 1.0).
@@ -548,3 +549,69 @@ python experiments/validation_cern_protons.py \
             data/validation/cern/HEPData-ins1784041-v1/Table_6.yaml \
     --column all --syst-label "full syst." --ptmin 3
 ```
+
+## Tsallis aus dem Pareto-Modell: `experiments/tsallis_modulated.py`
+
+Herleitung: [Tsallis aus dem Pareto-Modell](tsallis.md). Affine Drift \(v = k(\alpha + c)\) (Knie) und Raten
+\((k_j, \lambda_j)\), die mit einer Markov-Umgebung wechseln. Ausgabe `results/tsallis_modulated.png`,
+`results/tsallis_modulated_summary.txt`.
+
+| Option | Standard | Bedeutung |
+|---|---|---|
+| `--table YAML …` | – | HEPData-Tabellen, alle Spalten (ALICE Tabellen 5, 6) |
+| `--syst-label`, `--syst-corr` | alle, 0 | wie bei `validation_cern_protons.py` |
+| `--ptmin`, `--ptmax` | 0.3, ∞ | Fitbereich in GeV (Standard: voller Bereich) |
+| `--show` | 0 | Spalte für Spektrum und Pulls |
+| `--skip-synthetic` | aus | Teil A überspringen |
+| `--no-joint` | aus | gemeinsamen Fit B3 überspringen |
+| `--workers` | `os.cpu_count()` | Prozesse für die Fits (Ergebnis unabhängig davon) |
+| `--rh-min`, `--rh-max` | 0.5, 7 | Bereich des Profils \(\chi^2(r_h)\) (Schritt 0.25) |
+| `--suffix` | – | Anhang an die Ausgabedateien (z. B. `_full`), damit Läufe sich nicht überschreiben |
+
+| Teil | Vorgehen | Verwendete API |
+|---|---|---|
+| A1 affin | Konjugation (Kamm = verschobener Pareto-Kamm), Kamm und Duhamel gegen exakt, PDMP-Ensemble (KS) | `AffineDriftResetGenerator`, `shift_measure`, `stationary_measure`, `SemiGroupEvolution`, `PDMPSimulator` |
+| A2 moduliert | zwei Regime für \(\lambda\): Ensemble gegen \(\pi e^{uB}\mathbf 1\) (KS), Kamm gegen Momente, Grenzfälle langsam/schnell | `ModulatedAffineGenerator`, `ModulatedPDMPSimulator`, `stationary_measure_modulated`, `superstatistic_survival`, `fast_switching_index` |
+| B1 frei | voller Bereich je Klasse: M1 \((r, c)\), M2 \((r_h, \Delta, \lg\pi_h, \lg s, T_s)\) mit \(c = T_s(r_s+1)\), Tsallis; χ², AIC, Parameter an Schranken; zweiter Durchgang für M2 mit Starts aus den Nachbarklassen | `fit_binned`, `stationary_density_affine`, `stationary_density_modulated` |
+| B2 lokal | \(r_\text{loc}\) bei 5, 10, 15 GeV gegen 4.42 | `local_index` |
+| B3 gemeinsam | ein hartes Regime \(r_h\) für alle Klassen: Profil \(\chi^2(r_h)\) (parallel über Klassen), Fehler aus \(\Delta\chi^2 = 1\), Universalitätstest \(\Delta\chi^2\) mit Klassen − 1 Freiheitsgraden (nur mit `unc. syst.` gültig) | `fit_binned`, `ModulatedAffineGenerator.two_state` |
+
+```bash
+T5=data/validation/cern/HEPData-ins1784041-v1/Table_5.yaml
+T6=data/validation/cern/HEPData-ins1784041-v1/Table_6.yaml
+python experiments/tsallis_modulated.py --table $T5 $T6 --syst-label "unc. syst." --skip-synthetic
+python experiments/tsallis_modulated.py --table $T5 $T6 --syst-label "full syst." --syst-corr 0.5 \
+    --skip-synthetic --suffix _full
+```
+
+## `tsallis_sphere_3d.py`
+
+Interaktive Ansicht der Maßentwicklung \(\mu_t \to \mu_\infty\) der an die ALICE-Protonen angepassten Modelle
+([Tsallis aus dem Pareto-Modell](tsallis.md), Parameter aus Lauf 3, „full syst.“) auf der Riemann-Sphäre, gleiche
+Darstellung wie [`yosida_planar_sphere_3d.py`](#yosida_planar_sphere_3dpy). Ebene = Transversalimpuls
+\(p_T\in\mathbb R^2\) in GeV, Südpol \(p_T = 0\) (Reset), Nordpol \(p_T=\infty\); gezeigt wird das Bildmaß unter
+\(E = m_T - m \mapsto p_T\). Nach jedem Reset ist die Richtung gleichverteilt (Strom `spawn_key=(i, 7)`), \(\mu_t\)
+also drehsymmetrisch. Zeit in \(1/k\).
+
+| Auswahl | Werte |
+|---|---|
+| Modell | Tsallis (eine Phase, M1) Klasse I und X; λ wechselt (M2) Klasse I, V, X |
+| Start | alle bei \(p_T = 0\); Ring bei \(p_T = 3\) GeV |
+
+Rechnung: eine Phase als Duhamel-Kamm (6000 Knoten, `SemiGroupEvolution`), λ wechselt als Lagrange-Ensemble
+(`ModulatedPDMPSimulator`, 40 000 exakte Bahnen), \(t=\infty\) exakt aus \(P_\infty(E>e)\) zellweise. Kontrollen vor
+dem Schreiben: Masse, MMD\((t_{\max})\le 0.1\,\)MMD\((0)\), Gauß-Laguerre-Kamm von \(\mu_\infty\) gegen \(E[\alpha+c]\),
+Ensemble gegen Duhamel-Kamm (eine Phase). Ausgabe `results/tsallis_sphere_3d.html` (offline, braucht `plotly`) und
+`results/tsallis_sphere_3d_summary.txt` (Kontrollen, eine Zeile je Fall).
+
+```bash
+python experiments/tsallis_sphere_3d.py
+```
+
+- **CI:** `.github/workflows/tsallis_sphere.yml` läuft bei jedem Push auf `main`, der das Tsallis-Modell, die benutzten
+  Löser oder diese Skripte ändert (oder von Hand über „Run workflow"). Erst `tests/test_tsallis.py`, dann diese
+  Ansicht (bricht ab, wenn eine Kontrolle verletzt ist). HTML und Zusammenfassung werden nach `docs/interactive/`
+  committet, nur wenn sich etwas geändert hat. Messdaten braucht die CI nicht, die Fitparameter stehen im Skript;
+  nach einem neuen Fit `MODELS` in `tsallis_sphere_3d.py` von Hand nachziehen.
+- **GitHub Pages:** `pages.yml` veröffentlicht die Ansicht in `dcflow_public` zusammen mit der Yosida-Ansicht
+  (Startseite `pages/index.html`, direkt unter `…/dcflow_public/tsallis_sphere_3d.html`).

@@ -8,6 +8,8 @@ Das Modell: Datentyp, Generatoren und exakte Referenzen. `model/` importiert nic
     options:
       filters: ["!^_[^_]", "^_gauss_laguerre$"]
 
+::: dcflow.model.tsallis
+
 ::: dcflow.model.planar
 
 ::: dcflow.model.planar_diffusion
