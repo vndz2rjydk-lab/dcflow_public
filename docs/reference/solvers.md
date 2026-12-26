@@ -1,9 +1,9 @@
 # dcflow.solvers
 
-Zwei komplementäre Löser für dasselbe Modell. `solvers/` importiert nur `model/`.
+Two complementary solvers for the same model. `solvers/` imports only `model/`.
 
-- **Euler-Sicht** (`semigroup`): ganze Maße μ0 ↦ μ_t als Dirac-Kamm, deterministisch per Quadratur oder per Monte Carlo.
-- **Lagrange-Sicht** (`trajectories`): einzelne Teilchenbahnen mit exakten Resetzeiten, exakte Zeitintegrale, parallele Ensembles.
+- **Euler view** (`semigroup`): whole measures μ0 ↦ μ_t as Dirac combs, deterministic by quadrature or by Monte Carlo.
+- **Lagrange view** (`trajectories`): individual particle paths with exact reset times, exact time integrals, parallel ensembles.
 
 ::: dcflow.solvers.semigroup
 

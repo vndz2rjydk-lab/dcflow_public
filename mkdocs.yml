@@ -1,11 +1,11 @@
 site_name: dcflow
-site_description: Yosida-Halbgruppe als PDMP – Dirac-Kämme, RKHS, Wasserstein, Ergodizität
+site_description: Yosida semigroup as a PDMP – Dirac combs, RKHS, Wasserstein, ergodicity
 docs_dir: docs
 site_dir: site
 
 theme:
   name: material
-  language: de
+  language: en
   features:
     - navigation.sections
     - navigation.instant
@@ -20,23 +20,23 @@ theme:
       primary: indigo
       toggle:
         icon: material/weather-night
-        name: Dunkles Design
+        name: Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       primary: indigo
       toggle:
         icon: material/weather-sunny
-        name: Helles Design
+        name: Light mode
 
 nav:
-  - Start: index.md
-  - Modell und Mathematik: theory.md
-  - Architektur: architecture.md
-  - Experimente: experiments.md
-  - Validierung (ALICE-Protonen): validation.md
-  - Tsallis aus dem Pareto-Modell: tsallis.md
+  - Home: index.md
+  - Model and mathematics: theory.md
+  - Architecture: architecture.md
+  - Experiments: experiments.md
+  - Validation (ALICE protons): validation.md
+  - Tsallis from the Pareto model: tsallis.md
   - Tests: tests.md
-  - API-Referenz:
+  - API reference:
       - reference/index.md
       - model: reference/model.md
       - solvers: reference/solvers.md
@@ -45,7 +45,7 @@ nav:
 
 plugins:
   - search:
-      lang: de
+      lang: en
   - mkdocstrings:
       default_handler: python
       handlers:

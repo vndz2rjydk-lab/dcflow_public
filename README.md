@@ -7,7 +7,68 @@ Measures are represented as **Dirac combs** in the space M(ℝ) (predual C₀(�
 Lagrangian simulation. Convergence is measured with **RKHS distances (MMD)** and the
 **Wasserstein metric W₁**. The goal is to study **ergodicity** (Birkhoff).
 
-> The detailed documentation, the code comments and the docstrings are written in German.
+> The documentation is in English. Code comments, docstrings and the output of the scripts are in German.
+
+## Why this could be useful
+
+- **A test bed with exact answers.** PDMPs are the basis of modern non-reversible MCMC samplers (Zig-Zag, bouncy
+  particle), and their convergence is usually studied with bounds that are hard to check numerically. Here the
+  stationary measure, the autocorrelation, the coupling rate and the relaxation in every metric are known in closed
+  form. Samplers, discretizations and discrepancy measures can be tested against ground truth instead of against
+  another simulation.
+- **One model, several metrics.** The same process relaxes at different rates in total variation, W₁, MMD and an L²
+  norm (see `docs/theory.md`). The project makes these differences visible and measurable, which matters when a
+  metric is chosen to certify convergence.
+- **Approximation of semigroups in practice.** The Yosida approximation exp(−tH_ν) is a Poisson mixture of resolvents,
+  equivalent to a random clock. Its error against exp(−tH), its relation to backward Euler and its effect on rates and
+  frequencies are computed exactly on the grid, so abstract convergence-rate theorems can be compared with numbers.
+- **Reset processes in physics.** Drift with random resets describes Fermi acceleration, stochastic resetting and
+  damped quantum systems with re-preparation. The same code covers the classical, diffusive and quantum versions, and
+  it reproduces measured proton spectra at the LHC with a Tsallis form derived from the model (see below).
+
+## Related work
+
+The project builds on four research areas. The works below are the most relevant ones for this code.
+
+**PDMP theory and PDMP sampling**
+
+| Researchers | Result | Relevance here |
+|---|---|---|
+| Mark Davis | Introduced PDMPs: *Piecewise-deterministic Markov processes: a general class of non-diffusion stochastic models*, J. R. Stat. Soc. B (1984); *Markov Models and Optimization*, Chapman & Hall (1993) | Framework of the whole project: flow, jump rate, jump kernel, extended generator |
+| Joris Bierkens | Zig-Zag sampler (with Fearnhead and Roberts), *The Zig-Zag process and super-efficient sampling for Bayesian analysis of big data*, Ann. Statist. (2019); *Ergodicity of the zigzag process* (with Roberts and Zitt), Ann. Appl. Probab. (2019) | PDMPs as exact samplers; ergodicity and convergence of PDMPs |
+| Andrew Chin, Akihiko Nishimura | *MCMC using bouncy Hamiltonian dynamics: a unifying framework for Hamiltonian Monte Carlo and piecewise deterministic Markov process samplers* (2024) | Connects deterministic flows with random events, as in the reset dynamics here |
+| Romain Azaïs | Nonparametric estimation for PDMPs from observed paths, e.g. of the inter-jump time distribution (with Dufour and Gégout-Petit), Scand. J. Stat. (2014) | Inferring flow and jump rate from data, the inverse of what the simulator does |
+<!-- TODO: add verified references for Tatang Demano, Paul Dobson, Konstantinos Zygalakis and Solune Denis -->
+
+**Semigroups and the Yosida approximation**
+
+| Researchers | Result | Relevance here |
+|---|---|---|
+| Alexander Gomilko, Sylwia Kosowicz, Yuri Tomilov | Convergence rates for approximations of operator semigroups via functional calculus: *On convergence rates in approximation theory for operator semigroups* (Gomilko, Tomilov), J. Funct. Anal. (2014); *A general approach to approximation theory of operator semigroups*, J. Math. Pures Appl. (2019) | Rates for Yosida- and Euler-type approximations, compared numerically in `experiments/yosida*.py` |
+| Vidmantas Bentkus | Optimal operator-norm error bounds for semigroup approximations (with Paulauskas), *Optimal error estimates in operator-norm approximations of semigroups*, Lett. Math. Phys. (2004) | Sharp constants for the error of exp(−tH_ν) against exp(−tH) |
+<!-- TODO: add a verified reference for Meng -->
+
+**MMD and RKHS**
+
+| Researchers | Result | Relevance here |
+|---|---|---|
+| Arthur Gretton | Maximum mean discrepancy and the kernel two-sample test: *A kernel two-sample test* (with Borgwardt, Rasch, Schölkopf, Smola), JMLR (2012) | MMD is the main distance between Dirac combs in this project |
+| Antonin Schrab | *MMD aggregated two-sample test* (with Kim, Albert, Laurent, Guedj, Gretton), JMLR (2023): adaptive kernel choice without data splitting | Choice of kernel bandwidth for the MMD comparisons |
+| Masha Naslidnyk | Kernel quantile embeddings and the associated probability metrics (with Chau, Briol, Muandet, 2025) | Links kernel embeddings with quantile-based metrics such as W₁ in 1D |
+<!-- TODO: add a verified reference for Ribero -->
+
+**Wasserstein distances and optimal transport**
+
+| Researchers | Result | Relevance here |
+|---|---|---|
+| Cédric Villani | *Topics in Optimal Transportation*, AMS (2003); *Optimal Transport: Old and New*, Springer (2009) | Foundations of W₁ and of convergence of Markov processes in Wasserstein distance |
+| Luigi Ambrosio, Giuseppe Savaré | *Gradient Flows in Metric Spaces and in the Space of Probability Measures* (with Gigli), Birkhäuser (2005, 2nd ed. 2008) | Evolution equations for measures as curves in Wasserstein space |
+| Gabriel Peyré | *Computational Optimal Transport* (with Cuturi), Found. Trends Mach. Learn. (2019) | Numerical computation of transport distances between discrete measures |
+| Philippe Rigollet | Statistical optimal transport: *Minimax estimation of smooth optimal transport maps* (with Hütter), Ann. Statist. (2021); *Statistical Optimal Transport* lecture notes (with Chewi and Niles-Weed, 2024) | Sample-based estimation of W₁ and its rate T^(−1/2), as in acceptance criterion 3 |
+| Gabriele Steidl | *From optimal transport to discrepancy* (with Neumayer), Handbook of Mathematical Models and Algorithms in Computer Vision and Imaging (2021) | Relation between Wasserstein distances and MMD-type discrepancies, the two metrics used here |
+| Yair Shenfeld | *The Brownian transport map* (with Mikulincer), Probab. Theory Relat. Fields (2024) | Transport maps built from diffusion flows |
+| Ricardo Baptista | *On the representation and learning of monotone triangular transport maps* (with Marzouk and Zahm), Found. Comput. Math. (2023) | Learning transport maps from samples, e.g. for measured spectra |
+<!-- TODO: add verified references for Markus Heinonen and Daniel Waxman -->
 
 ## Model
 
@@ -39,7 +100,7 @@ proton–proton collisions at √s = 13 TeV, in ten event-multiplicity classes f
 ([HEPData ins1784041](https://www.hepdata.net/record/ins1784041), tables 5 and 6). Measured spectra are
 well known to follow a **Tsallis form**: thermal-like at low p_T, a knee, then a power-law tail. We derived this form
 from the drift-reset model itself, without leaving the measure-space / Dirac-comb / Duhamel construction
-(derivation in German: [`docs/tsallis.md`](docs/tsallis.md)).
+(derivation: [`docs/tsallis.md`](docs/tsallis.md)).
 
 ### The Tsallis model
 
@@ -72,7 +133,7 @@ In short: one drift-reset mechanism with a knee and a rarely occurring hard phas
 **Limits.** These fits test the shape of the stationary distribution, not the dynamics (ergodicity, relaxation), and
 only ratios to k are observable. M2 is phenomenological: the hard regime plays the role usually given to hard QCD
 scattering. Its own asymptotic index is not determined by data up to 20 GeV (only bounded from above); data at higher
-p_T would settle it. Full runs, tables and error treatment (in German): [`docs/tsallis.md`](docs/tsallis.md) §6 and
+p_T would settle it. Full runs, tables and error treatment: [`docs/tsallis.md`](docs/tsallis.md) §6 and
 [`docs/validation.md`](docs/validation.md).
 
 Code: `src/dcflow/model/tsallis.py`, `ModulatedPDMPSimulator` in `src/dcflow/solvers/trajectories.py`,

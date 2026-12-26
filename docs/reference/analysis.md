@@ -1,7 +1,7 @@
 # dcflow.analysis
 
-Auswertung auf Arrays und `DiracMeasure`. Kennt weder Löser noch Generator; exakte Referenzen
-werden als Zahlen oder Callables übergeben.
+Evaluation on arrays and `DiracMeasure`. Knows neither solvers nor generators; exact references
+are passed in as numbers or callables.
 
 ::: dcflow.analysis.observables
 

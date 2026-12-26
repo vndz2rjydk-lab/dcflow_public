@@ -1,17 +1,19 @@
-# API-Referenz
+# API reference
 
-Diese Seiten werden mit [mkdocstrings](https://mkdocstrings.github.io/) automatisch aus den
-Docstrings im Quellcode (`src/dcflow/`) erzeugt. Wenn sich Code oder Docstrings ändern,
-aktualisiert sich die Referenz beim nächsten `mkdocs build` bzw. live bei `mkdocs serve`.
-Jeder Eintrag lässt sich über „Source code“ aufklappen.
+These pages are generated automatically by [mkdocstrings](https://mkdocstrings.github.io/) from the
+docstrings in the source code (`src/dcflow/`). When code or docstrings change, the reference is updated
+on the next `mkdocs build`, or live with `mkdocs serve`. Each entry can be expanded via "Source code".
 
-| Paket | Inhalt | Darf importieren |
+!!! note
+    The docstrings themselves are written in German; only the surrounding documentation is in English.
+
+| Package | Contents | May import |
 |---|---|---|
-| [`dcflow.model`](model.md) | Datentyp `DiracMeasure`, Generatoren (1D/2D), stationäres Maß, exakte Referenzen | nur `model` |
-| [`dcflow.solvers`](solvers.md) | Euler-Sicht (`SemiGroupEvolution`) und Lagrange-Sicht (`PDMPSimulator`) | `model` |
-| [`dcflow.analysis`](analysis.md) | MMD, W1, Birkhoff-Mittel, Autokorrelation, Spektrum, Kopplung | `DiracMeasure` als Datentyp |
-| [`dcflow.viz`](viz.md) | Kleine Plot-Helfer | – |
+| [`dcflow.model`](model.md) | Data type `DiracMeasure`, generators (1D/2D), stationary measure, exact references | only `model` |
+| [`dcflow.solvers`](solvers.md) | Euler view (`SemiGroupEvolution`) and Lagrange view (`PDMPSimulator`) | `model` |
+| [`dcflow.analysis`](analysis.md) | MMD, W1, Birkhoff averages, autocorrelation, spectrum, coupling | `DiracMeasure` as a data type |
+| [`dcflow.viz`](viz.md) | Small plotting helpers | – |
 
-Docstring-Konvention: [NumPy-Stil](https://numpydoc.readthedocs.io/en/latest/format.html)
-(`Parameters`, `Returns`, `Raises`, `Examples`). Mathematische Formeln stehen im Docstring
-als Unicode (z. B. `μ_t = e^{−λt} φ_t#μ0`), damit sie auch im Editor und in `help()` lesbar bleiben.
+Docstring convention: [NumPy style](https://numpydoc.readthedocs.io/en/latest/format.html)
+(`Parameters`, `Returns`, `Raises`, `Examples`). Mathematical formulas in docstrings are written
+in Unicode (e.g. `μ_t = e^{−λt} φ_t#μ0`), so they stay readable in the editor and in `help()`.

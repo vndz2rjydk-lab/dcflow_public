@@ -1,6 +1,6 @@
 # dcflow.model
 
-Das Modell: Datentyp, Generatoren und exakte Referenzen. `model/` importiert nichts außerhalb von `model/`.
+The model: data type, generators and exact references. `model/` imports nothing outside of `model/`.
 
 ::: dcflow.model.measures
 

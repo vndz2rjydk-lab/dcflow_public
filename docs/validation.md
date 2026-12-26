@@ -1,116 +1,117 @@
-# Validierung gegen Messdaten: Proton-Spektren (ALICE, pp 13 TeV)
+# Validation against measured data: proton spectra (ALICE, pp 13 TeV)
 
-Stand: 2026-12-24. Skript: `experiments/validation_cern_protons.py`, Analyse: `dcflow.analysis.spectra`,
-Tests: `tests/test_spectra.py`. Planung und Diskussion: `validation-chat.txt` (Protokoll außerhalb
-des Repositorys); diese Seite ist die maßgebliche Dokumentation der Ergebnisse.
+As of 2026-12-24. Script: `experiments/validation_cern_protons.py`, analysis: `dcflow.analysis.spectra`,
+tests: `tests/test_spectra.py`. Planning and discussion: `validation-chat.txt` (log outside the
+repository); this page is the authoritative documentation of the results. The extension to the full
+\(p_T\) range is described in [Tsallis from the Pareto model](tsallis.md).
 
-!!! success "Ergebnis in einem Satz"
-    Für \(p_T \gtrsim 4\) GeV beschreibt das stationäre Maß \(\mu_\infty\) des multiplikativen
-    Reset-Prozesses (`sign = +1`) die ALICE-\(p+\bar p\)-Spektren in **allen zehn
-    Multiplizitätsklassen mit einem gemeinsamen** \(\lambda/k = 4.42 \pm 0.02 \pm 0.03\)
-    (± ≈ 0.1 korreliert). Unterhalb von 2–4 GeV wird \(\mu_\infty\) klar verworfen; dort beschreibt
-    nur eine Tsallis-Form die Daten.
+!!! success "Result in one sentence"
+    For \(p_T \gtrsim 4\) GeV the stationary measure \(\mu_\infty\) of the multiplicative
+    reset process (`sign = +1`) describes the ALICE \(p+\bar p\) spectra in **all ten
+    multiplicity classes with a common** \(\lambda/k = 4.42 \pm 0.02 \pm 0.03\)
+    (± ≈ 0.1 correlated). Below 2–4 GeV \(\mu_\infty\) is clearly rejected; there only a
+    Tsallis form describes the data.
 
-!!! warning "Was das nicht ist"
-    Kein Test der Dynamik. Die Daten sind eine Momentaufnahme einer Einzeitverteilung. Beobachtbar
-    ist nur das Verhältnis \(\lambda/k\), weder \(k\) noch \(\lambda\) einzeln. Ergodizität, Kohärenz,
-    Kopplung und Relaxation bleiben ungetestet. Ein universeller Potenzgesetz-Schwanz bei hohem
-    \(p_T\) wird auch von harter QCD-Streuung erwartet; die Daten sind mit dem Modell verträglich,
-    unterscheiden es aber nicht von dieser Erklärung.
+!!! warning "What this is not"
+    Not a test of the dynamics. The data are a snapshot of a one-time distribution. Only the ratio
+    \(\lambda/k\) is observable, neither \(k\) nor \(\lambda\) separately. Ergodicity, coherence,
+    coupling and relaxation remain untested. A universal power-law tail at high
+    \(p_T\) is also expected from hard QCD scattering; the data are consistent with the model,
+    but do not distinguish it from this explanation.
 
 ---
 
-## 1. Verbindung zwischen Modell und Daten
+## 1. Link between model and data
 
-Mit `sign = +1` wächst \(p\) exponentiell, \(\dot p = kp\), und springt mit Rate \(\lambda\) zurück
-nach \(p_0\) (Fermi-Mechanismus, multiplikativer Prozess mit Reset). Das stationäre Maß ist die
-Pareto-Verteilung
+With `sign = +1`, \(p\) grows exponentially, \(\dot p = kp\), and jumps back to \(p_0\) at rate \(\lambda\)
+(Fermi mechanism, multiplicative process with reset). The stationary measure is the
+Pareto distribution
 
 \[
 P(p > a) = (a/p_0)^{-r}, \qquad \frac{dN}{dp} \propto p^{-(r+1)}, \qquad r = \lambda/k .
 \]
 
-Mit \(\alpha = p_0/p\) wird daraus genau das `sign = −1`-Modell mit \(\alpha_0 = 1\):
-\(F_\infty(a) = a^r\) auf \((0,1]\), \(E_\infty[\alpha^q] = r/(r+q)\). Die exakten Referenzen in
-`model/generators.py` gelten deshalb unverändert.
+With \(\alpha = p_0/p\) this becomes exactly the `sign = −1` model with \(\alpha_0 = 1\):
+\(F_\infty(a) = a^r\) on \((0,1]\), \(E_\infty[\alpha^q] = r/(r+q)\). The exact references in
+`model/generators.py` therefore apply unchanged.
 
-Endliche Zeit (Dirac-Start, Duhamel): \(\mu_t\) ist das Potenzgesetz, abgeschnitten bei
-\(p_{\max} = p_0 e^{kt}\). Das gibt einen zusätzlichen Parameter \(kt\).
+Finite time (Dirac start, Duhamel): \(\mu_t\) is the power law truncated at
+\(p_{\max} = p_0 e^{kt}\). This adds one parameter \(kt\).
 
-## 2. Daten
+## 2. Data
 
-| HEPData | Experiment | Inhalt | Verwendung |
+| HEPData | Experiment | Contents | Use |
 |---|---|---|---|
-| `ins1784041` | ALICE, pp 13 TeV | Tabellen 5 und 6: \(p+\bar p\), \(\frac{1}{N_\mathrm{evt}}\frac{d^2N}{dy\,dp_T}\), \(\lvert y\rvert<0.5\), 0.3–20 GeV (44 Bins), V0M-Klassen I (höchste Multiplizität) bis X (niedrigste) | **Hauptdatensatz** |
-| `ins1608166` | CMS, pp 13 TeV | \(\pi, K, p\) über \(dE/dx\), 0.1–1.7 GeV | nicht ausgewertet (kein Schwanz) |
-| `ins1123117` | CMS, pp 0.9/2.76/7 TeV | wie oben | nicht ausgewertet |
+| `ins1784041` | ALICE, pp 13 TeV | Tables 5 and 6: \(p+\bar p\), \(\frac{1}{N_\mathrm{evt}}\frac{d^2N}{dy\,dp_T}\), \(\lvert y\rvert<0.5\), 0.3–20 GeV (44 bins), V0M classes I (highest multiplicity) to X (lowest) | **main data set** |
+| `ins1608166` | CMS, pp 13 TeV | \(\pi, K, p\) via \(dE/dx\), 0.1–1.7 GeV | not analyzed (no tail) |
+| `ins1123117` | CMS, pp 0.9/2.76/7 TeV | as above | not analyzed |
 
-Fehler in den ALICE-Tabellen: `stat`, `full syst.` und `unc. syst.`. `unc. syst.` ist der zwischen
-den Multiplizitätsklassen unkorrelierte **Teil** von `full syst.`; beide zu addieren zählt doppelt.
-Die Korrelation der Systematik zwischen \(p_T\)-Bins ist nicht angegeben.
+Errors in the ALICE tables: `stat`, `full syst.` and `unc. syst.`. `unc. syst.` is the **part** of
+`full syst.` that is uncorrelated between multiplicity classes; adding both counts it twice.
+The correlation of the systematics between \(p_T\) bins is not given.
 
-Die Dateien liegen in `data/validation/cern/` und werden nicht committet.
+The files live in `data/validation/cern/` and are not committed.
 
-## 3. Methode
+## 3. Method
 
-| Schritt | Umsetzung |
+| Step | Implementation |
 |---|---|
-| Modell | Binmittel von \(p^{-(r+1)}\), Normierung frei; abgeschnittene Variante mit \(\ln p_{\max}\) |
-| Vergleich | Tsallis/Lévy \(dN/dp_T \propto p_T[1+(m_T-m)/(nC)]^{-n}\) (Standardform für Hadronspektren) |
-| Anpassung | \(\chi^2\) mit Kovarianz \(C = \mathrm{diag}(\sigma_\mathrm{stat}^2) + (1-\rho)\,\mathrm{diag}(\sigma_\mathrm{syst}^2) + \rho\,\sigma_\mathrm{syst}\sigma_\mathrm{syst}^T\), Normierung analytisch profiliert, Fehler aus der Krümmung von \(\chi^2\) |
-| Mehrfachstart | Pareto-Fit von \(r \in \{1, 2, 3, 4.5, 6, 9\}\); bei \(\rho = 0.9\) hat \(\chi^2\) Nebenminima (flache Form mit kleiner Normierung), ein einzelner Start blieb dort hängen |
-| Modellvergleich | AIC auf demselben Bereich |
-| Lokaler Index | Pareto-Fit für steigendes \(p_{T,\min}\) |
-| Universalität | gewichtetes Mittel von \(r\) über die Klassen und \(\chi^2\) gegen Konstanz |
-| Einsatz des Potenzgesetzes | kleinste Schwelle, ab der der Pareto-Fit für diese und alle größeren Schwellen \(p \ge 0.05\) erreicht (`power_law_onset`) |
+| Model | bin averages of \(p^{-(r+1)}\), free normalization; truncated variant with \(\ln p_{\max}\) |
+| Comparison | Tsallis/Lévy \(dN/dp_T \propto p_T[1+(m_T-m)/(nC)]^{-n}\) (standard form for hadron spectra) |
+| Fit | \(\chi^2\) with covariance \(C = \mathrm{diag}(\sigma_\mathrm{stat}^2) + (1-\rho)\,\mathrm{diag}(\sigma_\mathrm{syst}^2) + \rho\,\sigma_\mathrm{syst}\sigma_\mathrm{syst}^T\), normalization profiled analytically, errors from the curvature of \(\chi^2\) |
+| Multistart | Pareto fit from \(r \in \{1, 2, 3, 4.5, 6, 9\}\); at \(\rho = 0.9\), \(\chi^2\) has local minima (flat shape with small normalization), and a single start got stuck there |
+| Model comparison | AIC on the same range |
+| Local index | Pareto fit for increasing \(p_{T,\min}\) |
+| Universality | weighted mean of \(r\) over the classes and \(\chi^2\) against constancy |
+| Onset of the power law | smallest threshold from which the Pareto fit reaches \(p \ge 0.05\) for this and all larger thresholds (`power_law_onset`) |
 
-Fehlerannahmen, die die Wahrheit einklammern:
+Error assumptions that bracket the truth:
 
-- `full syst.`, \(\rho = 0\): großzügig (Fehler je Bin zu groß, \(\chi^2/\mathrm{ndf} \ll 1\)).
-- `full syst.`, \(\rho = 0.5\) und \(0.9\): realistischer für die Form.
-- `unc. syst.` + `stat`: streng; richtig für den **Vergleich der Klassen**, für die absolute
-  Form eher zu streng (der allen Bins gemeinsame Teil fehlt).
+- `full syst.`, \(\rho = 0\): generous (per-bin errors too large, \(\chi^2/\mathrm{ndf} \ll 1\)).
+- `full syst.`, \(\rho = 0.5\) and \(0.9\): more realistic for the shape.
+- `unc. syst.` + `stat`: strict; correct for **comparing the classes**, rather too strict for the absolute
+  shape (the part common to all bins is missing).
 
-## 4. Prüfung der Auswertung (synthetisch)
+## 4. Checking the analysis (synthetic)
 
-| Stichprobe (\(n = 20\,000\), \(p_0 = 3\) GeV) | \(\hat r\) | KS p | AD p | Momente p | Urteil |
+| Sample (\(n = 20\,000\), \(p_0 = 3\) GeV) | \(\hat r\) | KS p | AD p | Moments p | Verdict |
 |---|---|---|---|---|---|
-| Modell-Ensemble (PDMP, `sign = +1`, \(\lambda/k = 1.7\)) | 1.697 ± 0.012 | 0.40 | 0.58 | 0.85 | besteht, \(\hat r\) korrekt, Hill-Index flach |
-| Tsallis-Kontrolle (\(n = 7\), \(C = 0.18\) GeV) | 4.26 ± 0.03 | 0.005 | 0.005 | 0.005 | verworfen (Bootstrap-Untergrenze), Hill-Index driftet |
+| Model ensemble (PDMP, `sign = +1`, \(\lambda/k = 1.7\)) | 1.697 ± 0.012 | 0.40 | 0.58 | 0.85 | passes, \(\hat r\) correct, Hill index flat |
+| Tsallis control (\(n = 7\), \(C = 0.18\) GeV) | 4.26 ± 0.03 | 0.005 | 0.005 | 0.005 | rejected (bootstrap lower bound), Hill index drifts |
 
-\(W_1\) in \(\arctan\alpha\) trennt die beiden nicht (Kontrolle 4.4·10⁻³, Modell 7.4·10⁻³) und dient
-nur der Beschreibung, nicht der Entscheidung.
+\(W_1\) in \(\arctan\alpha\) does not separate the two (control 4.4·10⁻³, model 7.4·10⁻³) and serves
+only for description, not for the decision.
 
-## 5. Ergebnisse
+## 5. Results
 
-### 5.1 Voller Bereich (0.3–20 GeV): Potenzgesetz verworfen
+### 5.1 Full range (0.3–20 GeV): power law rejected
 
-| | \(\chi^2/\mathrm{ndf}\) (Klassen I–X) |
+| | \(\chi^2/\mathrm{ndf}\) (classes I–X) |
 |---|---|
 | Pareto \(\mu_\infty\) | 3546–4510 / 41–42 |
-| Pareto mit Abschneidung | identisch (Abschneidung jenseits der Daten) |
-| Tsallis | 8.9–31.7 / 40–41, \(n\) von 10.1 (I) bis 7.1 (X) |
+| Pareto with truncation | identical (truncation beyond the data) |
+| Tsallis | 8.9–31.7 / 40–41, \(n\) from 10.1 (I) to 7.1 (X) |
 
-Der lokale Index steigt von ≈ 1.6 bei 0.3 GeV auf ≈ 4.3 bei 3 GeV: das Spektrum ist bei kleinem
-\(p_T\) gekrümmt (Protonmasse, radialer Fluss).
+The local index rises from ≈ 1.6 at 0.3 GeV to ≈ 4.3 at 3 GeV: the spectrum is curved at small
+\(p_T\) (proton mass, radial flow).
 
-### 5.2 Schwanz ab 3 GeV: abhängig von den Fehlerannahmen
+### 5.2 Tail from 3 GeV: depends on the error assumptions
 
-| Fehlerannahme | Pareto \(\chi^2/\mathrm{ndf}\) | besteht in | \(\chi^2\) Konstanz von \(r\) |
+| Error assumption | Pareto \(\chi^2/\mathrm{ndf}\) | passes in | \(\chi^2\) constancy of \(r\) |
 |---|---|---|---|
 | `full syst.`, \(\rho = 0\) | 0.7–3.1 / 12–13 | 10/10 | 7.5/9 (p = 0.58) |
 | `full syst.`, \(\rho = 0.5\) | 1.2–5.5 / 13 | 10/10 | 11.8/9 (p = 0.23) |
 | `full syst.`, \(\rho = 0.9\) | 3.3–18.0 / 12–13 | 10/10 (p ≥ 0.16) | 26.6/9 (p = 0.002) |
 | `unc. syst.` | 4.9–35.0 / 12–13 | 8/10 (I: p = 0.002, II: p = 0.0009) | 63.5/9 (p = 3·10⁻¹⁰) |
 
-Ab 3 GeV steigt \(r\) fast monoton von Klasse I (4.25) bis X (4.62). In den Klassen I und II ist die
-Krümmung bei 3 GeV noch nicht abgeklungen; Tsallis ist dort besser (ΔAIC ≈ 6–17).
+From 3 GeV, \(r\) rises almost monotonically from class I (4.25) to X (4.62). In classes I and II the
+curvature at 3 GeV has not yet died out; Tsallis is better there (ΔAIC ≈ 6–17).
 
-### 5.3 Schwanz ab 4 und 5 GeV: gemeinsamer Index (strenge Fehler, `unc. syst.`)
+### 5.3 Tail from 4 and 5 GeV: common index (strict errors, `unc. syst.`)
 
-| Klasse | \(r\) ab 4 GeV | \(\chi^2/\mathrm{ndf}\) | \(r\) ab 5 GeV |
+| Class | \(r\) from 4 GeV | \(\chi^2/\mathrm{ndf}\) | \(r\) from 5 GeV |
 |---|---|---|---|
-| I (höchste Multiplizität) | 4.409 ± 0.057 | 2.2/8 | 4.422 ± 0.095 |
+| I (highest multiplicity) | 4.409 ± 0.057 | 2.2/8 | 4.422 ± 0.095 |
 | II | 4.466 ± 0.046 | 5.3/8 | 4.463 ± 0.073 |
 | III | 4.424 ± 0.047 | 1.4/8 | 4.442 ± 0.074 |
 | IV | 4.417 ± 0.048 | 3.6/8 | 4.469 ± 0.076 |
@@ -119,111 +120,112 @@ Krümmung bei 3 GeV noch nicht abgeklungen; Tsallis ist dort besser (ΔAIC ≈ 6
 | VII | 4.403 ± 0.059 | 1.6/8 | 4.429 ± 0.097 |
 | VIII | 4.501 ± 0.071 | 6.1/8 | 4.434 ± 0.121 |
 | IX | 4.337 ± 0.067 | 6.1/8 | 4.422 ± 0.109 |
-| X (niedrigste) | 4.518 ± 0.117 | 0.9/7 | 4.586 ± 0.220 |
-| **gewichtetes Mittel** | **4.417 ± 0.018** | | **4.441** |
-| **\(\chi^2\) Konstanz** | **6.2/9 (p = 0.72)** | | **1.1/9 (p = 0.999)** |
+| X (lowest) | 4.518 ± 0.117 | 0.9/7 | 4.586 ± 0.220 |
+| **weighted mean** | **4.417 ± 0.018** | | **4.441** |
+| **\(\chi^2\) constancy** | **6.2/9 (p = 0.72)** | | **1.1/9 (p = 0.999)** |
 
-Der Pareto-Fit besteht in jeder Klasse (p ≥ 0.60 ab 4 GeV, p ≥ 0.44 ab 5 GeV), ohne Trend über die
-Multiplizität. Die scheinbare Multiplizitätsabhängigkeit ab 3 GeV war die Restkrümmung: Klasse I
-geht von 4.25 (ab 3 GeV) auf 4.41 (ab 4 GeV) und 4.42 (ab 5 GeV).
+The Pareto fit passes in every class (p ≥ 0.60 from 4 GeV, p ≥ 0.44 from 5 GeV), with no trend over
+multiplicity. The apparent multiplicity dependence from 3 GeV was the residual curvature: class I
+goes from 4.25 (from 3 GeV) to 4.41 (from 4 GeV) and 4.42 (from 5 GeV).
 
-### 5.4 Bester Wert
+### 5.4 Best value
 
 \[
-\lambda/k = 4.42 \pm 0.02\,(\text{stat. + klassenunkorreliert}) \pm 0.03\,(\text{Schwelle 4 vs. 5 GeV})
-\pm \approx 0.1\,(\text{allen Klassen gemeinsame Systematik})
+\lambda/k = 4.42 \pm 0.02\,(\text{stat. + class-uncorrelated}) \pm 0.03\,(\text{threshold 4 vs. 5 GeV})
+\pm \approx 0.1\,(\text{systematics common to all classes})
 \]
 
-also \(dN/dp_T \propto p_T^{-5.4}\) für \(p_T \gtrsim 4\) GeV in allen Multiplizitätsklassen.
-Der letzte Fehler ist eine grobe obere Abschätzung aus den `full syst.`-Fehlern je Klasse
-(≈ 0.13 ab 4 GeV), die sich beim Mitteln nicht verkleinern.
+i.e. \(dN/dp_T \propto p_T^{-5.4}\) for \(p_T \gtrsim 4\) GeV in all multiplicity classes.
+The last error is a rough upper estimate from the `full syst.` errors per class
+(≈ 0.13 from 4 GeV), which do not shrink when averaging.
 
-Zum Vergleich: kosmische Strahlung hat \(\lambda/k \approx 1.7\). Der Wert ist also kein
-universeller Fermi-Index über verschiedene Systeme, nur innerhalb dieses Systems gleich.
+For comparison: cosmic rays have \(\lambda/k \approx 1.7\). The value is therefore not a
+universal Fermi index across different systems, only the same within this system.
 
-### 5.5 Weitere Befunde
+### 5.5 Further findings
 
-- **Abschneidung (endliche Zeit):** \(\ln p_{\max} \approx 4.0\)–4.1, also \(p_{\max} \approx 55\)–60 GeV,
-  oberhalb des letzten Bins (20 GeV). Kein zusätzlicher Inhalt; nur die Schranke
+- **Truncation (finite time):** \(\ln p_{\max} \approx 4.0\)–4.1, i.e. \(p_{\max} \approx 55\)–60 GeV,
+  above the last bin (20 GeV). No additional content; only the bound
   \(kt \gtrsim \ln(20/3) \approx 1.9\).
-- **Pareto gegen Tsallis im Schwanz:** nicht unterscheidbar. Pareto hat fast überall das kleinere
-  AIC, aber nur um ΔAIC ≲ 2. Ab 5 GeV läuft Tsallis in vier Klassen an die Schranke \(C \to 0.01\)
-  und wird selbst zu einem Potenzgesetz in \(m_T - m\).
-### 5.6 Einsatz des Potenzgesetzes je Klasse (strenge Fehler, `unc. syst.`)
+- **Pareto versus Tsallis in the tail:** indistinguishable. Pareto has the smaller AIC almost everywhere,
+  but only by ΔAIC ≲ 2. From 5 GeV, Tsallis runs into the bound \(C \to 0.01\) in four classes
+  and itself becomes a power law in \(m_T - m\).
 
-Kleinste Schwelle \(p_{T,\min}\), ab der der Pareto-Fit für diese und alle größeren Schwellen
-\(p \ge 0.05\) erreicht (`power_law_onset`), dazu der Index, der genau ab dieser Schwelle folgt:
+### 5.6 Onset of the power law per class (strict errors, `unc. syst.`)
 
-| Klasse | I | II | III | IV | V | VI | VII | VIII | IX | X |
+Smallest threshold \(p_{T,\min}\) from which the Pareto fit reaches \(p \ge 0.05\) for this and all larger
+thresholds (`power_law_onset`), together with the index obtained from exactly this threshold:
+
+| Class | I | II | III | IV | V | VI | VII | VIII | IX | X |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Einsatz [GeV] | 3.2 | 3.2 | 3.0 | 3.0 | 3.0 | 3.0 | 2.8 | 2.8 | 3.0 | 2.4 |
-| \(r\) ab Einsatz | 4.33 ± 0.03 | 4.39 ± 0.03 | 4.35 ± 0.03 | 4.36 ± 0.03 | 4.36 ± 0.03 | 4.37 ± 0.03 | 4.39 ± 0.03 | 4.42 ± 0.03 | 4.49 ± 0.04 | 4.51 ± 0.03 |
+| Onset [GeV] | 3.2 | 3.2 | 3.0 | 3.0 | 3.0 | 3.0 | 2.8 | 2.8 | 3.0 | 2.4 |
+| \(r\) from onset | 4.33 ± 0.03 | 4.39 ± 0.03 | 4.35 ± 0.03 | 4.36 ± 0.03 | 4.36 ± 0.03 | 4.37 ± 0.03 | 4.39 ± 0.03 | 4.42 ± 0.03 | 4.49 ± 0.04 | 4.51 ± 0.03 |
 
-- Der Einsatz wandert mit der Multiplizität nach oben, von 2.4 GeV (X, niedrigste) auf 3.2 GeV
-  (I und II, höchste), wie es der radiale Fluss erwarten lässt. Die Auflösung ist durch die Bins
-  begrenzt (0.2 GeV zwischen 2 und 4 GeV); Unterschiede von einem Bin (IX gegen VII/VIII) sind
-  nicht aussagekräftig.
-- Konsistent mit §5.2: ab 3 GeV fallen nur I und II durch, III und IX bestehen knapp.
-- Der Index **genau ab dem Einsatz** zeigt noch einen Trend (4.33 in I bis 4.51 in X). „Der Fit
-  besteht“ heißt also nicht „der Index ist unverzerrt“: knapp oberhalb des Einsatzes zieht die
-  Restkrümmung \(r\) nach unten, in den Klassen mit hoher Multiplizität stärker. Ab 4 GeV
-  verschwindet der Trend (§5.3). Für \(\lambda/k\) gilt deshalb der Wert ab 4 GeV, nicht der ab
-  dem Einsatz.
-- Mit den großzügigeren `full syst.`-Fehlern läge der Einsatz tiefer (in VIII–X schon bei
-  ≤ 2 GeV); die Zahlen hier sind die strengere Variante.
+- The onset moves up with multiplicity, from 2.4 GeV (X, lowest) to 3.2 GeV
+  (I and II, highest), as radial flow would lead one to expect. The resolution is limited by the bins
+  (0.2 GeV between 2 and 4 GeV); differences of one bin (IX versus VII/VIII) are
+  not meaningful.
+- Consistent with §5.2: from 3 GeV only I and II fail, III and IX pass narrowly.
+- The index **from exactly the onset** still shows a trend (4.33 in I to 4.51 in X). "The fit
+  passes" therefore does not mean "the index is unbiased": just above the onset the
+  residual curvature pulls \(r\) down, more strongly in the high-multiplicity classes. From 4 GeV
+  the trend disappears (§5.3). For \(\lambda/k\) the value from 4 GeV therefore applies, not the one from
+  the onset.
+- With the more generous `full syst.` errors the onset would be lower (already at
+  ≤ 2 GeV in VIII–X); the numbers here are the stricter variant.
 
-## 6. Vergleich mit den Erwartungen vorab
+## 6. Comparison with the expectations beforehand
 
-| Ziel (Schätzung vor der Auswertung, `validation-chat.txt`) | geschätzt | Ergebnis |
+| Goal (estimate before the analysis, `validation-chat.txt`) | estimated | result |
 |---|---|---|
-| \(\mu_\infty\) besteht über den vollen Bereich | < 2 % | verworfen (\(\chi^2 \approx 4000/42\)) |
-| \(\mu_\infty\) besteht im Schwanz | 35–45 % | besteht ab 4 GeV, auch mit strengen Fehlern |
-| abgeschnittenes \(\mu_t\) besteht im Schwanz | ≈ 50 % | besteht, aber ohne Mehrwert (Abschneidung jenseits der Daten) |
-| Modell schlägt Tsallis im AIC | ≈ 10 % | Schwanz: unentschieden; voller Bereich: Tsallis klar besser |
-| (neu) gleicher Index in allen Multiplizitätsklassen | – | ja, ab 4 GeV (\(\chi^2 = 6.2/9\)) |
+| \(\mu_\infty\) passes over the full range | < 2 % | rejected (\(\chi^2 \approx 4000/42\)) |
+| \(\mu_\infty\) passes in the tail | 35–45 % | passes from 4 GeV, also with strict errors |
+| truncated \(\mu_t\) passes in the tail | ≈ 50 % | passes, but adds nothing (truncation beyond the data) |
+| model beats Tsallis in AIC | ≈ 10 % | tail: undecided; full range: Tsallis clearly better |
+| (new) same index in all multiplicity classes | – | yes, from 4 GeV (\(\chi^2 = 6.2/9\)) |
 
-## 7. Aussagen
+## 7. Statements
 
-Belegt:
+Established:
 
-> Für \(p_T \gtrsim 4\) GeV beschreibt das stationäre Maß \(\mu_\infty\) des multiplikativen
-> Reset-Prozesses die ALICE-\(p+\bar p\)-Spektren (pp, \(\sqrt s = 13\) TeV) in allen zehn
-> V0M-Multiplizitätsklassen mit einem gemeinsamen \(\lambda/k = 4.42 \pm 0.02 \pm 0.03\)
-> (± ≈ 0.1 korreliert). Die Multiplizität verschiebt nur den Beginn des Potenzgesetzes
-> (mit strengen Fehlern von 2.4 GeV in der niedrigsten bis 3.2 GeV in der höchsten Klasse;
-> ein unverzerrter gemeinsamer Index ergibt sich ab 4 GeV). Darunter wird \(\mu_\infty\)
-> verworfen, während eine Tsallis-Form den ganzen Bereich beschreibt.
+> For \(p_T \gtrsim 4\) GeV the stationary measure \(\mu_\infty\) of the multiplicative
+> reset process describes the ALICE \(p+\bar p\) spectra (pp, \(\sqrt s = 13\) TeV) in all ten
+> V0M multiplicity classes with a common \(\lambda/k = 4.42 \pm 0.02 \pm 0.03\)
+> (± ≈ 0.1 correlated). Multiplicity only shifts the onset of the power law
+> (with strict errors from 2.4 GeV in the lowest to 3.2 GeV in the highest class;
+> an unbiased common index results from 4 GeV on). Below that \(\mu_\infty\)
+> is rejected, while a Tsallis form describes the whole range.
 
-Nicht belegt:
+Not established:
 
-- die Dynamik (Ergodizität, Kohärenz, Relaxation), \(k\) und \(\lambda\) einzeln;
-- der Mechanismus: harte QCD-Streuung sagt ebenfalls einen universellen Potenzgesetz-Schwanz voraus;
-- Universalität über Systeme hinweg (kosmische Strahlung: \(\lambda/k \approx 1.7\)).
+- the dynamics (ergodicity, coherence, relaxation), \(k\) and \(\lambda\) separately;
+- the mechanism: hard QCD scattering also predicts a universal power-law tail;
+- universality across systems (cosmic rays: \(\lambda/k \approx 1.7\)).
 
-## 8. Reproduktion
+## 8. Reproduction
 
 ```bash
 T5=data/validation/cern/HEPData-ins1784041-v1/Table_5.yaml
 T6=data/validation/cern/HEPData-ins1784041-v1/Table_6.yaml
 
-# Hauptergebnis (§5.3) und Einsatzpunkte (§5.6): strenge Fehler, Schwanz ab 4 GeV
+# main result (§5.3) and onset points (§5.6): strict errors, tail from 4 GeV
 python experiments/validation_cern_protons.py --table $T5 $T6 --column all \
     --syst-label "unc. syst." --ptmin 4
 
-# Fehlerannahmen (§5.2)
+# error assumptions (§5.2)
 python experiments/validation_cern_protons.py --table $T5 $T6 --column all \
     --syst-label "full syst." --ptmin 3 --syst-corr 0.9
 ```
 
-Jeder Lauf überschreibt `results/validation_cern_protons.png` und
-`results/validation_cern_protons_summary.txt`. Die oben zitierten Läufe liegen (nicht committet)
+Each run overwrites `results/validation_cern_protons.png` and
+`results/validation_cern_protons_summary.txt`. The runs quoted above are stored (not committed)
 in `results/validation_runs/`.
 
-## 9. Offen
+## 9. Open
 
-1. ~~Einsatzpunkt je Klasse als Zahl~~: erledigt, §5.6.
-2. **CMS \(\Lambda \to p\pi^-\) aus den Open Data:** saubere Proton-Stichprobe aus einzelnen Spuren
-   für den ungebinnten Test (Teil C). Braucht CMSSW (Docker), MC-Stichproben für
-   Effizienzkorrekturen und Netzzugang; noch nicht begonnen.
-3. **CMS-Tabellen** (`ins1608166`, `ins1123117`): nur bis 1.7 GeV, also nur als Bestätigung des
-   verworfenen vollen Bereichs nutzbar.
+1. ~~Onset point per class as a number~~: done, §5.6.
+2. **CMS \(\Lambda \to p\pi^-\) from the Open Data:** a clean proton sample from individual tracks
+   for the unbinned test (part C). Needs CMSSW (Docker), MC samples for
+   efficiency corrections and network access; not started yet.
+3. **CMS tables** (`ins1608166`, `ins1123117`): only up to 1.7 GeV, so usable only as confirmation of the
+   rejected full range.

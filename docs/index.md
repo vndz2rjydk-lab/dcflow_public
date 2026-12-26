@@ -1,63 +1,68 @@
 # dcflow
 
-Numerische Untersuchung einer **Yosida-Halbgruppe als stückweise deterministischer Markov-Prozess (PDMP)**.
-Maße werden als **Dirac-Kämme** im Raum \(\mathcal M(\mathbb R)\) (Prädual \(C_0(\mathbb R)\)) dargestellt
-und als Lagrange-Simulation evolviert. Konvergenz wird mit **RKHS-Abständen (MMD)** und der
-**Wasserstein-Metrik \(W_1\)** gemessen. Ziel ist die Untersuchung der **Ergodizität** (Birkhoff).
+Numerical study of a **Yosida semigroup as a piecewise deterministic Markov process (PDMP)**.
+Measures are represented as **Dirac combs** in the space \(\mathcal M(\mathbb R)\) (predual \(C_0(\mathbb R)\))
+and evolved as a Lagrangian simulation. Convergence is measured with **RKHS distances (MMD)** and the
+**Wasserstein metric \(W_1\)**. The goal is to study **ergodicity** (Birkhoff).
 
-## Wegweiser
+!!! note
+    The documentation is in English. Code comments, docstrings (and therefore the
+    [API reference](reference/index.md)) and the output of the scripts are in German.
 
-| Seite | Inhalt |
+## Guide
+
+| Page | Contents |
 |---|---|
-| [Modell und Mathematik](theory.md) | Gleichung, Erhaltungsform, exakte Referenzen 1D/2D, [Diffusion und Schrödinger-Form](theory.md#schroedinger), Quantenmodelle, Zuordnung Symbol ↔ Code |
-| [Architektur](architecture.md) | Schichten, Abhängigkeiten, Klassendiagramm, Datenfluss, Designentscheidungen |
-| [Experimente](experiments.md) | Alle Skripte in `experiments/`: Zweck, Parameter, Ausgaben, verwendete API |
-| [Validierung (ALICE-Protonen)](validation.md) | Vergleich von \(\mu_\infty\) (`sign = +1`) mit gemessenen Proton-Spektren: gemeinsames \(\lambda/k = 4.42\) ab 4 GeV in allen Multiplizitätsklassen, voller Bereich verworfen |
-| [Tests](tests.md) | Was die Tests in `tests/` absichern |
-| [API-Referenz](reference/index.md) | Automatisch aus den Docstrings erzeugt: alle Klassen, Funktionen, Parameter |
+| [Model and mathematics](theory.md) | Equation, conservation form, exact references in 1D/2D, [diffusion and Schrödinger form](theory.md#schroedinger), quantum models, symbol ↔ code mapping |
+| [Architecture](architecture.md) | Layers, dependencies, class diagram, data flow, design decisions |
+| [Experiments](experiments.md) | All scripts in `experiments/`: purpose, parameters, outputs, API used |
+| [Validation (ALICE protons)](validation.md) | Comparison of \(\mu_\infty\) (`sign = +1`) with measured proton spectra: common \(\lambda/k = 4.42\) above 4 GeV in all multiplicity classes, full range rejected |
+| [Tsallis from the Pareto model](tsallis.md) | Affine drift and Markov-modulated rates: exact Tsallis form of \(\mu_\infty\), fits to the full ALICE spectra |
+| [Tests](tests.md) | What the tests in `tests/` cover |
+| [API reference](reference/index.md) | Generated automatically from the docstrings: all classes, functions, parameters |
 
-## Projektstruktur
+## Project layout
 
 ```text
 dcflow/
 ├── src/dcflow/
-│   ├── model/          Datentyp, Generatoren, stationäres Maß, exakte Referenzen
+│   ├── model/          data type, generators, stationary measure, exact references
 │   │   ├── measures.py     DiracMeasure
 │   │   ├── generators.py   Generator, DriftResetGenerator, stationary_* (1D)
-│   │   ├── planar.py       LinearDriftResetGenerator2D, exakte Referenzen 2D
-│   │   ├── planar_diffusion.py PlanarDiffusionResetGenerator, GaussianComb, Referenzen *_pd
-│   │   ├── log_diffusion.py LogDiffusionResetGenerator, exakte Referenzen *_ld
-│   │   └── quantum.py      QuantumResetGenerator, Zustände, exakte Referenzen *_q
-│   ├── solvers/        Löser (importieren nur model/)
-│   │   ├── semigroup.py    SemiGroupEvolution  (Euler: Maß → Maß)
-│   │   ├── planar_diffusion.py GaussianCombSolver (2D mit Diffusion)
-│   │   ├── schroedinger.py SchroedingerSolver (Diffusion in ln α, Spektrum von H)
-│   │   ├── lindblad.py     LindbladSolver (Dichteoperator → Dichteoperator)
+│   │   ├── planar.py       LinearDriftResetGenerator2D, exact references 2D
+│   │   ├── planar_diffusion.py PlanarDiffusionResetGenerator, GaussianComb, references *_pd
+│   │   ├── log_diffusion.py LogDiffusionResetGenerator, exact references *_ld
+│   │   └── quantum.py      QuantumResetGenerator, states, exact references *_q
+│   ├── solvers/        solvers (import only model/)
+│   │   ├── semigroup.py    SemiGroupEvolution  (Euler: measure → measure)
+│   │   ├── planar_diffusion.py GaussianCombSolver (2D with diffusion)
+│   │   ├── schroedinger.py SchroedingerSolver (diffusion in ln α, spectrum of H)
+│   │   ├── lindblad.py     LindbladSolver (density operator → density operator)
 │   │   └── trajectories.py PDMPSimulator, PlanarPDMPSimulator, LogDiffusionSimulator,
-│   │                       PlanarDiffusionSimulator, QuantumJumpSimulator (Bahnen)
-│   ├── analysis/       Auswertung (kennt keine Löser)
+│   │                       PlanarDiffusionSimulator, QuantumJumpSimulator (paths)
+│   ├── analysis/       evaluation (knows no solvers)
 │   │   ├── observables.py  Observables (MMD, W1), SphereRFF, to_riemann_sphere
-│   │   ├── ergodicity.py   Birkhoff, Batch-Means, W1 gegen CDF, ACF, Spektrum, Kopplung
-│   │   ├── planar_diffusion.py PlanarRFF (MMD auf ℝ²), komplexe Autokorrelation
-│   │   └── quantum.py      Spur-/HS-Abstand, MMD, Wigner, Husimi, Parität
+│   │   ├── ergodicity.py   Birkhoff, batch means, W1 against CDF, ACF, spectrum, coupling
+│   │   ├── planar_diffusion.py PlanarRFF (MMD on ℝ²), complex autocorrelation
+│   │   └── quantum.py      trace/HS distance, MMD, Wigner, Husimi, parity
 │   └── viz/plots.py    plot_decay, plot_snapshot
-├── experiments/        Skripte, die alles zusammenführen → results/
+├── experiments/        scripts that combine everything → results/
 ├── tests/              pytest
-├── docs/               diese Dokumentation (MkDocs)
+├── docs/               this documentation (MkDocs)
 └── mkdocs.yml
 ```
 
-## Schnellstart
+## Quick start
 
 ```bash
-conda env create -f environment.yml      # Umgebung "pde"
+conda env create -f environment.yml      # environment "pde"
 conda activate pde
 pip install -e ".[dev]"
-pytest -q                                # Tests
-python experiments/ergodicity.py         # Abnahmekriterien 1–4 → results/
+pytest -q                                # tests
+python experiments/ergodicity.py         # acceptance criteria 1–4 → results/
 ```
 
-Minimalbeispiel:
+Minimal example:
 
 ```python
 import numpy as np
@@ -70,28 +75,28 @@ from dcflow.analysis.observables import Observables
 g = DriftResetGenerator(k=1.0, lam=0.5, alpha0=1.0)          # sign = −1
 mu0 = DiracMeasure(np.array([1.0]), np.array([1.0]))          # δ_{α0}
 
-# Euler-Sicht: Maß nach Zeit t und Abstand zu μ∞
+# Euler view: measure at time t and distance to μ∞
 mu_t = SemiGroupEvolution(g, n_nodes=256).evolve(mu0, t=5.0)
 print(Observables().wasserstein1(mu_t, stationary_measure(g)))
 
-# Lagrange-Sicht: Ensemble-Mittel gegen exakten Wert α0 λ/(λ+k)
+# Lagrange view: ensemble mean against the exact value α0 λ/(λ+k)
 paths = PDMPSimulator(g, seed=0).ensemble_paths(1.0, [0.0, 20.0], n_traj=10_000)
 print(paths[:, -1].mean(), stationary_mean(g))
 ```
 
-## Kontakt
+## Contact
 
 Dr. Bruns, [vndz2rjydk@icloud.com](mailto:vndz2rjydk@icloud.com).
-Fragen, Anmerkungen und Ideen für Anwendungen sind willkommen.
+Questions, comments and ideas for applications are welcome.
 
-## Dokumentation bauen
+## Building the documentation
 
-Die Dokumentation nutzt [MkDocs](https://www.mkdocs.org/) mit dem Theme
-[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) und
-[mkdocstrings](https://mkdocstrings.github.io/) für die API-Referenz.
+The documentation uses [MkDocs](https://www.mkdocs.org/) with the
+[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) theme and
+[mkdocstrings](https://mkdocstrings.github.io/) for the API reference.
 
 ```bash
 pip install -e ".[docs]"
-mkdocs serve          # Live-Vorschau unter http://127.0.0.1:8000, lädt bei Änderungen neu
-mkdocs build          # statische Seite nach site/ (nicht committen)
+mkdocs serve          # live preview at http://127.0.0.1:8000, reloads on changes
+mkdocs build          # static site in site/ (do not commit)
 ```

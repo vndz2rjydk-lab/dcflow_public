@@ -1,33 +1,33 @@
-# Architektur
+# Architecture
 
-## Schichten
+## Layers
 
-Abhängigkeiten zeigen nur nach unten. `experiments/` ist der einzige Ort, der alles zusammenführt.
+Dependencies point only downward. `experiments/` is the only place that combines everything.
 
 ```mermaid
 flowchart TB
-    EXP["experiments/<br/>Skripte, Abbildungen, Zusammenfassungen"]
+    EXP["experiments/<br/>scripts, figures, summaries"]
     SOL["solvers/<br/>SemiGroupEvolution, PDMPSimulator"]
-    ANA["analysis/<br/>MMD, W1, Birkhoff, ACF, Kopplung"]
-    VIZ["viz/<br/>Plot-Helfer"]
-    MOD["model/<br/>DiracMeasure, Generatoren, exakte Referenzen"]
+    ANA["analysis/<br/>MMD, W1, Birkhoff, ACF, coupling"]
+    VIZ["viz/<br/>plotting helpers"]
+    MOD["model/<br/>DiracMeasure, generators, exact references"]
 
     EXP --> SOL
     EXP --> ANA
     EXP --> VIZ
     EXP --> MOD
     SOL --> MOD
-    ANA -. "nur DiracMeasure als Datentyp" .-> MOD
+    ANA -. "only DiracMeasure as a data type" .-> MOD
 ```
 
-| Regel | Grund |
+| Rule | Reason |
 |---|---|
-| `model/` importiert nichts außerhalb von `model/` | Das Modell ist die Wahrheit; exakte Referenzen sollen ohne Löser prüfbar sein |
-| `solvers/` importiert nur `model/` | Löser kennen keine Auswertung |
-| `analysis/` darf `DiracMeasure` verwenden, nie Löser | Analysefunktionen arbeiten auf Daten; Referenzen werden als Zahlen/Callables übergeben |
-| Keine Rückwärtsabhängigkeiten | Jede Schicht ist einzeln testbar |
+| `model/` imports nothing outside of `model/` | The model is the ground truth; exact references must be testable without solvers |
+| `solvers/` imports only `model/` | Solvers know nothing about evaluation |
+| `analysis/` may use `DiracMeasure`, never solvers | Analysis functions work on data; references are passed in as numbers/callables |
+| No backward dependencies | Every layer can be tested on its own |
 
-## Modulabhängigkeiten (tatsächliche Imports)
+## Module dependencies (actual imports)
 
 ```mermaid
 flowchart LR
@@ -69,10 +69,10 @@ flowchart LR
     spdiff --> measures
 ```
 
-`log_diffusion.py` importiert nichts aus `dcflow`. `analysis/planar_diffusion.py`, `observables.py`, `analysis/quantum.py` und `plots.py` importieren nichts aus `dcflow`; sie nutzen `DiracMeasure` nur per
-Duck-Typing (`.x`, `.w`, `.normalized()`).
+`log_diffusion.py` imports nothing from `dcflow`. `analysis/planar_diffusion.py`, `observables.py`, `analysis/quantum.py` and `plots.py` import nothing from `dcflow`; they use `DiracMeasure` only by
+duck typing (`.x`, `.w`, `.normalized()`).
 
-## Klassen
+## Classes
 
 ```mermaid
 classDiagram
@@ -216,37 +216,37 @@ classDiagram
     PDMPSimulator <|-- LogDiffusionSimulator
     LogDiffusionSimulator o-- LogDiffusionResetGenerator
     SchroedingerSolver ..> LogDiffusionResetGenerator : from_generator
-    SchroedingerSolver ..> DiracMeasure : erzeugt
-    LogDiffusionResetGenerator ..> DriftResetGenerator : Grenzfall D → 0
+    SchroedingerSolver ..> DiracMeasure : creates
+    LogDiffusionResetGenerator ..> DriftResetGenerator : limit D → 0
     QuantumJumpSimulator o-- QuantumResetGenerator
     LindbladSolver o-- QuantumResetGenerator
-    QuantumResetGenerator ..> LinearDriftResetGenerator2D : klassischer Grenzfall
-    SemiGroupEvolution o-- Generator : nutzt flow, λ, α0
+    QuantumResetGenerator ..> LinearDriftResetGenerator2D : classical limit
+    SemiGroupEvolution o-- Generator : uses flow, λ, α0
     PDMPSimulator o-- DriftResetGenerator
     PlanarPDMPSimulator o-- LinearDriftResetGenerator2D
-    SemiGroupEvolution ..> DiracMeasure : erzeugt
-    Observables ..> DiracMeasure : vergleicht
-    SphereRFF ..> DiracMeasure : bettet ein
+    SemiGroupEvolution ..> DiracMeasure : creates
+    Observables ..> DiracMeasure : compares
+    SphereRFF ..> DiracMeasure : embeds
 ```
 
-## Zwei Sichten auf dasselbe Modell
+## Two views of the same model
 
-| | Euler-Sicht | Lagrange-Sicht |
+| | Euler view | Lagrange view |
 |---|---|---|
-| Klasse | `SemiGroupEvolution` | `PDMPSimulator`, `PlanarPDMPSimulator` |
-| Objekt | Maß \(\mu_t\) (Dirac-Kamm) | einzelne Bahnen \(\alpha_i(t)\) |
-| Methode | Duhamel-Formel, Quadratur oder MC | exakte Resetzeiten, exakter Fluss |
-| Liefert | `DiracMeasure` | Arrays `(n_traj, n_t[, 2])`, exakte Zeitintegrale |
-| Typische Nutzung | Masse, schwache Konvergenz, \(\mu_t\to\mu_\infty\) | Ensemble-/Zeitmittel, Birkhoff, ACF, Kopplung |
-| Brücke | – | `ergodicity.occupation_measure`, `ensemble_measure` machen aus Bahnen wieder `DiracMeasure` |
+| Class | `SemiGroupEvolution` | `PDMPSimulator`, `PlanarPDMPSimulator` |
+| Object | measure \(\mu_t\) (Dirac comb) | individual paths \(\alpha_i(t)\) |
+| Method | Duhamel formula, quadrature or MC | exact reset times, exact flow |
+| Returns | `DiracMeasure` | arrays `(n_traj, n_t[, 2])`, exact time integrals |
+| Typical use | mass, weak convergence, \(\mu_t\to\mu_\infty\) | ensemble/time averages, Birkhoff, ACF, coupling |
+| Bridge | – | `ergodicity.occupation_measure`, `ensemble_measure` turn paths back into a `DiracMeasure` |
 
-Mit Diffusion in \(\ln\alpha\) übernehmen `SchroedingerSolver` (Euler, Gitter statt Dirac-Kamm) und
-`LogDiffusionSimulator` (Lagrange, Zeitintegrale per Trapezregel) diese beiden Rollen. In 2D mit Diffusion sind es
-`GaussianCombSolver` (Gauß-Kamm statt Dirac-Kamm) und `PlanarDiffusionSimulator` (Rauschstrom `spawn_key=(i, 4)`).
+With diffusion in \(\ln\alpha\), `SchroedingerSolver` (Euler, grid instead of Dirac comb) and
+`LogDiffusionSimulator` (Lagrange, time integrals by the trapezoidal rule) take on these two roles. In 2D with diffusion they are
+`GaussianCombSolver` (Gaussian comb instead of Dirac comb) and `PlanarDiffusionSimulator` (noise stream `spawn_key=(i, 4)`).
 
-## Datenfluss in einem Experiment
+## Data flow in an experiment
 
-Beispiel `experiments/ergodicity.py`, Kriterium 3 (Birkhoff im Maßraum):
+Example `experiments/ergodicity.py`, criterion 3 (Birkhoff in measure space):
 
 ```mermaid
 sequenceDiagram
@@ -257,53 +257,53 @@ sequenceDiagram
     E->>G: DriftResetGenerator(k, lam, alpha0)
     E->>S: PDMPSimulator(g, seed, n_workers)
     E->>S: ensemble_paths(alpha0, t_grid, n_acf)
-    S->>S: _map → Prozesspool → path(i, …) je Index
-    S-->>E: Feld (n_acf, n_t)
-    E->>G: stationary_cdf(g, ·)  (exakte Referenz)
-    loop jede Trajektorie, jedes T
+    S->>S: _map → process pool → path(i, …) per index
+    S-->>E: array (n_acf, n_t)
+    E->>G: stationary_cdf(g, ·)  (exact reference)
+    loop each trajectory, each T
         E->>A: occupation_measure(path[:n])
         A-->>E: DiracMeasure
         E->>A: w1_to_cdf(mu, cdf, 0, alpha0)
         A-->>E: W1
     end
-    E->>A: ensemble_mean(W1-Werte)
-    E-->>E: Plot + Zusammenfassung → results/
+    E->>A: ensemble_mean(W1 values)
+    E-->>E: plot + summary → results/
 ```
 
-## Designentscheidungen
+## Design decisions
 
-**Kompaktifizierung \(\hat{\mathbb R}\).** Für `sign = +1` wandert Masse nach \(\infty\).
-Atome dürfen `np.inf` sein; Abstände werden in \(z = \arctan\alpha\) (1D) bzw. auf \(S^2\) (2D)
-gemessen und bleiben endlich.
+**Compactification \(\hat{\mathbb R}\).** For `sign = +1` mass moves to \(\infty\).
+Atoms may be `np.inf`; distances are measured in \(z = \arctan\alpha\) (1D) or on \(S^2\) (2D)
+and stay finite.
 
-**Direkte statt iterierte Evolution.** `evolve(μ0, t)` rechnet immer von \(\mu_0\) aus.
-Iterieren würde die Atomzahl bei jedem Schritt um `n_nodes` vergrößern; die Halbflusseigenschaft
-\(S(t+s) = S(t)\circ S(s)\) wird in den Tests geprüft.
+**Direct instead of iterated evolution.** `evolve(μ0, t)` always computes from \(\mu_0\).
+Iterating would grow the number of atoms by `n_nodes` at every step; the semiflow property
+\(S(t+s) = S(t)\circ S(s)\) is checked in the tests.
 
-**Reproduzierbarkeit.** Trajektorie \(i\) nutzt `SeedSequence(seed, spawn_key=(i,))`.
-Resetzeiten werden in festen Blöcken (`_BLOCK = 1024`) gezogen und sind daher **präfixstabil**:
-gleich für jedes Endzeitpunkt-\(T\). Folgen:
+**Reproducibility.** Trajectory \(i\) uses `SeedSequence(seed, spawn_key=(i,))`.
+Reset times are drawn in fixed blocks (`_BLOCK = 1024`) and are therefore **prefix-stable**:
+the same for every final time \(T\). Consequences:
 
-- Ergebnisse hängen nicht von `n_workers` oder der Blockaufteilung ab.
-- Gleicher Index bei verschiedenem Startpunkt heißt gleiche Resetzeiten → **synchrone Kopplung** gratis.
-- `PlanarPDMPSimulator` nutzt dieselben Ströme wie `PDMPSimulator`.
+- Results do not depend on `n_workers` or on how the work is split into chunks.
+- The same index with a different starting point means the same reset times → **synchronous coupling** for free.
+- `PlanarPDMPSimulator` uses the same streams as `PDMPSimulator`.
 
-**Parallelisierung.** `PDMPSimulator._map` teilt die Indizes in `4·n_workers` Blöcke und verteilt sie
-über `ProcessPoolExecutor`; `_run_chunk` ist modulweit definiert, damit es picklebar ist.
+**Parallelization.** `PDMPSimulator._map` splits the indices into `4·n_workers` chunks and distributes them
+over a `ProcessPoolExecutor`; `_run_chunk` is defined at module level so that it can be pickled.
 
-**Exakte Zeitintegrale.** Zwischen Resets ist \(\int_0^L\varphi_s(a)^p ds\) geschlossen lösbar
-(1D: \(a^p(e^{spkL}-1)/(spk)\); 2D: \(A^{-1}(e^{AL}-I)a\)). Birkhoff-Mittel haben daher keinen
-Zeitdiskretisierungsfehler.
+**Exact time integrals.** Between resets, \(\int_0^L\varphi_s(a)^p ds\) has a closed form
+(1D: \(a^p(e^{spkL}-1)/(spk)\); 2D: \(A^{-1}(e^{AL}-I)a\)). Birkhoff averages therefore have no
+time-discretization error.
 
-**Zwei Formen im Schrödinger-Löser.** Auf dem Gitter sind die Matrix der \(p\)-Form und der symmetrische Operator
-\(H\) der \(\psi\)-Form exakt ähnlich, \(A=e^{\Phi}He^{-\Phi}\). Maße werden in der \(p\)-Form entwickelt: Dort bleibt die Masse
-im Inneren erhalten, und es treten keine großen Faktoren auf. Die Rücktransformation mit \(e^\Phi\) würde den
-Rundungsfehler der \(\psi\)-Form bei den Standardparametern um bis zu \(e^{150}\) verstärken. Spektrum und
-\(\psi\)-Norm kommen aus der \(\psi\)-Form. Die Zeitentwicklung hat in beiden Formen keinen Zeitschrittfehler.
+**Two forms in the Schrödinger solver.** On the grid, the matrix of the \(p\) form and the symmetric operator
+\(H\) of the \(\psi\) form are exactly similar, \(A=e^{\Phi}He^{-\Phi}\). Measures are evolved in the \(p\) form: there the mass
+is conserved in the interior and no large factors occur. Transforming back with \(e^\Phi\) would amplify the
+rounding error of the \(\psi\) form by up to \(e^{150}\) at the default parameters. The spectrum and the
+\(\psi\) norm come from the \(\psi\) form. The time evolution has no time-step error in either form.
 
-**Eigener Rauschstrom für die Diffusion.** `LogDiffusionSimulator` zieht das Brownsche Rauschen aus
-`spawn_key=(i, 1)`, die Resetzeiten bleiben dieselben wie bei `PDMPSimulator`. Die Pfade sind auf dem Gitter exakt in
-Verteilung, präfixstabil aber nur bei gleichem Zeitgitter.
+**Separate noise stream for the diffusion.** `LogDiffusionSimulator` draws the Brownian noise from
+`spawn_key=(i, 1)`; the reset times stay the same as in `PDMPSimulator`. The paths are exact in distribution
+on the grid, but prefix-stable only for the same time grid.
 
-**Referenz ohne Kammfehler.** Für \(W_1\) gegen \(\mu_\infty\) wird die exakte Verteilungsfunktion
-benutzt (`w1_to_cdf`), nicht ein grober Dirac-Kamm (der früher ein Plateau in \(W_1\)/MMD erzeugte).
+**Reference without comb error.** For \(W_1\) against \(\mu_\infty\) the exact distribution function
+is used (`w1_to_cdf`), not a coarse Dirac comb (which used to produce a plateau in \(W_1\)/MMD).
