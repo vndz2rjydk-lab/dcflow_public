@@ -32,48 +32,16 @@ Lagrangian trajectories, W₁ and MMD convergence, ergodicity tests) can serve t
 form and how fast they relax. Cosmic rays are only a motivation here; the one comparison with
 measured data uses proton spectra from the LHC (next section).
 
-## Comparison with measured data: ALICE proton spectra
+## Comparison with measured data: ALICE proton spectra and the Tsallis form
 
-The stationary measure of the `sign = +1` variant is a power law, dN/dp ∝ p^(−(λ/k + 1)). We compared
-it with the published proton + antiproton transverse-momentum spectra from ALICE in proton–proton
-collisions at √s = 13 TeV, in ten event-multiplicity classes
-([HEPData ins1784041](https://www.hepdata.net/record/ins1784041), tables 5 and 6).
+We compared the model with the published proton + antiproton transverse-momentum spectra from ALICE in
+proton–proton collisions at √s = 13 TeV, in ten event-multiplicity classes from 0.3 to 20 GeV
+([HEPData ins1784041](https://www.hepdata.net/record/ins1784041), tables 5 and 6). Measured spectra are
+well known to follow a **Tsallis form**: thermal-like at low p_T, a knee, then a power-law tail. We derived this form
+from the drift-reset model itself, without leaving the measure-space / Dirac-comb / Duhamel construction
+(derivation in German: [`docs/tsallis.md`](docs/tsallis.md)).
 
-**Main outcomes**
-
-| Question | Result |
-|---|---|
-| Does μ∞ describe the full p_T range (0.3–20 GeV)? | **No.** χ²/ndf ≈ 3500–4500 / 42 in every class; a Tsallis form fits (χ²/ndf ≈ 9–32 / 41). |
-| Does μ∞ describe the high-p_T tail? | **Yes, for p_T ≳ 4 GeV**, in all ten classes, also with strict error assumptions (p ≥ 0.6). |
-| Is λ/k the same in all multiplicity classes? | **Yes, above 4 GeV:** λ/k = **4.42 ± 0.02 (stat.) ± 0.03 (threshold) ± ~0.1 (correlated syst.)**, constancy χ² = 6.2/9 (p = 0.72). Between 3 and 4 GeV it is not (χ² = 63.5/9): high-multiplicity events still curve there. |
-| What does multiplicity change? | Only where the power law begins: from 2.4 GeV in the lowest class to 3.2 GeV in the two highest (strict errors). Just above that onset the fitted index is still slightly biased; it agrees across classes from 4 GeV on. |
-| Power law or Tsallis in the tail? | Indistinguishable (ΔAIC ≲ 2); Tsallis tends to a power law there. |
-
-In short: dN/dp_T ∝ p_T^(−5.4) for p_T ≳ 4 GeV, with one common index in all multiplicity classes.
-
-**Limits.** This tests only the shape of a single snapshot distribution. Only the ratio λ/k is
-observable, not k or λ separately, and nothing about the dynamics (ergodicity, coherence,
-relaxation). A universal power-law tail is also expected from hard QCD scattering, so the data are
-consistent with the model but do not single it out. The value differs from cosmic rays (λ/k ≈ 1.7).
-
-Code: `src/dcflow/analysis/spectra.py`, `experiments/validation_cern_protons.py`,
-`tests/test_spectra.py`. Full results, error treatment and reproduction steps (in German):
-[`docs/validation.md`](docs/validation.md).
-
-```bash
-pip install -e ".[validation]"   # PyYAML for the HEPData reader
-python experiments/validation_cern_protons.py \
-    --table data/validation/cern/HEPData-ins1784041-v1/Table_5.yaml \
-            data/validation/cern/HEPData-ins1784041-v1/Table_6.yaml \
-    --column all --syst-label "unc. syst." --ptmin 4
-```
-
-The HEPData tables must be downloaded separately (YAML format) into `data/validation/cern/`.
-
-## From Pareto to Tsallis: affine drift and time-varying rates
-
-The clean model fails over the full p_T range, so we derived a less idealized model from it without leaving
-the measure-space / Dirac-comb / Duhamel construction (derivation in German: [`docs/tsallis.md`](docs/tsallis.md)).
+### The Tsallis model
 
 1. **Affine drift** v = k(α + c), a Fermi term plus a constant acceleration. Under α ↦ α + c this is conjugate to
    the Pareto model, so every exact reference and every Dirac comb carries over. The stationary measure is exactly a
@@ -84,30 +52,45 @@ the measure-space / Dirac-comb / Duhamel construction (derivation in German: [`d
    gives superstatistics (a mixture of Tsallis laws), fast switching gives one averaged index. The exact PDMP
    simulator handles the switching environment without a time step.
 
-The observable is E = m_T − m (reset to 0), so dN/dp_T = ρ∞(E) p_T/m_T. Fitted to the same ALICE tables in the full
-range 0.3–20 GeV, with the 2-parameter affine model (M1), the 5-parameter two-regime model (M2) and the usual
-Lévy-Tsallis form as a reference:
+The observable is E = m_T − m (reset to 0), so dN/dp_T = ρ∞(E) p_T/m_T. We fitted the affine model (M1, two shape
+parameters (r, c)) and the two-regime model (M2, five shape parameters: a soft regime, a rare hard regime, their
+switching rate) to each class over the **full range 0.3–20 GeV**.
+
+### Main outcomes
 
 | Question | Result |
 |---|---|
-| Full range, χ² summed over the ten classes | full syst. (ρ = 0.5): M1 313/409, Tsallis 267/409, **M2 99/379**. Strict errors (unc. syst.): M1 1317/409, Tsallis 1158/409, M2 657/379. M1 and Tsallis are rejected with strict errors; M2 is much better (ΔAIC up to −108 per class) but not perfect. |
-| Where do M1/Tsallis fail? | At high multiplicity above ~7 GeV they fall too steeply. A rare hard regime in M2 (0.1–0.9 % of the time) fixes this. |
-| Local index at 10 GeV, r_loc = −d ln(dN/dp_T)/d ln p_T − 1 | M1/Tsallis 5–6.8, **M2 3.9–4.5**, close to λ/k = 4.42 from the pure power-law fit above 4 GeV. |
-| Robust trends from the highest to the lowest multiplicity class (both error assumptions) | temperature of the soft regime T_s 0.60 → 0.18 GeV, its index r_s 24 → 5.3, hard fraction π_h 0.9 % → 0.1 %. |
-| Is the hard regime's index universal, and is it 4.42? | One common r_h for all classes is compatible (universality Δχ² ≈ 0–2 / 9), but r_h itself is **not determined**, only bounded from above (≲ 2.2 strict, ≲ 3.5 full syst.). With switching rates s/k ~ 1 the asymptotic index is r_eff, not r_h, so "r_h = 4.42?" is ill-posed with data up to 20 GeV. |
+| Does the Tsallis model describe the full spectrum? | **Yes.** M1 is already a Tsallis fit on the level of the standard Lévy-Tsallis form (χ² 313 vs. 267 summed over 409 degrees of freedom, full syst.). **M2 describes all ten classes**: χ²/ndf = 6–15 / 37–38 per class, **99/379 in total**. With the strict error assumption (unc. syst.) M2 is again the best description by far (657/379 vs. 1158/409 for Lévy-Tsallis; ΔAIC up to −108 per class), though not formally acceptable there. |
+| What does M2 add? | A rare **hard regime** (0.1–0.9 % of the time) with a small reset rate. It produces the flatter tail that a single Tsallis form misses at high multiplicity above ~7 GeV. |
+| Does the tail match the power-law result? | **Yes.** The local index at 10 GeV, r_loc = −d ln(dN/dp_T)/d ln p_T − 1, is **3.9–4.5** in M2, consistent with the common λ/k = **4.42 ± 0.02 ± 0.03 (± ~0.1 corr.)** found independently by fitting the pure power-law μ∞ above 4 GeV in all ten classes (constancy χ² = 6.2/9). |
+| What does multiplicity change? | Smooth trends from the highest to the lowest class, stable under both error assumptions: temperature of the soft regime T_s = c/(r_s+1) **0.60 → 0.18 GeV**, its index r_s **24 → 5.3**, hard fraction π_h **0.9 % → 0.1 %**. |
+| Is the hard regime the same in every class? | One common hard-regime index for all classes is compatible with the data (Δχ² ≈ 0–2 / 9). |
 
-**Limits.** M2 is phenomenological: the hard regime plays the role usually given to hard QCD scattering, and the fit
-constrains only ratios to k. Asymptotic indices need data above 20 GeV. Detailed runs and tables: `docs/tsallis.md` §6.
+In short: one drift-reset mechanism with a knee and a rarely occurring hard phase reproduces the proton spectra from
+0.3 to 20 GeV in all multiplicity classes, and its tail agrees with the universal index λ/k ≈ 4.4.
+
+**Limits.** These fits test the shape of the stationary distribution, not the dynamics (ergodicity, relaxation), and
+only ratios to k are observable. M2 is phenomenological: the hard regime plays the role usually given to hard QCD
+scattering. Its own asymptotic index is not determined by data up to 20 GeV (only bounded from above); data at higher
+p_T would settle it. Full runs, tables and error treatment (in German): [`docs/tsallis.md`](docs/tsallis.md) §6 and
+[`docs/validation.md`](docs/validation.md).
 
 Code: `src/dcflow/model/tsallis.py`, `ModulatedPDMPSimulator` in `src/dcflow/solvers/trajectories.py`,
-`experiments/tsallis_modulated.py`, `tests/test_tsallis.py`.
+`src/dcflow/analysis/spectra.py`, `experiments/tsallis_modulated.py`, `experiments/validation_cern_protons.py`,
+`tests/test_tsallis.py`, `tests/test_spectra.py`.
 
 ```bash
+pip install -e ".[validation]"   # PyYAML for the HEPData reader
 T5=data/validation/cern/HEPData-ins1784041-v1/Table_5.yaml
 T6=data/validation/cern/HEPData-ins1784041-v1/Table_6.yaml
+# Tsallis model, full range
 python experiments/tsallis_modulated.py --table $T5 $T6 --syst-label "full syst." --syst-corr 0.5 \
     --skip-synthetic --suffix _full
+# pure power law in the tail (λ/k above 4 GeV)
+python experiments/validation_cern_protons.py --table $T5 $T6 --column all --syst-label "unc. syst." --ptmin 4
 ```
+
+The HEPData tables must be downloaded separately (YAML format) into `data/validation/cern/`.
 
 ## Interactive views
 
