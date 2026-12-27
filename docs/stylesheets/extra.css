@@ -1,0 +1,8 @@
+/* Primary color: a slightly darker green than Material's built-in "green" (#4caf50) */
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color:        #3d9741;
+  --md-primary-fg-color--light: #66bb6a;
+  --md-primary-fg-color--dark:  #2e7d32;
+  --md-primary-bg-color:        #ffffff;
+  --md-primary-bg-color--light: #ffffffb3;
+}
