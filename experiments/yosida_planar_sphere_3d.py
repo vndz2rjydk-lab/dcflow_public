@@ -1,21 +1,21 @@
 # experiments/yosida_planar_sphere_3d.py
-"""Interaktive 3D-Ansicht der Yosida-Approximation exp(−tH_ν) auf der Riemann-Sphäre.
+"""Interactive 3D view of the Yosida approximation exp(−tH_ν) on the Riemann sphere.
 
-Gleiche Darstellung wie planar_diffusion_sphere_3d.py (Kerneinbettung auf S², Zeitregler,
-Relief, Beispielbahn), aber statt der Diffusion ist der Yosida-Parameter ν wählbar:
-ν = 1, 4, 16, 64 und zum Vergleich ν → ∞, also exp(−tH) als Gauß-Kamm.
+Same presentation as planar_diffusion_sphere_3d.py (kernel embedding on S², time slider,
+relief, sample path), but instead of the diffusion the Yosida parameter ν is selectable:
+ν = 1, 4, 16, 64 and for comparison ν → ∞, i.e. exp(−tH) as a Gaussian comb.
 
-exp(−tH_ν) ist die Entwicklung zu einer zufälligen Uhr τ mit E τ = t, Var τ = 2t/ν: Zu
-Poisson-Zeiten der Rate ν rückt τ um eine Exp(ν)-verteilte Zeit vor. Das Teilchen der
-Beispielbahn steht deshalb bei X_{τ(t)} auf einer Bahn von exp(−tH) und bewegt sich in
-Sprüngen.
+exp(−tH_ν) is the evolution with a random clock τ with E τ = t, Var τ = 2t/ν: at
+Poisson times of rate ν, τ advances by an Exp(ν)-distributed time. The particle of the
+sample path therefore sits at X_{τ(t)} on a path of exp(−tH) and moves in
+jumps.
 
-Rechnung: PlanarYosidaSolver liefert die Winkelmoden je Ring. Der Kern auf S² ist
-drehinvariant und wirkt je Mode einzeln, die Moden gehen also direkt in die Einbettung ein.
-Teilergebnisse stehen in data/yosida_planar/ (Option --neu rechnet neu).
+Computation: PlanarYosidaSolver provides the angular modes per ring. The kernel on S² is
+rotation invariant and acts on each mode separately, so the modes enter the embedding directly.
+Partial results are stored in data/yosida_planar/ (option --neu recomputes, "neu" = new).
 
-Ausgabe: results/yosida_planar_sphere_3d.html (läuft offline, braucht plotly zum Erzeugen)
-Ausführen: python experiments/yosida_planar_sphere_3d.py (aus dem Projektwurzelverzeichnis)
+Output: results/yosida_planar_sphere_3d.html (runs offline, needs plotly to generate)
+Run: python experiments/yosida_planar_sphere_3d.py (from the project root)
 """
 import base64
 import json
@@ -36,44 +36,44 @@ from planar_diffusion_sphere_3d import (
 )
 from yosida_planar import run_jobs
 
-# Anpassungen der vorhandenen Seite, jede Stelle muss genau einmal vorkommen
+# adaptations of the existing page, every location must occur exactly once
 _CHANGES = (
-    ("<title>2D-Spirale mit Diffusion auf der Riemann-Sphäre</title>",
-     "<title>Yosida-Approximation auf der Riemann-Sphäre</title>"),
-    ("<h1>2D-Spirale mit Diffusion und Reset auf der Riemann-Sphäre</h1>",
-     "<h1>Yosida-Approximation exp(−tH<sub>ν</sub>) der 2D-Spirale mit Diffusion und Reset</h1>"),
-    ("<span>Diffusion</span>", "<span>Yosida-Parameter</span>"),
+    ("<title>2D spiral with diffusion on the Riemann sphere</title>",
+     "<title>Yosida approximation on the Riemann sphere</title>"),
+    ("<h1>2D spiral with diffusion and reset on the Riemann sphere</h1>",
+     "<h1>Yosida approximation exp(−tH<sub>ν</sub>) of the 2D spiral with diffusion and reset</h1>"),
+    ("<span>Diffusion</span>", "<span>Yosida parameter</span>"),
     ('<span class="stat" id="s-max"></span>',
      '<span class="stat" id="s-max"></span><span class="stat" id="s-err"></span>'
      '<span class="stat" id="s-clock"></span>'),
     ("$('s-max').textContent = 'max m = ' + num(s.max, 3);",
      "$('s-max').textContent = 'max m = ' + num(s.max, 3);\n"
-     "  $('s-err').textContent = 'MMD zu exp(−tH): ' + num(s.err, 3);\n"
-     "  $('s-clock').textContent = s.t === null ? '' : 'Uhr: ' + num(s.t, 2) + ' ± ' + num(s.sd, 2);"),
+     "  $('s-err').textContent = 'MMD to exp(−tH): ' + num(s.err, 3);\n"
+     "  $('s-clock').textContent = s.t === null ? '' : 'clock: ' + num(s.t, 2) + ' ± ' + num(s.sd, 2);"),
     ("Math.floor(s.t / D.dt + 1e-6)", "Math.floor(s.tau / D.dt + 1e-6)"),
-    ("Der Zeitregler löst", "Uhr: Mittel und Streuung √(2t/ν) der zufälligen Zeit τ; das Teilchen "
-     "steht bei τ, nicht bei t. Der Zeitregler löst"),
+    ("The time slider resolves", "Clock: mean and spread √(2t/ν) of the random time τ; the particle "
+     "sits at τ, not at t. The time slider resolves"),
 )
 
 
 def page_template():
-    """_PAGE mit den Texten und Anzeigen für die Yosida-Approximation."""
+    """_PAGE with the texts and displays for the Yosida approximation."""
     page = _PAGE
     for old, new in _CHANGES:
         if page.count(old) != 1:
-            raise RuntimeError(f"Vorlage geändert, Stelle nicht eindeutig: {old!r}")
+            raise RuntimeError(f"template changed, location not unique: {old!r}")
         page = page.replace(old, new)
     return page
 
 
 def embed_modes(emb, F):
-    """Wie SphereEmbedding.embed, aber direkt aus den Moden F, Form (Moden, n_theta)."""
+    """Like SphereEmbedding.embed, but directly from the modes F, shape (modes, n_theta)."""
     E = emb.kernel @ np.stack([F.real, F.imag], axis=-1)
     return F, E[..., 0] + 1j * E[..., 1]
 
 
 class RingsToSphere:
-    """Zustände des PlanarYosidaSolver auf das θ-Gitter der Einbettung (linear verteilt)."""
+    """States of the PlanarYosidaSolver onto the θ grid of the embedding (distributed linearly)."""
 
     def __init__(self, solver, emb):
         self.s, self.emb = solver, emb
@@ -88,12 +88,12 @@ class RingsToSphere:
         n = min(self.s.M + 1, self.emb.modes)
         F = np.zeros((self.emb.modes, self.emb.theta.size), dtype=complex)
         F[:n] = (self.A @ self.s.modes(u)[:n].T).T
-        F[0, 0] += u[-1].real                            # θ = 0 ist der Punkt ∞
+        F[0, 0] += u[-1].real                            # θ = 0 is the point ∞
         return embed_modes(self.emb, F)
 
 
 def exact_parts(case, emb, ts):
-    """Einbettungen von exp(−tH) für alle Zeiten und μ∞ (Gauß-Kamm), dazu der Massenfehler."""
+    """Embeddings of exp(−tH) for all times and μ∞ (Gaussian comb), plus the mass error."""
     S, Ws = np.zeros((emb.theta.size, emb.n_phi)), []
     for k, t in enumerate(ts):
         if k:
@@ -104,7 +104,7 @@ def exact_parts(case, emb, ts):
 
 
 def random_clock(nu, ts, seed, i):
-    """τ(t) zu Bahn i: Poisson-Sprünge der Rate ν mit Exp(ν)-verteilter Höhe. Strom (i, 5)."""
+    """τ(t) for path i: Poisson jumps of rate ν with Exp(ν)-distributed height. Stream (i, 5)."""
     rng = np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(i, 5)))
     n = int(nu * ts[-1] + 10 * np.sqrt(nu * ts[-1]) + 40)
     jumps = np.cumsum(rng.exponential(1 / nu, n))
@@ -116,23 +116,23 @@ def main(k=1.0, omega=3.0, lam=0.5, D=0.05, v0=0.01, x0=(1.0, 0.0), nus=(1.0, 4.
          M=48, J=(600, 1200), R_out=200.0, seed=0, path_index=1, h=0.06, t_max=12.0, n_t=48,
          dt=0.01, t_path=30.0, n_workers=None, fresh=False,
          path="results/yosida_planar_sphere_3d.html"):
-    """HTML-Ansicht für alle `nus` und ν → ∞, je für s = −1 und s = +1.
+    """HTML view for all `nus` and ν → ∞, each for s = −1 and s = +1.
 
-    J sind die Ringzahlen für s = −1 und s = +1, R_out der Rand für s = +1 (weiter außen
-    liegende Masse zählt zu ∞). Vor dem Schreiben laufen Kontrollen (RuntimeError bei
-    Verletzung): Masse, μ∞ aus der Resolvente gegen den Gauß-Kamm, und der Abstand zu
-    exp(−tH) muss mit wachsendem ν fallen.
+    J are the numbers of rings for s = −1 and s = +1, R_out the boundary for s = +1 (mass
+    further out counts towards ∞). Before writing, checks are run (RuntimeError on
+    violation): mass, μ∞ from the resolvent against the Gaussian comb, and the distance to
+    exp(−tH) must decrease with growing ν.
     """
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     template, emb = page_template(), SphereEmbedding(h)
     ts = t_max * np.linspace(0.0, 1.0, n_t) ** 2
     nus = [float(nu) for nu in nus]
-    comma = lambda v: f"{v:.3g}".replace(".", ",")
-    labels = [f"ν = {comma(nu)}" for nu in nus] + ["ν → ∞ (exakt)"]
+    comma = lambda v: f"{v:.3g}"
+    labels = [f"ν = {comma(nu)}" for nu in nus] + ["ν → ∞ (exact)"]
     cases = [Case(k, omega, lam, D, v0, s, x0) for s in (-1, 1)]
     t_fine = dt * np.arange(int(round(t_path / dt)) + 1)
 
-    print("exp(−tH) als Vergleich (Gauß-Kamm) …", flush=True)
+    print("exp(−tH) for comparison (Gaussian comb) …", flush=True)
     with ThreadPoolExecutor(2) as ex:
         exact = list(ex.map(lambda c: exact_parts(c, emb, ts), cases))
 
@@ -155,18 +155,18 @@ def main(k=1.0, omega=3.0, lam=0.5, D=0.05, v0=0.01, x0=(1.0, 0.0), nus=(1.0, 4.
         for a, nu in enumerate([*nus, np.inf]):
             if np.isinf(nu):
                 parts, lam_nu, tau, sd = ref, lam, ts, np.zeros(n_t)
-                note = "exp(−tH) ohne Näherung, gerechnet als Gauß-Kamm."
+                note = "exp(−tH) without approximation, computed as a Gaussian comb."
             else:
                 U = res[f"{nu:g}"][..., 0]
                 mass_err = max(mass_err, np.abs(s.mass(U.T) - 1).max())
                 parts = [to_sphere(u) for u in U] + [end]
                 lam_nu, tau = nu * lam / (nu + lam), random_clock(nu, ts, seed, path_index)
                 sd = np.sqrt(2 * ts / nu)
-                note = f"Zufällige Uhr: Die Rate λ = {comma(lam)} wird zu {comma(lam_nu)}"
+                note = f"Random clock: the rate λ = {comma(lam)} becomes {comma(lam_nu)}"
                 if case.sign < 0:
                     E = lam + k - 1j * omega
-                    note += f", die Frequenz ω = {comma(omega)} zu {comma(-(nu * E / (nu + E)).imag)}"
-                note += ". μ∞ bleibt gleich."
+                    note += f", the frequency ω = {comma(omega)} becomes {comma(-(nu * E / (nu + E)).imag)}"
+                note += ". μ∞ stays the same."
             fields = np.array([emb.field(E) for _, E in parts])
             err = [emb.mmd(p, q) for p, q in zip(parts, ref)]
             if np.isfinite(nu):
@@ -178,14 +178,14 @@ def main(k=1.0, omega=3.0, lam=0.5, D=0.05, v0=0.01, x0=(1.0, 0.0), nus=(1.0, 4.
             level = (fields.clip(min=0) / fields.max(axis=(1, 2), keepdims=True)) ** GAMMA
             out[f"{a}-{b}"] = dict(w=base64.b64encode(np.round(255 * level).astype(np.uint8).tobytes()).decode(),
                                    stats=stats, note=note, path=walk)
-        print(f"  |Masse − 1| {mass_err:.0e}, μ∞ gegen Gauß-Kamm rel. {dev:.1e}, größter Abstand zu exp(−tH): "
+        print(f"  |mass − 1| {mass_err:.0e}, μ∞ against Gaussian comb rel. {dev:.1e}, largest distance to exp(−tH): "
               + ", ".join(f"ν={nu:g}: {e:.3f}" for nu, e in zip(nus, worst)))
-        for name, ok in (("Masse", mass_err <= 5e-3), ("μ∞", dev <= 3e-2),
-                         ("Abstand fällt mit ν", np.all(np.diff(np.array(worst)[np.argsort(nus)]) < 0))):
+        for name, ok in (("mass", mass_err <= 5e-3), ("μ∞", dev <= 3e-2),
+                         ("distance decreases with ν", np.all(np.diff(np.array(worst)[np.argsort(nus)]) < 0))):
             if not ok:
-                raise RuntimeError(f"Kontrolle verletzt (s={case.sign:+d}): {name}")
+                raise RuntimeError(f"check violated (s={case.sign:+d}): {name}")
 
-    # Linien in Winkeln: Gradnetz |x| = r und arg x = φ, Spiralbahnen, Resetpunkt
+    # lines in angles: grid |x| = r and arg x = φ, spiral paths, reset point
     t, th_l, nan = np.linspace(0, 2 * np.pi, 181), np.linspace(0, np.pi, 91), [np.nan]
     th = [q for r in RADII for q in (np.full(t.size, 2 * np.arctan2(1.0, r)), nan)] + [th_l, nan] * 12
     ph = [q for _ in RADII for q in (t, nan)]
@@ -194,7 +194,7 @@ def main(k=1.0, omega=3.0, lam=0.5, D=0.05, v0=0.01, x0=(1.0, 0.0), nus=(1.0, 4.
     orbits = [angles_json(*to_angles(c.drift.flow(np.tile(c.x0, (u.size, 1)), u))) for c in cases]
     eyes = [dict(x=1.1, y=-1.6, z=z) for z in (-1.0, 1.0)]
     data = dict(nth=emb.theta[::emb.step].size, nph=emb.n_phi_out, nt=n_t + 1, dt=dt, height=0.35,
-                first=min(1, len(nus)), diffs=labels, signs=["nach 0 (s = −1)", "nach ∞ (s = +1)"],
+                first=min(1, len(nus)), diffs=labels, signs=["towards 0 (s = −1)", "towards ∞ (s = +1)"],
                 eyes=eyes, grid=angles_json(np.concatenate(th), np.concatenate(ph)), orbits=orbits,
                 x0=angles_json(*(np.atleast_1d(q) for q in to_angles(np.asarray(x0, dtype=float)))),
                 cases=out)
@@ -206,7 +206,7 @@ def main(k=1.0, omega=3.0, lam=0.5, D=0.05, v0=0.01, x0=(1.0, 0.0), nus=(1.0, 4.
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(template % dict(plot=plot, data=json.dumps(data, allow_nan=False), k=k, omega=omega,
                                  lam=lam, h=h, ink=INK, ink2=INK2, c1=C1))
-    print(f"interaktive Ansicht: {path} ({os.path.getsize(path) / 1e6:.1f} MB)")
+    print(f"interactive view: {path} ({os.path.getsize(path) / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

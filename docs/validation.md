@@ -50,7 +50,8 @@ Errors in the ALICE tables: `stat`, `full syst.` and `unc. syst.`. `unc. syst.` 
 `full syst.` that is uncorrelated between multiplicity classes; adding both counts it twice.
 The correlation of the systematics between \(p_T\) bins is not given.
 
-The files live in `data/validation/cern/` and are not committed.
+The files live in `data/validation/cern/`. Only ALICE tables 5 and 6
+(`HEPData-ins1784041-v1/Table_5.yaml`, `Table_6.yaml`) are committed; the other files are not.
 
 ## 3. Method
 

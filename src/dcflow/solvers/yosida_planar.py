@@ -1,22 +1,22 @@
-"""Yosida-Approximation der 2D-Spirale mit Diffusion und Reset auf R̂² ≅ S², deterministisch.
+"""Yosida approximation of the 2D spiral with diffusion and reset on R̂² ≅ S², deterministic.
 
     H f = −(Ax)·∇f − D Δf + λ (f − ∫f dN(x0, v0 I)),   A = s·k·I + ω J.
 
-Drift und Diffusion sind drehsymmetrisch. In Polarkoordinaten entkoppeln deshalb die
-Winkelmoden û_m(r) = ∫ρ e^{−imθ} dθ, nur der Reset koppelt sie, und zwar allein über die
-Gesamtmasse. Die ist in der Resolventengleichung im Voraus bekannt (wie in
-solvers/yosida.py). Ein Resolventenschritt ist damit ein einziges komplexes
-Tridiagonalsystem der Größe (M+1)·J + 1, O(M·J) statt einer 2D-Faktorisierung.
+Drift and diffusion are rotationally symmetric. In polar coordinates the angular
+modes û_m(r) = ∫ρ e^{−imθ} dθ therefore decouple; only the reset couples them, and solely through the
+total mass. That mass is known in advance in the resolvent equation (as in
+solvers/yosida.py). A resolvent step is thus a single complex
+tridiagonal system of size (M+1)·J + 1, O(M·J) instead of a 2D factorization.
 
-Zustände: J Ringe mal Winkel θ, dazu ein Zustand für ∞ (Masse jenseits von r = R).
-Zwischen den Ringen springt Masse mit Scharfetter-Gummel-Raten (immer positiv), im Winkel
-sind Drehung und Diffusion D/r² exakt. Das ist ein Markov-Prozess auf Ringe × S¹ ∪ {∞}.
-Masse bleibt exakt erhalten, Positivität bis auf das Abschneiden der Moden |m| > M.
+States: J rings times angle θ, plus one state for ∞ (mass beyond r = R).
+Between the rings mass jumps with Scharfetter-Gummel rates (always positive); in the angle,
+rotation and diffusion D/r² are exact. This is a Markov process on rings × S¹ ∪ {∞}.
+Mass is conserved exactly, positivity up to the truncation of the modes |m| > M.
 
     exp(−tH_ν) = Σ_n e^{−νt}(νt)^n/n! [ν(ν+H)^{−1}]^n = E[exp(−τH)]
 
-mit einer zufälligen Uhr τ: E τ = t, Var τ = 2t/ν. Euler rückwärts mit ν = n/t ist
-dasselbe mit Var τ = t/ν.
+with a random clock τ: E τ = t, Var τ = 2t/ν. Backward Euler with ν = n/t is
+the same with Var τ = t/ν.
 """
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -29,59 +29,59 @@ from dcflow.model.planar_diffusion import GaussianComb, PlanarDiffusionResetGene
 
 
 def _bernoulli(z):
-    """z/(e^z − 1) für z ≠ 0."""
+    """z/(e^z − 1) for z ≠ 0."""
     with np.errstate(over="ignore"):
         return z / np.expm1(z)
 
 
 class PlanarYosidaSolver:
-    """Resolvente, exp(−tH_ν) und impliziter Euler für PlanarDiffusionResetGenerator.
+    """Resolvent, exp(−tH_ν) and implicit Euler for PlanarDiffusionResetGenerator.
 
-    Ein Zustand u ist ein komplexer Vektor der Länge n = (M+1)·J + 1: die Moden
-    m = M, …, 1, 0 mit je J Ringen, danach die Masse bei ∞. Form (n,) oder (n, p) für p
-    Maße zugleich. Die Dichte ist reell, Moden m < 0 sind die konjugierten.
+    A state u is a complex vector of length n = (M+1)·J + 1: the modes
+    m = M, …, 1, 0 with J rings each, followed by the mass at ∞. Shape (n,) or (n, p) for p
+    measures at once. The density is real; the modes m < 0 are the complex conjugates.
 
     Parameters
     ----------
     g : PlanarDiffusionResetGenerator
-        Modell mit reset_var > 0. Ein Reset in einen Punkt hat keine endliche Modenzahl.
+        Model with reset_var > 0. A reset to a point has no finite number of modes.
     J : int, default 1500
-        Zahl der Ringe, Fehler zweiter Ordnung in der Ringbreite.
+        Number of rings, error of second order in the ring width.
     M : int, default 64
-        Höchste Winkelmode. Nötig etwa 6·|x0|/√v0.
+        Highest angular mode. About 6·|x0|/√v0 is needed.
     R : float, optional
-        Radius, jenseits dessen Masse zu ∞ zählt. Standard für sign = −1:
-        |x0| + 8 √max(v0, D/k). Für sign = +1 muss R angegeben werden.
+        Radius beyond which mass counts towards ∞. Default for sign = −1:
+        |x0| + 8 √max(v0, D/k). For sign = +1, R must be given.
     stretch : float, optional
-        Ohne Angabe gleich breite Ringe. Sonst Kanten r = stretch·sinh(ξ), also
-        logarithmisch für r ≫ stretch (für die Ausläufer bei sign = +1). Dort sind die
-        Raten in r nur erster Ordnung; verlässlich ist die radiale Verteilung.
+        If omitted, rings of equal width. Otherwise edges r = stretch·sinh(ξ), i.e.
+        logarithmic for r ≫ stretch (for the tails at sign = +1). There the
+        rates in r are only first order; the radial distribution is reliable.
 
     Attributes
     ----------
     edges, r, V : np.ndarray
-        Ringkanten (J+1), Ringmitten (J) und Flächen je Winkeleinheit (J).
+        Ring edges (J+1), ring centers (J) and areas per unit angle (J).
     n : int
-        Länge eines Zustands.
+        Length of a state.
     n_theta : int
-        Winkel in cell_weights.
+        Number of angles in cell_weights.
     source : np.ndarray
-        Zustand des Resetmaßes N(x0, v0 I).
+        State of the reset measure N(x0, v0 I).
     """
 
     def __init__(self, g: PlanarDiffusionResetGenerator, J: int = 1500, M: int = 64,
                  R: float | None = None, stretch: float | None = None):
         if g.reset_var <= 0:
-            raise ValueError("reset_var > 0 nötig, sonst konvergiert die Modenreihe nicht")
+            raise ValueError("reset_var > 0 required, otherwise the mode series does not converge")
         if J < 3 or M < 0:
-            raise ValueError("J ≥ 3 und M ≥ 0 nötig")
+            raise ValueError("J ≥ 3 and M ≥ 0 required")
         a0 = float(np.linalg.norm(g.reset_point))
         if R is None:
             if g.sign > 0:
-                raise ValueError("Für sign = +1 muss R angegeben werden")
+                raise ValueError("R must be given for sign = +1")
             R = a0 + 8 * np.sqrt(max(g.reset_var, g.D / g.k))
         if R <= a0:
-            raise ValueError("R muss größer als |x0| sein")
+            raise ValueError("R must be larger than |x0|")
         self.g, self.J, self.M, self.R = g, J, M, float(R)
         self.edges = (np.linspace(0.0, R, J + 1) if stretch is None
                       else stretch * np.sinh(np.linspace(0.0, np.arcsinh(R / stretch), J + 1)))
@@ -90,7 +90,7 @@ class PlanarYosidaSolver:
         self.V = self.r * np.diff(e)
         self.n, self.n_theta = (M + 1) * J + 1, 4 * (M + 1)
 
-        # Sprungraten über die äußere Kante jedes Rings, hinter der letzten liegt ∞
+        # Jump rates across the outer edge of each ring; beyond the last one lies ∞
         dist = np.append(np.diff(self.r), R - self.r[-1])
         z = g.sign * g.k * e[1:] * dist / g.D
         c = e[1:] * g.D / dist
@@ -102,17 +102,17 @@ class PlanarYosidaSolver:
         self._diag = np.append((out + g.D * m ** 2 / self.r ** 2 + 1j * g.omega * m).ravel(), 0.0)
         low, up = np.zeros((2, M + 1, J), dtype=complex)
         low[:, :-1], up[:, :-1] = right[:-1], left
-        low[-1, -1] = right[-1]                       # nur die Mode 0 trägt Masse nach ∞
+        low[-1, -1] = right[-1]                       # only mode 0 carries mass to ∞
         self._lower, self._upper = low.ravel(), up.ravel()
         x0 = GaussianComb(g.reset_point[None], np.array([g.reset_var]), np.ones(1))
         self.source = self.project(x0)
 
-    # -- Zustände -------------------------------------------------------------------
+    # -- States -----------------------------------------------------------------------
 
     def project(self, c: GaussianComb) -> np.ndarray:
-        """Gauß-Kamm (alle v_j > 0, innerhalb von R) als Zustand. Masse exakt, parallel."""
+        """Gaussian comb (all v_j > 0, inside R) as a state. Mass exact, parallel."""
         if np.any(c.v <= 0):
-            raise ValueError("Dirac-Atome (v = 0) sind nicht darstellbar")
+            raise ValueError("Dirac atoms (v = 0) cannot be represented")
         a, sd = np.linalg.norm(c.m, axis=1), np.sqrt(c.v)
         n_q = max(4 * (self.M + 1), int(25 * np.max(a / sd)) + 16)
         th = 2 * np.pi * np.arange(n_q) / n_q
@@ -136,38 +136,38 @@ class PlanarYosidaSolver:
         return np.append(modes.T[::-1].ravel(), 0.0)
 
     def infinity(self) -> np.ndarray:
-        """Zustand δ_∞."""
+        """State δ_∞."""
         u = np.zeros(self.n, dtype=complex)
         u[-1] = 1.0
         return u
 
     def modes(self, u) -> np.ndarray:
-        """Moden m = 0, …, M eines Zustands, Form (M+1, J), ohne ∞."""
+        """Modes m = 0, …, M of a state, shape (M+1, J), without ∞."""
         return np.asarray(u)[:-1].reshape(self.M + 1, self.J)[::-1]
 
     def mass(self, u):
-        """Gesamtmasse einschließlich ∞ (je Spalte)."""
+        """Total mass including ∞ (per column)."""
         return np.asarray(u)[-(self.J + 1):].real.sum(axis=0)
 
     def cell_weights(self, u) -> np.ndarray:
-        """Masse je Winkel und Ring, Form (n_theta, J), θ_l = 2πl/n_theta, ohne ∞."""
+        """Mass per angle and ring, shape (n_theta, J), θ_l = 2πl/n_theta, without ∞."""
         return np.fft.irfft(self.modes(u), n=self.n_theta, axis=0)
 
     def density(self, u) -> np.ndarray:
-        """Dichte ρ(r, θ), Form (n_theta, J)."""
+        """Density ρ(r, θ), shape (n_theta, J)."""
         return self.cell_weights(u) * self.n_theta / (2 * np.pi * self.V)
 
     def total_variation(self, u) -> float:
-        """‖u‖ einschließlich ∞, für Differenzen von Maßen."""
+        """‖u‖ including ∞, for differences of measures."""
         return float(np.abs(self.cell_weights(u)).sum() + abs(u[-1]))
 
     def moments(self, u):
-        """(E z, E z², E|z|²) des Anteils in R² (nicht normiert), z = x1 + i x2. Braucht M ≥ 2."""
+        """(E z, E z², E|z|²) of the part in R² (not normalized), z = x1 + i x2. Requires M ≥ 2."""
         q = self.modes(u)
         return (complex(np.conj(q[1] @ self.r)), complex(np.conj(q[2] @ self.r ** 2)),
                 float(q[0].real @ self.r ** 2))
 
-    # -- Resolvente --------------------------------------------------------------------
+    # -- Resolvent ----------------------------------------------------------------------
 
     def _factor(self, s):
         *lu, info = zgttrf(-self._lower, s + self._diag, -self._upper)
@@ -183,44 +183,44 @@ class PlanarYosidaSolver:
         return x.reshape(f.shape)
 
     def _markov(self, nu, lu, f):
-        """ν(ν + Hᵀ)^{−1} f mit fertiger Zerlegung lu von ν + λ − T."""
+        """ν(ν + Hᵀ)^{−1} f with a ready factorization lu of ν + λ − T."""
         return self._solve(lu, nu * f + self.g.reset_rate * np.multiply.outer(self.source, self.mass(f)))
 
     def resolvent(self, u, nu: float) -> np.ndarray:
-        """ν(ν + Hᵀ)^{−1} u, das Abel-Mittel von u_t. Für ν → 0 geht es gegen Masse·μ∞."""
+        """ν(ν + Hᵀ)^{−1} u, the Abel mean of u_t. For ν → 0 it tends to mass·μ∞."""
         if nu <= 0:
-            raise ValueError("nu muss positiv sein")
+            raise ValueError("nu must be positive")
         return self._markov(nu, self._factor(nu + self.g.reset_rate), np.asarray(u, dtype=complex))
 
     def stationary(self) -> np.ndarray:
-        """μ∞ = λ(λ − T)^{−1} N(x0, v0 I), eine einzige Lösung."""
+        """μ∞ = λ(λ − T)^{−1} N(x0, v0 I), a single solve."""
         lam = self.g.reset_rate
         return self._solve(self._factor(lam), lam * self.source)
 
-    # -- Evolution ------------------------------------------------------------------------
+    # -- Evolution --------------------------------------------------------------------------
 
     @staticmethod
     def n_terms(nu: float, t: float) -> int:
-        """Zahl der Resolventenschritte von evolve_yosida bis zur Zeit t."""
+        """Number of resolvent steps of evolve_yosida up to time t."""
         return int(np.ceil(nu * t + 10 * np.sqrt(nu * t) + 40))
 
     def evolve_yosida(self, u, times, nu: float, callback=None) -> np.ndarray:
-        """exp(−tH_νᵀ) u, Form (len(times), *u.shape).
+        """exp(−tH_νᵀ) u, shape (len(times), *u.shape).
 
         Parameters
         ----------
         u : np.ndarray
-            Zustand, Form (n,) oder (n, p).
+            State, shape (n,) or (n, p).
         times : array_like
-            Zeiten ≥ 0.
+            Times ≥ 0.
         nu : float
-            Yosida-Parameter ν > 0.
+            Yosida parameter ν > 0.
         callback : callable, optional
-            Wird nach jedem der n_terms(nu, max(times)) Schritte ohne Argument aufgerufen.
+            Called without arguments after each of the n_terms(nu, max(times)) steps.
         """
         times = np.atleast_1d(np.asarray(times, dtype=float))
         if nu <= 0 or times.min() < 0:
-            raise ValueError("nu > 0 und times ≥ 0 nötig")
+            raise ValueError("nu > 0 and times ≥ 0 required")
         n_max = self.n_terms(nu, times.max())
         P = poisson.pmf(np.arange(n_max + 1), nu * times[:, None])
         P /= P.sum(axis=1, keepdims=True)
@@ -237,9 +237,9 @@ class PlanarYosidaSolver:
         return out
 
     def evolve_euler(self, u, t: float, n: int, callback=None) -> np.ndarray:
-        """n implizite Euler-Schritte, [ν(ν + Hᵀ)^{−1}]^n u mit ν = n/t."""
+        """n implicit Euler steps, [ν(ν + Hᵀ)^{−1}]^n u with ν = n/t."""
         if t <= 0 or n < 1:
-            raise ValueError("t > 0 und n ≥ 1 nötig")
+            raise ValueError("t > 0 and n ≥ 1 required")
         nu, v = n / t, np.asarray(u, dtype=complex)
         lu = self._factor(nu + self.g.reset_rate)
         for _ in range(n):

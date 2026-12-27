@@ -44,19 +44,19 @@ def test_time_integral_matches_quadrature_of_path():
     x = s.path(0, 0.4, t)
     I_num = np.trapezoid(x, t)
     I_ex = s.time_integral(0, 0.4, np.array([25.0, 50.0]))
-    assert abs(I_ex[-1] - I_num) < 5e-3   # Trapezfehler an den Sprüngen
+    assert abs(I_ex[-1] - I_num) < 5e-3   # trapezoidal error at the jumps
     assert I_ex[0] < I_ex[1]
 
 
 def test_ensemble_mean_matches_stationary():
-    """Kriterium 1."""
+    """Criterion 1."""
     E = sim().ensemble_paths(1.0, np.array([0.0, 30.0]), 4000)
     m, se = erg.ensemble_mean(E[:, -1])
     assert abs(m - stationary_mean(G)) < 4 * se
 
 
 def test_birkhoff_matches_ensemble():
-    """Kriterium 3: Zeitmittel ≈ stationäres Mittel."""
+    """Criterion 3: time average ≈ stationary mean."""
     T = np.array([2000.0])
     A = erg.birkhoff_average(sim().ensemble_time_integrals(1.0, T, 16), T)[:, 0]
     m, se = erg.ensemble_mean(A)
@@ -66,7 +66,7 @@ def test_birkhoff_matches_ensemble():
 
 
 def test_autocorrelation_time():
-    """Kriterium 4: τ_int ≈ 1/(λ+k)."""
+    """Criterion 4: τ_int ≈ 1/(λ+k)."""
     dt = 0.02
     t = np.arange(0.0, 2000.0, dt)
     P = sim().ensemble_paths(1.0, t, 4)[:, t >= 20]
@@ -77,10 +77,10 @@ def test_autocorrelation_time():
 
 def test_w1_to_cdf_exact_cases():
     cdf = lambda a: stationary_cdf(G, a)
-    # Punktmaß bei α0: W1 = ∫_0^1 F(a) da = 1/(1+λ/k)
+    # point mass at α0: W1 = ∫_0^1 F(a) da = 1/(1+λ/k)
     w = erg.w1_to_cdf(DiracMeasure(np.array([1.0]), np.array([1.0])), cdf, 0.0, 1.0)
     assert abs(w - 1.0 / (1.0 + 0.5)) < 1e-10
-    # Gleichverteilung gegen sich selbst ≈ 0
+    # uniform distribution against itself ≈ 0
     u = np.linspace(0, 1, 100_001)
     w = erg.w1_to_cdf(DiracMeasure(u, np.full(u.size, 1 / u.size)), lambda a: a, 0.0, 1.0)
     assert w < 1e-4

@@ -30,7 +30,7 @@ def dirac(z):
 
 
 def test_solver_matches_matrix_exponential():
-    """damp/stationary gegen den unabhängig aufgebauten Liouville-Operator."""
+    """damp/stationary against the independently assembled Liouville operator."""
     s, L = LindbladSolver(SMALL), LindbladSolver(SMALL).liouvillian()
     rng = np.random.default_rng(0)
     X = rng.normal(size=(8, 8)) + 1j * rng.normal(size=(8, 8))
@@ -48,7 +48,7 @@ def test_q2_state_stays_physical():
 
 
 def test_q5_classical_limit():
-    """Kohärenter Reset: ρ_t = Σ w_i |z_i><z_i|, HS-Abstand = MMD."""
+    """Coherent reset: ρ_t = Σ w_i |z_i><z_i|, HS distance = MMD."""
     s, sg = LindbladSolver(COH), SemiGroupEvolution(COH.classical(1.0), n_nodes=512)
     z, zb = -0.3 + 0.4j, 0.8j
     for t in (0.5, 5.0, 20.0):
@@ -150,7 +150,7 @@ def test_wigner_and_husimi():
 
 
 def test_coherent_trajectory_is_classical_path():
-    """a|z> = z|z>: Verluste ändern den Zustand nicht, <a> folgt der PDMP-Bahn."""
+    """a|z> = z|z>: losses do not change the state, <a> follows the PDMP path."""
     t = np.linspace(0, 30, 301)
     q = QuantumJumpSimulator(COH, seed=3, n_workers=1)
     c = PlanarPDMPSimulator(COH.classical(1.0), seed=3, n_workers=1)
@@ -166,7 +166,7 @@ def test_jump_segments_number_integral_and_prefix():
     sim = QuantumJumpSimulator(CAT, seed=1, n_workers=1)
     start, psi, L = sim.segments(0, CAT.reset_state, 40.0)
     assert np.allclose(start + L, np.append(start[1:], 40.0))
-    # d/ds ln‖ψ‖² = −2k<n>, also ∫<n> ds = −ln S(L) / 2k
+    # d/ds ln‖ψ‖² = −2k<n>, hence ∫<n> ds = −ln S(L) / 2k
     S = np.sum(np.abs(sim._propagate(psi, L)) ** 2, axis=1)
     I = sim._segment_integral(psi, L)
     assert np.allclose(I[:, 2], -np.log(S) / (2 * CAT.k), atol=1e-9)
@@ -189,7 +189,7 @@ def test_q1_q3_trajectories_match_master_equation():
         assert np.all(np.abs(m[1] - early) < 4 * se[1])
         A = sim.ensemble_time_integrals(g.reset_state, [600.0], 16)[:, 0, 2:] / 600.0
         m, se = erg.ensemble_mean(A)
-        assert np.all(np.abs(m - exact) < 4.5 * se + 2e-3)   # O(1/T) durch den Start
+        assert np.all(np.abs(m - exact) < 4.5 * se + 2e-3)   # O(1/T) due to the start
     a = sim.ensemble_paths(CAT.reset_state, t, 8)
     b = QuantumJumpSimulator(CAT, seed=5, n_workers=2).ensemble_paths(CAT.reset_state, t, 8)
     assert np.array_equal(a, b)

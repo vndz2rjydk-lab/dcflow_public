@@ -1,7 +1,7 @@
-"""Auswertung von Dichteoperatoren: Abstände, Phasenraumfunktionen, Parität.
+"""Evaluation of density operators: distances, phase-space functions, parity.
 
-Alle Funktionen arbeiten auf Matrizen in der Fock-Basis (oder DiracMeasure) und
-kennen weder Löser noch Generator. Koordinaten: z = x + iy mit <a> = <X> + i<Y>.
+All functions work on matrices in the Fock basis (or DiracMeasure) and
+know neither solvers nor generators. Coordinates: z = x + iy with <a> = <X> + i<Y>.
 """
 import numpy as np
 from scipy.special import eval_genlaguerre, gammaln
@@ -13,31 +13,31 @@ def expectation(rho, O) -> complex:
 
 
 def state_defects(rho):
-    """(|Tr ρ − 1|, kleinster Eigenwert, max|ρ − ρ†|)."""
+    """(|Tr ρ − 1|, smallest eigenvalue, max|ρ − ρ†|)."""
     rho = np.asarray(rho)
     lowest = np.linalg.eigvalsh(0.5 * (rho + rho.conj().T))[0]
     return (float(abs(np.trace(rho) - 1)), float(lowest),
             float(np.abs(rho - rho.conj().T).max()))
 
 
-# -- Abstände -----------------------------------------------------------------
+# -- Distances --------------------------------------------------------------------
 
 def trace_distance(rho, sigma) -> float:
-    """‖ρ − σ‖_1 = Σ|Eigenwerte| (ohne Faktor ½, Werte in [0, 2])."""
+    """‖ρ − σ‖_1 = Σ|eigenvalues| (without the factor ½, values in [0, 2])."""
     d = np.asarray(rho) - np.asarray(sigma)
     return float(np.abs(np.linalg.eigvalsh(0.5 * (d + d.conj().T))).sum())
 
 
 def hs_distance(rho, sigma) -> float:
-    """Hilbert-Schmidt-Abstand ‖ρ − σ‖_HS."""
+    """Hilbert-Schmidt distance ‖ρ − σ‖_HS."""
     return float(np.linalg.norm(np.asarray(rho) - np.asarray(sigma)))
 
 
 def coherent_mmd(mu, nu) -> float:
-    """MMD in R² mit Kern e^{−|z−w|²} (Gauß, σ = 1/√2) für DiracMeasure (n, 2).
+    """MMD in R² with kernel e^{−|z−w|²} (Gaussian, σ = 1/√2) for DiracMeasure (n, 2).
 
-    Wegen |<z|w>|² = e^{−|z−w|²} ist das genau ‖ρ_μ − ρ_ν‖_HS für
-    ρ_μ = ∫|z><z| dμ(z). Kern auf R², nicht der auf S² aus SphereRFF.
+    Since |<z|w>|² = e^{−|z−w|²}, this is exactly ‖ρ_μ − ρ_ν‖_HS for
+    ρ_μ = ∫|z><z| dμ(z). Kernel on R², not the one on S² from SphereRFF.
     """
     x = np.concatenate([mu.x, nu.x])
     w = np.concatenate([mu.w, -nu.w])
@@ -46,12 +46,12 @@ def coherent_mmd(mu, nu) -> float:
 
 
 def offdiagonal_norm(rho) -> float:
-    """Σ_{m≠n} |ρ_mn|, Kohärenz bezüglich der Fock-Basis (0 für Fock-Mischungen)."""
+    """Σ_{m≠n} |ρ_mn|, coherence with respect to the Fock basis (0 for Fock mixtures)."""
     A = np.abs(np.asarray(rho))
     return float(A.sum() - np.trace(A))
 
 
-# -- Phasenraum ---------------------------------------------------------------
+# -- Phase space --------------------------------------------------------------------
 
 def parity(rho) -> float:
     """<Π> = Σ_n (−1)^n ρ_nn."""
@@ -65,10 +65,10 @@ def wigner_origin(rho) -> float:
 
 
 def wigner(rho, x, y) -> np.ndarray:
-    """Wigner-Funktion W(x + iy), Form (len(y), len(x)), ∫W dx dy = Tr ρ.
+    """Wigner function W(x + iy), shape (len(y), len(x)), ∫W dx dy = Tr ρ.
 
-    W(z) = (2/π) Tr(ρ D(2z) Π) mit den Laguerre-Matrixelementen von D. ρ muss
-    hermitesch sein. Einträge |ρ_mn| < 1e−14 werden übersprungen.
+    W(z) = (2/π) Tr(ρ D(2z) Π) with the Laguerre matrix elements of D. ρ must
+    be Hermitian. Entries |ρ_mn| < 1e−14 are skipped.
     """
     rho = np.asarray(rho)
     X, Y = np.meshgrid(x, y)
@@ -85,7 +85,7 @@ def wigner(rho, x, y) -> np.ndarray:
 
 
 def husimi(rho, x, y) -> np.ndarray:
-    """Husimi-Funktion Q(z) = <z|ρ|z>/π ≥ 0, Form (len(y), len(x))."""
+    """Husimi function Q(z) = <z|ρ|z>/π ≥ 0, shape (len(y), len(x))."""
     rho = np.asarray(rho)
     X, Y = np.meshgrid(x, y)
     z = (X + 1j * Y).ravel()
@@ -96,9 +96,9 @@ def husimi(rho, x, y) -> np.ndarray:
 
 
 def husimi_marginals(rho, grid):
-    """Randdichten von Q in x und y auf einem äquidistanten Gitter (für beide Achsen).
+    """Marginal densities of Q in x and y on an equidistant grid (used for both axes).
 
-    Das Gitter muss Q im Wesentlichen enthalten (Breite von Q je Achse: ≥ 1/√2).
+    The grid must essentially contain Q (width of Q per axis: ≥ 1/√2).
     """
     h = grid[1] - grid[0]
     Q = husimi(rho, grid, grid)
@@ -106,9 +106,9 @@ def husimi_marginals(rho, grid):
 
 
 def husimi_w1(rho, sigma, grid):
-    """W1 zwischen den Husimi-Randverteilungen, (W1 in x, W1 in y).
+    """W1 between the Husimi marginals, (W1 in x, W1 in y).
 
-    W1 = ∫|F − G| auf dem Gitter. Für Zustände gleicher Spur.
+    W1 = ∫|F − G| on the grid. For states with equal trace.
     """
     h = grid[1] - grid[0]
     return tuple(float(np.abs(np.cumsum(p - q)).sum() * h ** 2)

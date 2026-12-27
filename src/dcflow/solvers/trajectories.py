@@ -1,15 +1,15 @@
-"""Lagrange-Simulation einzelner PDMP-Trajektorien.
+"""Lagrangian simulation of individual PDMP trajectories.
 
-Ein Teilchen folgt dem Fluss φ_t und springt mit Rate λ nach α0.
-Zwischen den Resets ist die Bahn exakt bekannt. Der Löser zieht nur die
-Resetzeiten (Poisson-Prozess mit Rate λ). Er wertet die Bahn auf beliebigen
-Zeitgittern aus oder integriert α^p exakt über die Zeit (Birkhoff-Integrale).
+A particle follows the flow φ_t and jumps to α0 at rate λ.
+Between resets the path is known exactly. The solver only draws the
+reset times (Poisson process with rate λ). It evaluates the path on arbitrary
+time grids or integrates α^p exactly over time (Birkhoff integrals).
 
-Reproduzierbarkeit: Trajektorie i nutzt SeedSequence(seed, spawn_key=(i,)).
-Das Ergebnis von Trajektorie i hängt deshalb nicht von der Zahl der Prozesse,
-der Aufteilung in Blöcke oder dem Endzeitpunkt T ab (Präfixstabilität).
-Gleicher Index i bei verschiedenem x0 heißt gleiche Resetzeiten
-(synchrone Kopplung).
+Reproducibility: trajectory i uses SeedSequence(seed, spawn_key=(i,)).
+The result of trajectory i therefore does not depend on the number of processes,
+the split into blocks or the end time T (prefix stability).
+The same index i with different x0 means the same reset times
+(synchronous coupling).
 """
 from concurrent.futures import ProcessPoolExecutor
 import os
@@ -18,21 +18,21 @@ import numpy as np
 
 from dcflow.model.generators import DriftResetGenerator
 
-_BLOCK = 1024   # feste Blockgröße, damit der Zufallsstrom präfixstabil ist
+_BLOCK = 1024   # fixed block size, so that the random stream is prefix-stable
 
 
 class PDMPSimulator:
-    """Lagrange-Simulator für DriftResetGenerator (1D).
+    """Lagrangian simulator for DriftResetGenerator (1D).
 
     Parameters
     ----------
     generator : DriftResetGenerator
-        Modell; für exakte Zeitintegrale werden zusätzlich `k` und `sign` benutzt.
+        Model; exact time integrals additionally use `k` and `sign`.
     seed : int, default 0
-        Wurzel aller Zufallsströme. Trajektorie i nutzt SeedSequence(seed, spawn_key=(i,)).
+        Root of all random streams. Trajectory i uses SeedSequence(seed, spawn_key=(i,)).
     n_workers : int, optional
-        Zahl der Prozesse für Ensembles. Standard: os.cpu_count().
-        Die Ergebnisse hängen nicht davon ab.
+        Number of processes for ensembles. Default: os.cpu_count().
+        The results do not depend on it.
     """
 
     def __init__(self, generator: DriftResetGenerator, seed: int = 0,
@@ -41,18 +41,18 @@ class PDMPSimulator:
         self.seed = seed
         self.n_workers = n_workers if n_workers is not None else (os.cpu_count() or 1)
 
-    # -- einzelne Trajektorie -------------------------------------------------
+    # -- single trajectory -------------------------------------------------------
 
     def rng(self, i: int) -> np.random.Generator:
-        """Unabhängiger, reproduzierbarer Zufallsgenerator der Trajektorie i."""
+        """Independent, reproducible random generator of trajectory i."""
         return np.random.default_rng(np.random.SeedSequence(self.seed, spawn_key=(i,)))
 
     def resets(self, i: int, T: float) -> np.ndarray:
-        """Aufsteigende Resetzeiten von Trajektorie i in (0, T].
+        """Ascending reset times of trajectory i in (0, T].
 
-        Die Wartezeiten werden in festen Blöcken (1024) gezogen, deshalb sind
-        die Resetzeiten präfixstabil: resets(i, T1) ist ein Anfangsstück von
-        resets(i, T2) für T1 < T2.
+        The waiting times are drawn in fixed blocks (1024), so
+        the reset times are prefix-stable: resets(i, T1) is an initial segment of
+        resets(i, T2) for T1 < T2.
         """
         rng = self.rng(i)
         scale = 1.0 / self.g.reset_rate
@@ -65,43 +65,43 @@ class PDMPSimulator:
         return r[r <= T]
 
     def path(self, i: int, x0: float, times) -> np.ndarray:
-        """α(t) von Trajektorie i auf einem aufsteigenden Zeitgitter.
+        """α(t) of trajectory i on an ascending time grid.
 
         Parameters
         ----------
         i : int
-            Trajektorienindex (bestimmt die Resetzeiten).
+            Trajectory index (determines the reset times).
         x0 : float
-            Startpunkt α(0).
+            Starting point α(0).
         times : array_like
-            Aufsteigende Auswertungszeiten ≥ 0.
+            Ascending evaluation times ≥ 0.
 
         Returns
         -------
         np.ndarray
-            α(t) auf `times`, exakt (keine Zeitschrittdiskretisierung).
+            α(t) on `times`, exact (no time-step discretization).
         """
         times = np.asarray(times, dtype=float)
         r = self.resets(i, times[-1])
-        n = np.searchsorted(r, times, side="right")          # Resets ≤ t
-        last = np.concatenate([[0.0], r])[n]                  # letzter Reset (0 falls keiner)
+        n = np.searchsorted(r, times, side="right")          # resets ≤ t
+        last = np.concatenate([[0.0], r])[n]                  # last reset (0 if none)
         with np.errstate(over="ignore"):
             return np.where(n > 0,
                             self.g.flow(self.g.reset_point, times - last),
                             self.g.flow(x0, times))
 
     def _segment_integral(self, a, L, p):
-        """∫_0^L φ_s(a)^p ds = a^p (e^{s p k L} − 1) / (s p k), exakt.
+        """∫_0^L φ_s(a)^p ds = a^p (e^{s p k L} − 1) / (s p k), exact.
 
-        Affine Drift (Generator mit Attribut c ≠ 0, z. B. AffineDriftResetGenerator):
-        ∫_0^L φ_s(a) ds = (a + c)(e^{kL} − 1)/k − cL, nur für p = 1 (sonst p = 0).
+        Affine drift (generator with attribute c ≠ 0, e.g. AffineDriftResetGenerator):
+        ∫_0^L φ_s(a) ds = (a + c)(e^{kL} − 1)/k − cL, only for p = 1 (otherwise p = 0).
         """
         if p == 0:
             return np.asarray(L, dtype=float)
         c = getattr(self.g, "c", 0.0)
         if c != 0.0:
             if p != 1:
-                raise NotImplementedError("affine Drift: exakte Zeitintegrale nur für p = 1")
+                raise NotImplementedError("affine drift: exact time integrals only for p = 1")
             k = self.g.k
             with np.errstate(over="ignore", invalid="ignore"):
                 return (np.asarray(a, dtype=float) + c) * np.expm1(k * L) / k - c * L
@@ -110,38 +110,38 @@ class PDMPSimulator:
             return np.asarray(a, dtype=float) ** p * np.expm1(rate * L) / rate
 
     def time_integral(self, i: int, x0: float, T_check, p: float = 1.0) -> np.ndarray:
-        """∫_0^T α_s^p ds exakt für alle T in T_check (aufsteigend).
+        """∫_0^T α_s^p ds exactly for all T in T_check (ascending).
 
         Parameters
         ----------
         i : int
-            Trajektorienindex.
+            Trajectory index.
         x0 : float
-            Startpunkt α(0).
+            Starting point α(0).
         T_check : array_like
-            Aufsteigende Endzeiten T.
+            Ascending end times T.
         p : float, default 1.0
-            Exponent der Observablen α^p.
+            Exponent of the observable α^p.
 
         Returns
         -------
         np.ndarray
-            Zeitintegrale, Form (len(T_check),). Geteilt durch T ergibt sich
-            das Birkhoff-Mittel (siehe analysis.ergodicity.birkhoff_average).
+            Time integrals, shape (len(T_check),). Divided by T this gives
+            the Birkhoff average (see analysis.ergodicity.birkhoff_average).
         """
         T_check = np.asarray(T_check, dtype=float)
         r = self.resets(i, T_check[-1])
-        b = np.concatenate([[0.0], r])                        # Segmentanfänge
+        b = np.concatenate([[0.0], r])                        # segment starts
         a = np.concatenate([[x0], np.full(r.size, self.g.reset_point)])
         full = self._segment_integral(a[:-1], np.diff(b), p)
         cum = np.concatenate([[0.0], np.cumsum(full)])
         j = np.searchsorted(b, T_check, side="right") - 1
         return cum[j] + self._segment_integral(a[j], T_check - b[j], p)
 
-    # -- Ensembles, parallel --------------------------------------------------
+    # -- ensembles, parallel -------------------------------------------------------
 
     def _map(self, task, n_traj, args):
-        """Führt Methode `task` für Trajektorien 0..n_traj−1 aus, in Blöcken über Prozesse verteilt."""
+        """Runs method `task` for trajectories 0..n_traj−1, in blocks distributed over processes."""
         idx = np.arange(n_traj)
         n_chunks = min(n_traj, 4 * self.n_workers)
         chunks = [c for c in np.array_split(idx, n_chunks) if c.size]
@@ -154,31 +154,31 @@ class PDMPSimulator:
         return np.concatenate(parts, axis=0)
 
     def ensemble_paths(self, x0: float, times, n_traj: int) -> np.ndarray:
-        """Feld (n_traj, len(times)) mit α_i(t), parallel über `n_workers` Prozesse.
+        """Array (n_traj, len(times)) with α_i(t), in parallel over `n_workers` processes.
 
-        Zeile i ist identisch mit path(i, x0, times).
+        Row i is identical to path(i, x0, times).
         """
         return self._map("path", n_traj, (x0, np.asarray(times, dtype=float)))
 
     def ensemble_time_integrals(self, x0: float, T_check, n_traj: int,
                                 p: float = 1.0) -> np.ndarray:
-        """Feld (n_traj, len(T_check)) mit ∫_0^T α_i^p ds, parallel.
+        """Array (n_traj, len(T_check)) with ∫_0^T α_i^p ds, in parallel.
 
-        Zeile i ist identisch mit time_integral(i, x0, T_check, p).
+        Row i is identical to time_integral(i, x0, T_check, p).
         """
         return self._map("time_integral", n_traj,
                          (x0, np.asarray(T_check, dtype=float), p))
 
 
 class PlanarPDMPSimulator(PDMPSimulator):
-    """Lagrange-Trajektorien für LinearDriftResetGenerator2D (x ∈ R²).
+    """Lagrangian trajectories for LinearDriftResetGenerator2D (x ∈ R²).
 
-    Gleiche Zufallsströme wie PDMPSimulator (Resetzeiten hängen nur von λ,
-    seed und Index ab). Pfade haben Form (n_t, 2), Ensembles (n_traj, n_t, 2).
+    Same random streams as PDMPSimulator (reset times depend only on λ,
+    seed and index). Paths have shape (n_t, 2), ensembles (n_traj, n_t, 2).
     """
 
     def path(self, i: int, x0, times) -> np.ndarray:
-        """x(t) von Trajektorie i, Form (len(times), 2). x0 hat Form (2,)."""
+        """x(t) of trajectory i, shape (len(times), 2). x0 has shape (2,)."""
         times = np.asarray(times, dtype=float)
         r = self.resets(i, times[-1])
         n = np.searchsorted(r, times, side="right")
@@ -187,11 +187,11 @@ class PlanarPDMPSimulator(PDMPSimulator):
         return self.g.flow(start, times - last)
 
     def _segment_integral(self, a, L):
-        """∫_0^L e^{As} a ds = A^{-1}(e^{AL} − I) a, exakt."""
+        """∫_0^L e^{As} a ds = A^{-1}(e^{AL} − I) a, exact."""
         return np.linalg.solve(self.g.A, (self.g.flow(a, L) - a).T).T
 
     def time_integral(self, i: int, x0, T_check) -> np.ndarray:
-        """∫_0^T x_s ds exakt für alle T in T_check, Form (len(T_check), 2)."""
+        """∫_0^T x_s ds exactly for all T in T_check, shape (len(T_check), 2)."""
         T_check = np.asarray(T_check, dtype=float)
         r = self.resets(i, T_check[-1])
         b = np.concatenate([[0.0], r])
@@ -202,34 +202,34 @@ class PlanarPDMPSimulator(PDMPSimulator):
         return cum[j] + self._segment_integral(a[j], T_check - b[j])
 
     def ensemble_time_integrals(self, x0, T_check, n_traj: int) -> np.ndarray:
-        """Feld (n_traj, len(T_check), 2) mit ∫_0^T x_i ds."""
+        """Array (n_traj, len(T_check), 2) with ∫_0^T x_i ds."""
         return self._map("time_integral", n_traj,
                          (np.asarray(x0, dtype=float), np.asarray(T_check, dtype=float)))
 
 
 class QuantumJumpSimulator(PDMPSimulator):
-    """Quantentrajektorien (Quantensprünge) für QuantumResetGenerator.
+    """Quantum trajectories (quantum jumps) for QuantumResetGenerator.
 
-    Mit Rate λ wird der Zustand auf φ0 gesetzt (gleiche Resetzeiten wie
-    PDMPSimulator), mit Rate 2k<n> geht ein Quant verloren, ψ → aψ/‖aψ‖.
-    Dazwischen gilt ψ(s) ∝ e^{(−k+iω)ns} ψ. Das Mittel über Trajektorien ist ρ_t.
-    Verlustzeiten kommen aus der exakten Überlebensfunktion Σ|ψ_m|² e^{−2kms}
-    (Bisektion), kein Zeitschritt. Ihr Zufallsstrom hat spawn_key (i, 2) und
-    verbraucht N Zahlen je Resetzyklus, ist also präfixstabil.
+    At rate λ the state is reset to φ0 (same reset times as
+    PDMPSimulator), at rate 2k<n> a quantum is lost, ψ → aψ/‖aψ‖.
+    In between, ψ(s) ∝ e^{(−k+iω)ns} ψ. The average over trajectories is ρ_t.
+    Loss times come from the exact survival function Σ|ψ_m|² e^{−2kms}
+    (bisection), no time step. Their random stream has spawn_key (i, 2) and
+    uses N numbers per reset cycle, so it is prefix-stable.
 
-    Ausgegeben werden die Erwartungswerte in der Reihenfolge `OBSERVABLES`:
-    Re<a>, Im<a>, <n>, <Π>. Startzustände sind Vektoren der Form (N,).
+    The output are the expectation values in the order of `OBSERVABLES`:
+    Re<a>, Im<a>, <n>, <Π>. Initial states are vectors of shape (N,).
     """
 
     OBSERVABLES = ("re_a", "im_a", "n", "parity")
     _PANEL_CHUNK = 2000
 
     def loss_rng(self, i: int) -> np.random.Generator:
-        """Zufallsgenerator der Verlustzeiten von Trajektorie i."""
+        """Random generator of the loss times of trajectory i."""
         return np.random.default_rng(np.random.SeedSequence(self.seed, spawn_key=(i, 2)))
 
     def _loss_times(self, p, u, L):
-        """Löst Σ_m p_m e^{−2kms} = u auf [0, L]. Liefert (s, Verlust?), sonst s = L."""
+        """Solves Σ_m p_m e^{−2kms} = u on [0, L]. Returns (s, lost?), otherwise s = L."""
         rate = 2 * self.g.k * np.arange(p.shape[1])
         survival = lambda q, s: np.sum(q * np.exp(-rate * s[:, None]), axis=1)
         lost = survival(p, L) < u
@@ -245,13 +245,13 @@ class QuantumJumpSimulator(PDMPSimulator):
         return s, lost
 
     def segments(self, i: int, psi0, T: float):
-        """Sprungfreie Abschnitte von Trajektorie i auf [0, T].
+        """Jump-free segments of trajectory i on [0, T].
 
         Returns
         -------
         tuple of np.ndarray
-            (start, psi, length) mit Formen (n,), (n, N), (n,), zeitlich geordnet;
-            psi ist der normierte Zustand am Abschnittsanfang.
+            (start, psi, length) with shapes (n,), (n, N), (n,), ordered in time;
+            psi is the normalized state at the start of the segment.
         """
         N = self.g.dim
         start = np.concatenate([[0.0], self.resets(i, T)])
@@ -262,7 +262,7 @@ class QuantumJumpSimulator(PDMPSimulator):
         U = self.loss_rng(i).random((start.size, N))
         root = np.sqrt(np.arange(1.0, N))
         out = []
-        for wave in range(N):                    # höchstens N − 1 Verluste je Zyklus
+        for wave in range(N):                    # at most N − 1 losses per cycle
             s, lost = self._loss_times(np.abs(psi) ** 2, U[:, wave], rest)
             out.append((start, psi, s))
             if not lost.any():
@@ -277,12 +277,12 @@ class QuantumJumpSimulator(PDMPSimulator):
         return start[order], psi[order], length[order]
 
     def _propagate(self, psi, s):
-        """Nicht normiertes e^{(−k+iω)ns} ψ; psi (..., N), s (...)."""
+        """Unnormalized e^{(−k+iω)ns} ψ; psi (..., N), s (...)."""
         rate = (-self.g.k + 1j * self.g.omega) * np.arange(self.g.dim)
         return psi * np.exp(rate * np.asarray(s)[..., None])
 
     def _observe(self, psi, s):
-        """Erwartungswerte zur Zeit s nach Abschnittsanfang, Form s.shape + (4,)."""
+        """Expectation values at time s after the segment start, shape s.shape + (4,)."""
         phi = self._propagate(psi, s)
         m = np.arange(self.g.dim)
         p = np.abs(phi) ** 2
@@ -291,10 +291,10 @@ class QuantumJumpSimulator(PDMPSimulator):
         return vals / p.sum(axis=-1)[..., None]
 
     def _segment_integral(self, psi, L):
-        """∫_0^L <O>(s) ds je Abschnitt, Form (n, 4).
+        """∫_0^L <O>(s) ds per segment, shape (n, 4).
 
-        12-Punkt-Gauß auf Teilstücken der Länge ≤ 1/max(k, |ω|/3). Die
-        Integranden sind analytisch, der Fehler liegt nahe der Rundung.
+        12-point Gauss on subintervals of length ≤ 1/max(k, |ω|/3). The
+        integrands are analytic; the error is close to rounding.
         """
         x, w = np.polynomial.legendre.leggauss(12)
         x, w = 0.5 * (x + 1), 0.5 * w
@@ -310,14 +310,14 @@ class QuantumJumpSimulator(PDMPSimulator):
         return out
 
     def path(self, i: int, x0, times) -> np.ndarray:
-        """Erwartungswerte längs Trajektorie i, Form (len(times), 4). x0: Startvektor ψ."""
+        """Expectation values along trajectory i, shape (len(times), 4). x0: initial vector ψ."""
         times = np.asarray(times, dtype=float)
         start, psi, _ = self.segments(i, x0, times[-1])
         j = np.searchsorted(start, times, side="right") - 1
         return self._observe(psi[j], times - start[j])
 
     def time_integral(self, i: int, x0, T_check) -> np.ndarray:
-        """∫_0^T <ψ_s|O|ψ_s> ds für alle T in T_check (aufsteigend), Form (n_T, 4)."""
+        """∫_0^T <ψ_s|O|ψ_s> ds for all T in T_check (ascending), shape (n_T, 4)."""
         T_check = np.asarray(T_check, dtype=float)
         start, psi, length = self.segments(i, x0, T_check[-1])
         full = self._segment_integral(psi, length)
@@ -326,25 +326,25 @@ class QuantumJumpSimulator(PDMPSimulator):
         return cum[j] + self._segment_integral(psi[j], T_check - start[j])
 
     def ensemble_time_integrals(self, x0, T_check, n_traj: int) -> np.ndarray:
-        """Feld (n_traj, len(T_check), 4) der Zeitintegrale, parallel."""
+        """Array (n_traj, len(T_check), 4) of the time integrals, in parallel."""
         return self._map("time_integral", n_traj, (x0, np.asarray(T_check, dtype=float)))
 
 
 class ProtonSimulator(PDMPSimulator):
-    """Quantentrajektorien für ProtonResetGenerator: ein PDMP im Hilbertraum.
+    """Quantum trajectories for ProtonResetGenerator: a PDMP in Hilbert space.
 
-    Zwischen den Ereignissen gilt ψ(s) = e^{−iωs} ψ. Mit Rate γ trifft ein
-    Impulsstoß ψ → K_± ψ (Vorzeichen je ½), mit Rate λ wird ψ auf φ0 gesetzt
-    (gleiche Resetzeiten wie PDMPSimulator). Das Mittel über Trajektorien ist ρ_t.
-    Stoßzeiten und Vorzeichen kommen blockweise aus dem Strom spawn_key=(i, 3),
-    sind also präfixstabil. Kein Zeitschritt, Zeitintegrale sind exakt.
+    Between events ψ(s) = e^{−iωs} ψ. At rate γ a
+    momentum kick ψ → K_± ψ hits (each sign with probability ½), at rate λ ψ is reset to φ0
+    (same reset times as PDMPSimulator). The average over trajectories is ρ_t.
+    Kick times and signs come in blocks from the stream spawn_key=(i, 3),
+    so they are prefix-stable. No time step; time integrals are exact.
 
-    Ausgegeben werden die Erwartungswerte von `generator.operators`
-    (P_R, Kohärenz 2Re ρ_LR, Anregungsenergie). Startzustände haben Form (N,).
+    The output are the expectation values of `generator.operators`
+    (P_R, coherence 2Re ρ_LR, excitation energy). Initial states have shape (N,).
     """
 
     def kicks(self, i: int, T: float):
-        """(Zeiten, Vorzeichen ±1) der Impulsstöße von Trajektorie i in (0, T]."""
+        """(times, signs ±1) of the momentum kicks of trajectory i in (0, T]."""
         if self.g.kick_rate == 0:
             return np.empty(0), np.empty(0, dtype=int)
         rng = np.random.default_rng(np.random.SeedSequence(self.seed, spawn_key=(i, 3)))
@@ -357,7 +357,7 @@ class ProtonSimulator(PDMPSimulator):
         return times[times <= T], signs[times <= T]
 
     def segments(self, i: int, psi0, T: float):
-        """Ereignisfreie Abschnitte: (start, psi am Anfang, length), Formen (n,), (n, N), (n,)."""
+        """Event-free segments: (start, psi at the start, length), shapes (n,), (n, N), (n,)."""
         r = self.resets(i, T)
         tk, sk = self.kicks(i, T)
         times = np.concatenate([r, tk])
@@ -376,12 +376,12 @@ class ProtonSimulator(PDMPSimulator):
         return start, psi, length
 
     def _observe(self, psi, s):
-        """Erwartungswerte zur Zeit s nach Abschnittsanfang, Form (n, 3)."""
+        """Expectation values at time s after the segment start, shape (n, 3)."""
         phi = psi * np.exp(-1j * np.outer(s, self.g.omegas))
         return np.einsum("tm,omn,tn->to", phi.conj(), self.g.operators, phi, optimize=True).real
 
     def _segment_integral(self, psi, L):
-        """∫_0^L <O>(s) ds, exakt: Σ ψ_m* O_mn ψ_n ∫e^{i(ω_m−ω_n)s} ds, Form (n, 3)."""
+        """∫_0^L <O>(s) ds, exact: Σ ψ_m* O_mn ψ_n ∫e^{i(ω_m−ω_n)s} ds, shape (n, 3)."""
         d = np.subtract.outer(self.g.omegas, self.g.omegas)
         half = 0.5 * L[:, None, None] * d
         F = L[:, None, None] * np.exp(1j * half) * np.sinc(half / np.pi)
@@ -389,14 +389,14 @@ class ProtonSimulator(PDMPSimulator):
                          optimize=True).real
 
     def path(self, i: int, x0, times) -> np.ndarray:
-        """Erwartungswerte längs Trajektorie i, Form (len(times), 3). x0: Startvektor ψ."""
+        """Expectation values along trajectory i, shape (len(times), 3). x0: initial vector ψ."""
         times = np.asarray(times, dtype=float)
         start, psi, _ = self.segments(i, x0, times[-1])
         j = np.searchsorted(start, times, side="right") - 1
         return self._observe(psi[j], times - start[j])
 
     def time_integral(self, i: int, x0, T_check) -> np.ndarray:
-        """∫_0^T <ψ_s|O|ψ_s> ds für alle T in T_check (aufsteigend), Form (n_T, 3)."""
+        """∫_0^T <ψ_s|O|ψ_s> ds for all T in T_check (ascending), shape (n_T, 3)."""
         T_check = np.asarray(T_check, dtype=float)
         start, psi, length = self.segments(i, x0, T_check[-1])
         full = self._segment_integral(psi, length)
@@ -405,100 +405,100 @@ class ProtonSimulator(PDMPSimulator):
         return cum[j] + self._segment_integral(psi[j], T_check - start[j])
 
     def ensemble_time_integrals(self, x0, T_check, n_traj: int) -> np.ndarray:
-        """Feld (n_traj, len(T_check), 3) der Zeitintegrale, parallel."""
+        """Array (n_traj, len(T_check), 3) of the time integrals, in parallel."""
         return self._map("time_integral", n_traj, (x0, np.asarray(T_check, dtype=float)))
 
 
 class LogDiffusionSimulator(PDMPSimulator):
-    """Lagrange-Trajektorien für LogDiffusionResetGenerator (Diffusion in x = ln α).
+    """Lagrangian trajectories for LogDiffusionResetGenerator (diffusion in x = ln α).
 
-    Gleiche Resetzeiten wie PDMPSimulator. Das Brownsche Rauschen kommt aus einem
-    eigenen Strom, spawn_key=(i, 1). Gleicher Index und gleiches Zeitgitter heißt
-    also gleiche Resets und gleiches Rauschen (synchrone Kopplung).
+    Same reset times as PDMPSimulator. The Brownian noise comes from a
+    separate stream, spawn_key=(i, 1). The same index and the same time grid therefore mean
+    the same resets and the same noise (synchronous coupling).
 
-    Auf dem Gitter sind die Pfade exakt in Verteilung. Präfixstabil sind sie nur
-    bei gleichem Gitter, weil jeder Gitterschritt eine Normalvariable verbraucht.
+    On the grid the paths are exact in distribution. They are prefix-stable only
+    for the same grid, because every grid step consumes one normal variate.
     """
 
     def log_path(self, i: int, x0: float, times) -> np.ndarray:
-        """ln α(t) von Trajektorie i auf einem aufsteigenden Zeitgitter.
-        Pro Gitterschritt zählt nur die Zeit s seit dem letzten Reset im Schritt
-        (ohne Reset der ganze Schritt): Zuwachs μs + √(2Ds) Z.
- 
+        """ln α(t) of trajectory i on an ascending time grid.
+        Per grid step only the time s since the last reset within the step counts
+        (without a reset the whole step): increment μs + √(2Ds) Z.
+
         Parameters
         ----------
         i : int
-            Trajektorienindex (bestimmt Resetzeiten und Rauschen).
+            Trajectory index (determines reset times and noise).
         x0 : float
-            Startpunkt α(0) > 0, in α und nicht in ln α.
+            Starting point α(0) > 0, in α and not in ln α.
         times : array_like
-            Aufsteigende Auswertungszeiten ≥ 0.
+            Ascending evaluation times ≥ 0.
         """
         times = np.asarray(times, dtype=float)
         r = self.resets(i, times[-1])
-        n = np.searchsorted(r, times, side="right")           # Resets ≤ t
+        n = np.searchsorted(r, times, side="right")           # resets ≤ t
         last = np.concatenate([[0.0], r])[n]
         prev = np.concatenate([[0.0], times[:-1]])
         s = times - np.maximum(prev, last)
         rng = np.random.default_rng(np.random.SeedSequence(self.seed, spawn_key=(i, 1)))
         C = np.cumsum(self.g.mu * s + np.sqrt(2 * self.g.D * s) * rng.standard_normal(times.size))
-        # Summe der Zuwächse ab dem Schritt m, in dem der letzte Reset lag
+        # Sum of the increments from step m on, in which the last reset occurred
         m = np.searchsorted(times, last, side="left")
         before = np.concatenate([[0.0], C])[m]
         return np.where(n > 0, self.g.x0 + (C - before), np.log(x0) + C)
- 
+
     def path(self, i: int, x0: float, times) -> np.ndarray:
-        """α(t) = exp(log_path) von Trajektorie i."""
+        """α(t) = exp(log_path) of trajectory i."""
         return np.exp(self.log_path(i, x0, times))
 
     def time_integral(self, i: int, x0: float, T_check, p: float | None = 1.0,
                       dt: float = 0.01) -> np.ndarray:
-        """∫_0^T α^p ds, mit p=None ∫_0^T ln α ds, per Trapezregel mit Schritt dt.
+        """∫_0^T α^p ds, with p=None ∫_0^T ln α ds, by the trapezoidal rule with step dt.
 
-        Nicht exakt wie im PDMP: Zwischen den Gitterpunkten ist die Bahn zufällig.
+        Not exact as in the PDMP: between the grid points the path is random.
 
         Raises
         ------
         ValueError
-            Falls T_check nicht aus Vielfachen von dt besteht.
+            If T_check does not consist of multiples of dt.
         """
         T_check = np.asarray(T_check, dtype=float)
         j = np.rint(T_check / dt).astype(int)
         if not np.allclose(j * dt, T_check, rtol=1e-9, atol=1e-9):
-            raise ValueError("T_check muss aus Vielfachen von dt bestehen")
+            raise ValueError("T_check must consist of multiples of dt")
         x = self.log_path(i, x0, dt * np.arange(j[-1] + 1))
         f = x if p is None else np.exp(p * x)
         return np.concatenate([[0.0], np.cumsum(0.5 * dt * (f[1:] + f[:-1]))])[j]
- 
+
     def ensemble_log_paths(self, x0: float, times, n_traj: int) -> np.ndarray:
-        """Feld (n_traj, len(times)) mit ln α_i(t), parallel."""
+        """Array (n_traj, len(times)) with ln α_i(t), in parallel."""
         return self._map("log_path", n_traj, (x0, np.asarray(times, dtype=float)))
 
     def ensemble_time_integrals(self, x0: float, T_check, n_traj: int,
                                 p: float | None = 1.0, dt: float = 0.01) -> np.ndarray:
-        """Feld (n_traj, len(T_check)) mit den Zeitintegralen aus time_integral, parallel."""
+        """Array (n_traj, len(T_check)) with the time integrals from time_integral, in parallel."""
         return self._map("time_integral", n_traj,
                          (x0, np.asarray(T_check, dtype=float), p, dt))
- 
+
 
 class PlanarDiffusionSimulator(PDMPSimulator):
-    """Lagrange-Trajektorien für PlanarDiffusionResetGenerator (x ∈ R², additives Rauschen).
+    """Lagrangian trajectories for PlanarDiffusionResetGenerator (x ∈ R², additive noise).
 
-    Gleiche Resetzeiten wie PDMPSimulator und PlanarPDMPSimulator. Rauschen und Streuung beim
-    Reset kommen aus dem Strom spawn_key=(i, 4), vier Normalvariablen je Gitterschritt.
-    Gleicher Index und gleiches Zeitgitter heißt gleiche Resets und gleiches Rauschen
-    (synchrone Kopplung). Auf dem Gitter sind die Pfade exakt in Verteilung, präfixstabil
-    nur bei gleichem Gitter.
+    Same reset times as PDMPSimulator and PlanarPDMPSimulator. Noise and scatter at the
+    reset come from the stream spawn_key=(i, 4), four normal variates per grid step.
+    The same index and the same time grid mean the same resets and the same noise
+    (synchronous coupling). On the grid the paths are exact in distribution, prefix-stable
+    only for the same grid.
     """
 
     def path(self, i: int, x0, times) -> np.ndarray:
-        """x(t) von Trajektorie i auf einem aufsteigenden Zeitgitter, Form (len(times), 2)."""
+        """x(t) of trajectory i on an ascending time grid, shape (len(times), 2)."""
         times = np.asarray(times, dtype=float)
         r = self.resets(i, times[-1])
-        n = np.searchsorted(r, times, side="right")           # Resets ≤ t
+        n = np.searchsorted(r, times, side="right")           # resets ≤ t
         last = np.concatenate([[0.0], r])[n]
         prev = np.concatenate([[0.0], times[:-1]])
-        fresh = np.diff(np.concatenate([[0], n])) > 0         # Reset in diesem Schritt
+        fresh = np.diff(np.concatenate([[0], n])) > 0         # reset in this step
         s = times - np.maximum(prev, last)
         rng = np.random.default_rng(np.random.SeedSequence(self.seed, spawn_key=(i, 4)))
         Z = rng.standard_normal((times.size, 4))
@@ -507,7 +507,7 @@ class PlanarDiffusionSimulator(PDMPSimulator):
         noise = np.sqrt(g.variance(0.0, s)) * (Z[:, 0] + 1j * Z[:, 1])
         start = complex(*g.reset_point) + np.sqrt(g.reset_var) * (Z[:, 2] + 1j * Z[:, 3])
         z, out = complex(*np.asarray(x0, dtype=float)), []
-        # Rekursion statt Kumulativsumme: e^{kt} liefe sonst über
+        # Recursion instead of a cumulative sum: otherwise e^{kt} would overflow
         for a, b, c, new in zip(factor.tolist(), noise.tolist(), start.tolist(), fresh.tolist()):
             z = a * (c if new else z) + b
             out.append(z)
@@ -515,59 +515,59 @@ class PlanarDiffusionSimulator(PDMPSimulator):
         return np.stack([out.real, out.imag], axis=-1)
 
     def time_integral(self, i: int, x0, T_check, dt: float = 0.01) -> np.ndarray:
-        """∫_0^T x ds per Trapezregel mit Schritt dt, Form (len(T_check), 2).
+        """∫_0^T x ds by the trapezoidal rule with step dt, shape (len(T_check), 2).
 
         Raises
         ------
         ValueError
-            Falls T_check nicht aus Vielfachen von dt besteht.
+            If T_check does not consist of multiples of dt.
         """
         T_check = np.asarray(T_check, dtype=float)
         j = np.rint(T_check / dt).astype(int)
         if not np.allclose(j * dt, T_check, rtol=1e-9, atol=1e-9):
-            raise ValueError("T_check muss aus Vielfachen von dt bestehen")
+            raise ValueError("T_check must consist of multiples of dt")
         x = self.path(i, x0, dt * np.arange(j[-1] + 1))
         steps = np.cumsum(0.5 * dt * (x[1:] + x[:-1]), axis=0)
         return np.vstack([np.zeros(2), steps])[j]
 
     def ensemble_time_integrals(self, x0, T_check, n_traj: int, dt: float = 0.01) -> np.ndarray:
-        """Feld (n_traj, len(T_check), 2) der Zeitintegrale, parallel."""
+        """Array (n_traj, len(T_check), 2) of the time integrals, in parallel."""
         return self._map("time_integral", n_traj, (x0, np.asarray(T_check, dtype=float), dt))
 
 
 class ModulatedPDMPSimulator(PDMPSimulator):
-    """Lagrange-Simulator für ModulatedAffineGenerator: Raten (k_j, λ_j) wechseln mit der Umgebung.
+    """Lagrangian simulator for ModulatedAffineGenerator: rates (k_j, λ_j) switch with the environment.
 
-    Exakt, ohne Zeitschritt. Die Umgebung J_t (Markov-Kette mit Generator Q) kommt aus dem
-    Strom spawn_key=(i, 6): erst eine Gleichverteilte für den Startzustand (aus π, falls
-    kein j0 gegeben ist), dann blockweise Haltezeiten und Sprungziele. Die Resets sind die
-    Zeitpunkte, an denen die kumulierte Rate Λ(t) = ∫_0^t λ_{J_s} ds die Punkte eines
-    Poisson-Prozesses mit Rate 1 überschreitet (Strom spawn_key=(i,), wie bei PDMPSimulator).
-    Zwischen den Ereignissen gilt α_t + c = (α_start + c) exp(K(t) − K(t_start)) mit
+    Exact, without time step. The environment J_t (Markov chain with generator Q) comes from the
+    stream spawn_key=(i, 6): first one uniform variate for the initial state (from π if
+    no j0 is given), then holding times and jump targets in blocks. The resets are the
+    times at which the cumulative rate Λ(t) = ∫_0^t λ_{J_s} ds crosses the points of a
+    Poisson process with rate 1 (stream spawn_key=(i,), as in PDMPSimulator).
+    Between events, α_t + c = (α_start + c) exp(K(t) − K(t_start)) with
     K(t) = ∫_0^t k_{J_s} ds.
 
-    Beides ist präfixstabil. Gleicher Index heißt gleiche Umgebung und gleiche Resetzeiten,
-    auch bei verschiedenem Startpunkt (synchrone Kopplung).
+    Both are prefix-stable. The same index means the same environment and the same reset times,
+    even for different starting points (synchronous coupling).
 
     Parameters
     ----------
     generator : ModulatedAffineGenerator
-        Modell.
+        Model.
     seed : int, default 0
-        Wurzel aller Zufallsströme.
+        Root of all random streams.
     n_workers : int, optional
-        Zahl der Prozesse für Ensembles (Ergebnis unabhängig davon).
+        Number of processes for ensembles (the result does not depend on it).
     """
 
     def environment(self, i: int, T: float, j0: int | None = None):
-        """Wechselzeiten s_0 = 0 < s_1 < … ≤ T und Zustände j_m auf [s_m, s_{m+1}).
+        """Switching times s_0 = 0 < s_1 < … ≤ T and states j_m on [s_m, s_{m+1}).
 
         Returns
         -------
         s : np.ndarray
-            Wechselzeiten, beginnend mit 0.
+            Switching times, starting with 0.
         states : np.ndarray of int
-            Umgebungszustand ab der jeweiligen Wechselzeit.
+            Environment state from the respective switching time on.
         """
         g = self.g
         rng = np.random.default_rng(np.random.SeedSequence(self.seed, spawn_key=(i, 6)))
@@ -596,7 +596,7 @@ class ModulatedPDMPSimulator(PDMPSimulator):
         return np.asarray(s), np.asarray(states, dtype=int)
 
     def _unit_points(self, i: int, L_max: float) -> np.ndarray:
-        """Poisson-Punkte mit Rate 1 in (0, L_max], blockweise (präfixstabil)."""
+        """Poisson points with rate 1 in (0, L_max], in blocks (prefix-stable)."""
         rng = self.rng(i)
         chunks, last = [], 0.0
         while last <= L_max:
@@ -608,13 +608,13 @@ class ModulatedPDMPSimulator(PDMPSimulator):
 
     @staticmethod
     def _cumulative(s, rates_seg, t):
-        """∫_0^t rate ds für stückweise konstante Raten auf [s_m, s_{m+1})."""
+        """∫_0^t rate ds for piecewise constant rates on [s_m, s_{m+1})."""
         knots = np.concatenate([[0.0], np.cumsum(rates_seg[:-1] * np.diff(s))])
         m = np.searchsorted(s, t, side="right") - 1
         return knots[m] + rates_seg[m] * (t - s[m]), knots
 
     def resets(self, i: int, T: float, j0: int | None = None) -> np.ndarray:
-        """Resetzeiten in (0, T] (Zeitwechsel der Rate über Λ(t))."""
+        """Reset times in (0, T] (time change of the rate via Λ(t))."""
         s, js = self.environment(i, T, j0)
         lam = self.g.lam[js]
         L_T, knots = self._cumulative(s, lam, np.asarray(T, dtype=float))
@@ -623,7 +623,7 @@ class ModulatedPDMPSimulator(PDMPSimulator):
         return s[m] + (e - knots[m]) / lam[m]
 
     def path(self, i: int, x0: float, times, j0: int | None = None) -> np.ndarray:
-        """α(t) auf einem aufsteigenden Zeitgitter, exakt."""
+        """α(t) on an ascending time grid, exact."""
         times = np.asarray(times, dtype=float)
         T = float(times[-1])
         s, js = self.environment(i, T, j0)
@@ -637,18 +637,18 @@ class ModulatedPDMPSimulator(PDMPSimulator):
             return (start + self.g.c) * np.exp(K_t - K_last) - self.g.c
 
     def environment_path(self, i: int, times, j0: int | None = None) -> np.ndarray:
-        """Umgebungszustand J_t auf einem Zeitgitter (gleicher Strom wie `path`)."""
+        """Environment state J_t on a time grid (same stream as `path`)."""
         times = np.asarray(times, dtype=float)
         s, js = self.environment(i, float(times[-1]), j0)
         return js[np.searchsorted(s, times, side="right") - 1]
 
     def time_integral(self, i, x0, T_check, p=1.0):
-        """Nicht implementiert (Zeitmittel über `path` auf feinem Gitter bilden)."""
-        raise NotImplementedError("Zeitintegrale für die modulierte Umgebung fehlen noch")
+        """Not implemented (compute time averages from `path` on a fine grid)."""
+        raise NotImplementedError("time integrals for the modulated environment are not implemented yet")
 
 
 def _run_chunk(job):
-    """Arbeitsfunktion der Prozesse (modulweit, damit sie picklebar ist)."""
+    """Worker function of the processes (module level, so that it can be pickled)."""
     sim, task, idx, args = job
     fn = getattr(sim, task)
     return np.stack([fn(int(i), *args) for i in idx])

@@ -31,7 +31,7 @@ def test_dvr_converged_and_orthonormal():
     assert np.allclose(WELL.energies, fine.energies, rtol=1e-8)
     assert WELL.splitting == pytest.approx(fine.splitting, rel=1e-7)
     assert np.allclose(WELL.matrix(np.ones_like(WELL.x)), np.eye(12), atol=1e-10)
-    # Virialsatz im Grundzustand: 2<T> = <x V'>, unabhängig von der Diagonalisierung
+    # virial theorem in the ground state: 2<T> = <x V'>, independent of the diagonalization
     x, a = WELL.x, WELL.a
     xdV = 4 * WELL.barrier * (x / a) ** 2 * ((x / a) ** 2 - 1)
     T = WELL.energies[0] - WELL.matrix(WELL.potential(x))[0, 0]
@@ -43,7 +43,7 @@ def test_localized_states_and_tilt():
     assert (RIGHT.conj() @ P @ RIGHT).real > 0.95 and (LEFT.conj() @ P @ LEFT).real < 0.05
     assert abs(LEFT.conj() @ RIGHT) < 1e-12
     assert np.allclose(superposition(LEFT, RIGHT, 0.0), np.eye(12)[0], atol=1e-9)
-    # Asymmetrie größer als die Aufspaltung: der Grundzustand sitzt in der tieferen Mulde
+    # asymmetry larger than the splitting: the ground state sits in the deeper well
     w = ProtonDoubleWell(tilt=10 * WELL.splitting)
     assert w.matrix(w.x)[0, 0] < -0.5 * w.a
 
@@ -53,7 +53,7 @@ def test_heavier_particle_tunnels_less():
 
 
 def test_free_bloch_solves_the_bloch_equations():
-    for Gamma in (0.0, 0.5, 2.0, 5.0):                   # unter-, aperiodisch, überdämpft
+    for Gamma in (0.0, 0.5, 2.0, 5.0):                   # under-, critically, overdamped
         A = np.array([[-Gamma, 0, 0], [0, -Gamma, -1.0], [0, 1.0, 0]])
         r0 = np.array([0.3, -0.5, 0.6])
         for t in (0.0, 0.7, 4.0):
@@ -76,7 +76,7 @@ def test_two_level_solver_matches_exact_references():
 
 
 def test_superposition_differs_from_mixture():
-    """Gleiche Anfangsbesetzung ½/½; nur die Phase verschiebt P_R."""
+    """Same initial populations ½/½; only the phase shifts P_R."""
     s = ProtonSolver(G)
     rho, mix = s.stationary(), s.stationary(MIX)
     P = G.operators[0]

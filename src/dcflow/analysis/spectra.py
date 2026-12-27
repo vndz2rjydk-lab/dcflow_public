@@ -1,17 +1,17 @@
-"""Ensemble-Vergleich mit gemessenen Impulsspektren (Validierung, Ensemble statt Zeitmittel).
+"""Ensemble comparison with measured momentum spectra (validation, ensemble instead of time average).
 
-Stationäres Maß der sign = +1-Variante (multiplikativer Prozess mit Reset) ist die
-Pareto-Verteilung P(p > a) = (a/p0)^(−r) für a ≥ p0, r = λ/k. Mit α = p0/p wird
-daraus das sign = −1-Modell mit α0 = 1: F∞(a) = a^r auf (0, 1], E∞[α^q] = r/(r + q).
-Die exakten Referenzen stehen deshalb in model/generators.py; hier werden sie nur als
-Zahlen benutzt (analysis/ kennt weder Generator noch Löser).
+The stationary measure of the sign = +1 variant (multiplicative process with reset) is the
+Pareto distribution P(p > a) = (a/p0)^(−r) for a ≥ p0, r = λ/k. With α = p0/p this
+becomes the sign = −1 model with α0 = 1: F∞(a) = a^r on (0, 1], E∞[α^q] = r/(r + q).
+The exact references are therefore in model/generators.py; here they are only used as
+numbers (analysis/ knows neither generators nor solvers).
 
-Zwei Datenarten:
+Two kinds of data:
 
-- ungebinnte Stichproben (einzelne Spuren): Hill-Schätzer (MLE), Momententest,
-  KS/Anderson-Darling mit parametrischem Bootstrap (Lilliefors-artig, r neu geschätzt).
-- gebinnte, korrigierte Spektren (HEPData): χ² mit Kovarianz, Normierung analytisch
-  profiliert; Formen Pareto, Pareto mit Abschneidung (endliche Zeit) und Tsallis.
+- unbinned samples (individual tracks): Hill estimator (MLE), moment test,
+  KS/Anderson-Darling with parametric bootstrap (Lilliefors-like, r re-estimated).
+- binned, corrected spectra (HEPData): χ² with covariance, normalization profiled
+  analytically; shapes Pareto, Pareto with cutoff (finite time) and Tsallis.
 """
 import numpy as np
 from scipy import optimize, stats
@@ -19,48 +19,48 @@ from scipy import optimize, stats
 M_PROTON = 0.938272  # GeV
 
 
-# -- ungebinnte Stichproben ----------------------------------------------------
+# -- Unbinned samples --------------------------------------------------------------
 
 def hill_estimate(p, p0: float):
-    """MLE des Pareto-Index r = λ/k aus allen p ≥ p0 (Hill-Schätzer, erwartungstreu).
+    """MLE of the Pareto index r = λ/k from all p ≥ p0 (Hill estimator, unbiased).
 
-    Mit S = Σ ln(p_i/p0) ~ Gamma(n, 1/r) ist (n − 1)/S erwartungstreu mit
-    Standardabweichung r/sqrt(n − 2).
+    With S = Σ ln(p_i/p0) ~ Gamma(n, 1/r), (n − 1)/S is unbiased with
+    standard deviation r/sqrt(n − 2).
 
     Parameters
     ----------
     p : array_like
-        Stichprobe (z. B. p_T in GeV).
+        Sample (e.g. p_T in GeV).
     p0 : float
-        Schwelle; nur p ≥ p0 gehen ein.
+        Threshold; only p ≥ p0 are used.
 
     Returns
     -------
     r : float
-        Schätzwert von λ/k.
+        Estimate of λ/k.
     se : float
-        Standardfehler.
+        Standard error.
     n : int
-        Zahl der Werte oberhalb der Schwelle.
+        Number of values above the threshold.
     """
     x = np.asarray(p, dtype=float)
     x = x[x >= p0]
     n = x.size
     if n < 3:
-        raise ValueError("mindestens 3 Werte oberhalb von p0 nötig")
+        raise ValueError("at least 3 values above p0 required")
     s = np.log(x / p0).sum()
     r = (n - 1) / s
     return float(r), float(r / np.sqrt(n - 2)), int(n)
 
 
 def hill_plot(p, thresholds):
-    """Hill-Schätzer für jede Schwelle; driftet r mit p0, ist das Spektrum kein reines Potenzgesetz.
+    """Hill estimator for every threshold; if r drifts with p0, the spectrum is not a pure power law.
 
     Returns
     -------
     r, se, n : np.ndarray
-        Schätzwerte, Standardfehler und Stichprobenumfänge je Schwelle
-        (NaN, wenn weniger als 3 Werte übrig sind).
+        Estimates, standard errors and sample sizes per threshold
+        (NaN if fewer than 3 values remain).
     """
     th = np.asarray(thresholds, dtype=float)
     r, se, n = np.full(th.size, np.nan), np.full(th.size, np.nan), np.zeros(th.size, int)
@@ -73,16 +73,16 @@ def hill_plot(p, thresholds):
 
 
 def moment_zscores(alpha, r: float, orders=(1, 2, 3, 4)):
-    """z-Werte (Stichprobenmoment − r/(r+q)) / Standardfehler für E[α^q], α = p0/p ∈ (0, 1].
+    """z-scores (sample moment − r/(r+q)) / standard error for E[α^q], α = p0/p ∈ (0, 1].
 
-    Ein Parameter sagt alle Momente voraus; ein Pareto-Ensemble muss alle mit
-    demselben r bestehen. Wird r aus derselben Stichprobe geschätzt, sind die z-Werte
-    nicht standardnormal; kalibrierte p-Werte liefert `pareto_gof`.
+    One parameter predicts all moments; a Pareto ensemble must pass all of them with
+    the same r. If r is estimated from the same sample, the z-scores are
+    not standard normal; calibrated p-values are provided by `pareto_gof`.
 
     Returns
     -------
     z, m, ref : np.ndarray
-        z-Werte, Stichprobenmomente und Referenzwerte je Ordnung.
+        z-scores, sample moments and reference values per order.
     """
     a = np.asarray(alpha, dtype=float)
     q = np.asarray(orders, dtype=float)
@@ -94,7 +94,7 @@ def moment_zscores(alpha, r: float, orders=(1, 2, 3, 4)):
 
 
 def _ks_ad_uniform(u):
-    """KS- und Anderson-Darling-Statistik von u gegen Uniform(0, 1)."""
+    """KS and Anderson-Darling statistics of u against Uniform(0, 1)."""
     u = np.sort(np.clip(u, 1e-300, 1 - 1e-16))
     n = u.size
     i = np.arange(1, n + 1)
@@ -112,30 +112,30 @@ def _gof_stats(alpha, orders):
 
 
 def pareto_gof(p, p0: float, n_boot: int = 200, orders=(1, 2, 3, 4), seed: int = 0) -> dict:
-    """Anpassungstest der Pareto-Hypothese (= μ∞ des Modells) für alle p ≥ p0.
+    """Goodness-of-fit test of the Pareto hypothesis (= μ∞ of the model) for all p ≥ p0.
 
-    Statistiken: KS und Anderson-Darling von F∞(α) = α^r gegen Uniform(0, 1) sowie
-    Σ z_q² des Momententests. p-Werte per parametrischem Bootstrap: Stichproben
-    α* = U^(1/r̂) gleichen Umfangs, r jedes Mal neu geschätzt (berücksichtigt,
-    dass r aus den Daten stammt).
+    Statistics: KS and Anderson-Darling of F∞(α) = α^r against Uniform(0, 1), and
+    Σ z_q² of the moment test. p-values by parametric bootstrap: samples
+    α* = U^(1/r̂) of the same size, with r re-estimated each time (accounts for
+    r coming from the data).
 
     Parameters
     ----------
     p : array_like
-        Stichprobe.
+        Sample.
     p0 : float
-        Schwelle; α = p0/p für p ≥ p0.
+        Threshold; α = p0/p for p ≥ p0.
     n_boot : int, default 200
-        Zahl der Bootstrap-Stichproben.
+        Number of bootstrap samples.
     orders : tuple, default (1, 2, 3, 4)
-        Ordnungen q des Momententests.
+        Orders q of the moment test.
     seed : int, default 0
-        Seed des Bootstraps.
+        Seed of the bootstrap.
 
     Returns
     -------
     dict
-        r, se, n, ks, ad, moment_chi2, p_ks, p_ad, p_moment, z (Momente).
+        r, se, n, ks, ad, moment_chi2, p_ks, p_ad, p_moment, z (moments).
     """
     x = np.asarray(p, dtype=float)
     alpha = p0 / x[x >= p0]
@@ -154,18 +154,18 @@ def pareto_gof(p, p0: float, n_boot: int = 200, orders=(1, 2, 3, 4), seed: int =
                 p_ks=float(p_ks), p_ad=float(p_ad), p_moment=float(p_mom), z=z)
 
 
-# -- gebinnte Spektren ---------------------------------------------------------
+# -- Binned spectra ------------------------------------------------------------------
 
 def pareto_shape(lo, hi, params):
-    """Binmittel von p^(−r−1) bis auf einen Faktor: (lo^(−r) − hi^(−r)) / (hi − lo)."""
+    """Bin average of p^(−r−1) up to a factor: (lo^(−r) − hi^(−r)) / (hi − lo)."""
     (r,) = params
     return (lo ** (-r) - hi ** (-r)) / (hi - lo)
 
 
 def truncated_pareto_shape(lo, hi, params):
-    """Wie `pareto_shape`, aber abgeschnitten bei p_max = p0 e^(kt) (μ_t bei Dirac-Start).
+    """Like `pareto_shape`, but cut off at p_max = p0 e^(kt) (μ_t for a Dirac start).
 
-    params = (r, ln p_max). Bins oberhalb von p_max liefern 0.
+    params = (r, ln p_max). Bins above p_max give 0.
     """
     r, log_pmax = params
     top = np.minimum(hi, np.exp(log_pmax))
@@ -177,9 +177,9 @@ _GL_X, _GL_W = np.polynomial.legendre.leggauss(8)
 
 
 def tsallis_shape(lo, hi, params, mass: float = M_PROTON):
-    """Binmittel der Tsallis/Lévy-Form dN/dp_T ∝ p_T [1 + (m_T − m)/(n C)]^(−n).
+    """Bin average of the Tsallis/Lévy form dN/dp_T ∝ p_T [1 + (m_T − m)/(n C)]^(−n).
 
-    params = (n, C) mit C in GeV; 8-Punkt-Gauß-Legendre je Bin.
+    params = (n, C) with C in GeV; 8-point Gauss-Legendre per bin.
     """
     n, C = params
     mid, half = 0.5 * (hi + lo), 0.5 * (hi - lo)
@@ -192,8 +192,8 @@ def tsallis_shape(lo, hi, params, mass: float = M_PROTON):
 def spectrum_covariance(stat, syst, syst_corr: float = 0.0) -> np.ndarray:
     """C = diag(stat²) + (1 − ρ) diag(syst²) + ρ syst systᵀ.
 
-    HEPData gibt meist keine Korrelationen an; ρ = 0 (unkorreliert) und ρ nahe 1
-    (voll korreliert) klammern die Wahrheit ein.
+    HEPData usually gives no correlations; ρ = 0 (uncorrelated) and ρ close to 1
+    (fully correlated) bracket the truth.
     """
     stat, syst = np.asarray(stat, float), np.asarray(syst, float)
     return (np.diag(stat ** 2) + (1 - syst_corr) * np.diag(syst ** 2)
@@ -201,28 +201,28 @@ def spectrum_covariance(stat, syst, syst_corr: float = 0.0) -> np.ndarray:
 
 
 def fit_binned(lo, hi, y, cov, shape, x0, bounds, starts=None) -> dict:
-    """χ²-Anpassung y ≈ A·shape(lo, hi, θ) mit Kovarianz; A wird analytisch profiliert.
+    """χ² fit y ≈ A·shape(lo, hi, θ) with covariance; A is profiled analytically.
 
     Parameters
     ----------
     lo, hi, y : array_like
-        Binränder und gemessene Binmittel (dN/dp_T bis auf Normierung).
+        Bin edges and measured bin averages (dN/dp_T up to normalization).
     cov : np.ndarray
-        Kovarianzmatrix von y.
+        Covariance matrix of y.
     shape : callable
-        shape(lo, hi, θ) → Binmittel bis auf einen Faktor.
+        shape(lo, hi, θ) → bin averages up to a factor.
     x0, bounds : sequence
-        Startwert und Schranken der Formparameter θ.
+        Starting value and bounds of the shape parameters θ.
     starts : sequence of sequence, optional
-        Weitere Startwerte. Das Ergebnis mit dem kleinsten χ² wird genommen. Nötig bei
-        stark korrelierten Fehlern: dort hat χ² Nebenminima (z. B. flache Form mit
-        kleiner Normierung, vgl. Peelle's Pertinent Puzzle).
+        Further starting values. The result with the smallest χ² is taken. Needed for
+        strongly correlated errors: there χ² has secondary minima (e.g. a flat shape with
+        small normalization, cf. Peelle's Pertinent Puzzle).
 
     Returns
     -------
     dict
-        theta, theta_err (aus der Krümmung von χ², Cov = 2 H⁻¹), A, chi2, ndf, p_value,
-        aic, model (Binmittel), pulls (y − model)/σ.
+        theta, theta_err (from the curvature of χ², Cov = 2 H⁻¹), A, chi2, ndf, p_value,
+        aic, model (bin averages), pulls (y − model)/σ.
     """
     lo, hi, y = (np.asarray(v, dtype=float) for v in (lo, hi, y))
     Ci = np.linalg.inv(cov)
@@ -255,25 +255,25 @@ def fit_binned(lo, hi, y, cov, shape, x0, bounds, starts=None) -> dict:
 
 
 def local_index(density, pt, h: float = 1e-3):
-    """Lokaler Pareto-Index r_loc(p_T) = −d ln(dN/dp_T)/d ln p_T − 1.
+    """Local Pareto index r_loc(p_T) = −d ln(dN/dp_T)/d ln p_T − 1.
 
-    Für ein reines Potenzgesetz dN/dp_T ∝ p_T^(−(r+1)) ist r_loc = r an jeder Stelle; damit
-    ist r_loc direkt mit λ/k aus dem Pareto-Fit vergleichbar, auch wenn das Knie einer Form
-    jenseits der Daten liegt und ihr asymptotischer Index nicht bestimmt ist.
+    For a pure power law dN/dp_T ∝ p_T^(−(r+1)), r_loc = r everywhere; so
+    r_loc is directly comparable with λ/k from the Pareto fit, even if the knee of a shape
+    lies beyond the data and its asymptotic index is not determined.
 
     Parameters
     ----------
     density : callable
-        dN/dp_T bis auf einen Faktor, vektorisiert in p_T.
+        dN/dp_T up to a factor, vectorized in p_T.
     pt : array_like
-        Stellen p_T > 0.
+        Points p_T > 0.
     h : float, default 1e-3
-        Schrittweite der zentralen Differenz in ln p_T.
+        Step size of the central difference in ln p_T.
 
     Returns
     -------
     np.ndarray
-        r_loc an den Stellen `pt`.
+        r_loc at the points `pt`.
     """
     pt = np.asarray(pt, dtype=float)
     up, dn = density(pt * np.exp(h)), density(pt * np.exp(-h))
@@ -281,26 +281,26 @@ def local_index(density, pt, h: float = 1e-3):
 
 
 def power_law_onset(pmin, p_values, level: float = 0.05) -> float:
-    """Beginn des Potenzgesetzes: kleinste Schwelle, ab der der Pareto-Fit besteht.
+    """Onset of the power law: smallest threshold from which the Pareto fit passes.
 
-    Gesucht ist die kleinste Schwelle p_T,min, für die der Pareto-Fit auf [p_T,min, ∞)
-    und auf allen größeren Schwellen den p-Wert `level` erreicht (stabiles Bestehen,
-    nicht nur ein zufällig gutes Einzelergebnis).
+    Sought is the smallest threshold p_T,min for which the Pareto fit on [p_T,min, ∞)
+    and on all larger thresholds reaches the p-value `level` (stable passing,
+    not just a single, accidentally good result).
 
     Parameters
     ----------
     pmin : array_like
-        Schwellen (beliebige Reihenfolge).
+        Thresholds (any order).
     p_values : array_like
-        p-Werte des Pareto-Fits je Schwelle (NaN gilt als nicht bestanden).
+        p-values of the Pareto fit per threshold (NaN counts as failed).
     level : float, default 0.05
-        Signifikanzniveau.
+        Significance level.
 
     Returns
     -------
     float
-        Einsatzpunkt, oder NaN, falls schon die größte Schwelle durchfällt.
-        Der Wert hängt von den angenommenen Fehlern ab (Labels, Korrelation ρ).
+        Onset, or NaN if even the largest threshold fails.
+        The value depends on the assumed errors (labels, correlation ρ).
     """
     pmin = np.asarray(pmin, dtype=float)
     p = np.asarray(p_values, dtype=float)
@@ -314,7 +314,7 @@ def power_law_onset(pmin, p_values, level: float = 0.05) -> float:
 
 
 def _hessian_errors(f, x, rel: float = 1e-4) -> np.ndarray:
-    """sqrt(diag(2 H⁻¹)) mit zentralen Differenzen; NaN, falls H nicht positiv definit ist."""
+    """sqrt(diag(2 H⁻¹)) with central differences; NaN if H is not positive definite."""
     n = x.size
     h = rel * np.maximum(np.abs(x), 1.0)
     H = np.empty((n, n))
@@ -332,16 +332,16 @@ def _hessian_errors(f, x, rel: float = 1e-4) -> np.ndarray:
 
 
 def invariant_to_dndpt(lo, hi, y, *errs):
-    """1/(2π p_T) d²N/(dp_T dy) → d²N/(dp_T dy) durch Multiplikation mit 2π·Binmitte.
+    """1/(2π p_T) d²N/(dp_T dy) → d²N/(dp_T dy) by multiplying with 2π·bin center.
 
-    Näherung (Binmitte statt Binmittel von p_T); für die üblichen schmalen Bins reicht das.
-    Fehler werden gleich skaliert.
+    Approximation (bin center instead of the bin average of p_T); sufficient for the usual narrow bins.
+    Errors are scaled the same way.
     """
     f = 2 * np.pi * 0.5 * (np.asarray(lo, float) + np.asarray(hi, float))
     return (f * np.asarray(y, float),) + tuple(f * np.asarray(e, float) for e in errs)
 
 
-# -- HEPData -------------------------------------------------------------------
+# -- HEPData ---------------------------------------------------------------------------
 
 def _num(v):
     try:
@@ -351,7 +351,7 @@ def _num(v):
 
 
 def _err_size(e, value):
-    """Betrag eines HEPData-Fehlereintrags (symerror oder asymerror, auch 'x%')."""
+    """Magnitude of a HEPData error entry (symerror or asymerror, also 'x%')."""
     def one(v):
         if isinstance(v, str) and v.strip().endswith("%"):
             return abs(float(v.strip()[:-1]) / 100.0 * value)
@@ -365,28 +365,28 @@ def _err_size(e, value):
 
 
 def load_hepdata_table(path, syst_labels=None) -> dict:
-    """Liest eine HEPData-Tabelle im YAML-Format (Download „YAML“ einer Tabelle).
+    """Reads a HEPData table in YAML format (the "YAML" download of a table).
 
-    Statistische Fehler sind Einträge, deren Label „stat“ enthält. Systematisch sind
-    alle übrigen oder, falls `syst_labels` gesetzt ist, nur die genannten Labels; sie
-    werden quadratisch addiert. Asymmetrische Fehler werden symmetrisiert. Zeilen ohne
-    Zahlenwert (z. B. „-“) erscheinen als NaN.
+    Statistical errors are entries whose label contains "stat". Systematic errors are
+    all others or, if `syst_labels` is set, only the labels given; they
+    are added in quadrature. Asymmetric errors are symmetrized. Rows without a
+    numerical value (e.g. "-") appear as NaN.
 
     Parameters
     ----------
     path : str or Path
-        YAML-Datei. Wird mit yaml.safe_load gelesen (benötigt PyYAML).
+        YAML file. Read with yaml.safe_load (requires PyYAML).
     syst_labels : iterable of str, optional
-        Labels der systematischen Fehler, die in `syst` eingehen. Nötig, wenn eine
-        Tabelle Teilkomponenten ausweist (ALICE: „unc. syst.“ ist ein Teil von
-        „full syst.“, Summe beider zählt doppelt).
+        Labels of the systematic errors that go into `syst`. Needed when a
+        table lists sub-components (ALICE: "unc. syst." is part of
+        "full syst.", the sum of both counts twice).
 
     Returns
     -------
     dict
-        lo, hi (Binränder der ersten unabhängigen Variablen), x_name, und `columns`:
-        eine Liste von dicts mit name, qualifiers, y, stat, syst und `errors`
-        (Label → Fehlerbeträge) je abhängiger Variable.
+        lo, hi (bin edges of the first independent variable), x_name, and `columns`:
+        a list of dicts with name, qualifiers, y, stat, syst and `errors`
+        (label → error magnitudes) per dependent variable.
     """
     import yaml
     with open(path, encoding="utf-8") as fh:

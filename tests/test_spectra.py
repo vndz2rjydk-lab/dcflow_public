@@ -31,7 +31,7 @@ def test_hill_ignores_values_below_threshold():
 
 
 def test_moments_match_model_references():
-    """E[α^q] = r/(r+q) ist dasselbe wie stationary_moment des sign = −1-Modells mit α0 = 1."""
+    """E[α^q] = r/(r+q) is the same as stationary_moment of the sign = −1 model with α0 = 1."""
     g = DriftResetGenerator(k=1.0, lam=R, alpha0=1.0, sign=-1)
     alpha = P0 / pareto_sample(50_000, seed=1)
     z, m, ref = sp.moment_zscores(alpha, R, orders=(1, 2, 3))
@@ -49,7 +49,7 @@ def test_gof_accepts_pareto_and_rejects_lognormal():
 
 
 def test_pdmp_plus_ensemble_is_pareto():
-    """sign = +1, Dirac-Start in p0: nach langer Zeit ist p_t Pareto, p0/p_t folgt F∞(a) = a^{λ/k}."""
+    """sign = +1, Dirac start at p0: after a long time p_t is Pareto, p0/p_t follows F∞(a) = a^{λ/k}."""
     k, lam = 1.0, R
     sim = PDMPSimulator(DriftResetGenerator(k=k, lam=lam, alpha0=P0, sign=+1), seed=5, n_workers=1)
     T = 40.0 / lam
@@ -85,11 +85,11 @@ def test_multistart_keeps_lowest_chi2():
 
 
 def test_power_law_onset():
-    # besteht ab 3 dauerhaft; das zufällige Bestehen bei 1.5 zählt nicht
+    # passes permanently from 3 on; the accidental pass at 1.5 does not count
     pmin = [1.0, 1.5, 2.0, 3.0, 4.0, 5.0]
     p = [0.0, 0.2, 0.01, 0.3, 0.6, 0.9]
     assert sp.power_law_onset(pmin, p) == 3.0
-    assert sp.power_law_onset(pmin[::-1], p[::-1]) == 3.0      # Reihenfolge egal
+    assert sp.power_law_onset(pmin[::-1], p[::-1]) == 3.0      # order does not matter
     assert sp.power_law_onset(pmin, [0.5] * 6) == 1.0
     assert np.isnan(sp.power_law_onset(pmin, [0.5] * 5 + [0.01]))
     assert np.isnan(sp.power_law_onset(pmin, [0.5] * 5 + [np.nan]))

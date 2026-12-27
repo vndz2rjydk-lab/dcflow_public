@@ -42,7 +42,7 @@ def test_autocovariance_and_tau_int_consistent():
     assert np.allclose(C[0], S)
     tau_num = np.trapezoid(C[:, [0, 1], [0, 1]], tau, axis=0) / np.diag(S)
     assert np.allclose(tau_num, integrated_autocorrelation_times_2d(G), atol=1e-6)
-    # Spektrum bei f=0 ist 4·∫_0^∞ C_ii
+    # spectrum at f=0 is 4·∫_0^∞ C_ii
     assert np.allclose(stationary_spectrum_2d(G, 0.0), 4 * tau_num * np.diag(S), rtol=1e-5)
 
 

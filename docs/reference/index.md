@@ -4,9 +4,6 @@ These pages are generated automatically by [mkdocstrings](https://mkdocstrings.g
 docstrings in the source code (`src/dcflow/`). When code or docstrings change, the reference is updated
 on the next `mkdocs build`, or live with `mkdocs serve`. Each entry can be expanded via "Source code".
 
-!!! note
-    The docstrings themselves are written in German; only the surrounding documentation is in English.
-
 | Package | Contents | May import |
 |---|---|---|
 | [`dcflow.model`](model.md) | Data type `DiracMeasure`, generators (1D/2D), stationary measure, exact references | only `model` |

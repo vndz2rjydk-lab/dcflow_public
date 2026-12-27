@@ -1,4 +1,4 @@
-"""Tests für dcflow.model.tsallis und ModulatedPDMPSimulator (affine Drift, wechselnde Raten)."""
+"""Tests for dcflow.model.tsallis and ModulatedPDMPSimulator (affine drift, switching rates)."""
 import numpy as np
 import pytest
 from scipy import integrate, stats
@@ -26,7 +26,7 @@ def g_mod(s=1.0):
     return ModulatedAffineGenerator.two_state([1.0, 1.5], [2.5, 8.0], 0.4, s, 0.0, 0.8)
 
 
-# -- affine Drift ------------------------------------------------------------------
+# -- affine drift ------------------------------------------------------------------
 
 def test_flow_semiflow_and_conjugation(g_aff):
     x = np.array([0.0, 0.3, 2.0])
@@ -79,10 +79,10 @@ def test_affine_time_integral(g_aff):
     sim = PDMPSimulator(g_aff, seed=4, n_workers=1)
     t = np.linspace(0, 3.0, 30_001)
     num = integrate.trapezoid(sim.path(0, 0.5, t), t)
-    assert sim.time_integral(0, 0.5, [3.0])[0] == pytest.approx(num, rel=2e-3)   # Sprünge
+    assert sim.time_integral(0, 0.5, [3.0])[0] == pytest.approx(num, rel=2e-3)   # jumps
 
 
-# -- wechselnde Raten --------------------------------------------------------------
+# -- switching rates ---------------------------------------------------------------
 
 def test_single_state_reduces_to_affine(g_aff):
     gm = ModulatedAffineGenerator([1.0], [4.4], [[0.0]], 0.0, 0.8)
@@ -107,7 +107,7 @@ def test_modulated_density_consistent():
 
 
 def test_modulated_generator_annihilates_stationary_measure():
-    """⟨μ∞, A f⟩ = 0 für glatte f (Gleichung des stationären Maßes, schwache Form)."""
+    """⟨μ∞, A f⟩ = 0 for smooth f (equation of the stationary measure, weak form)."""
     g = g_mod()
     parts = stationary_measure_modulated(g, 300, per_regime=True)
     f = lambda x, j: np.exp(-x) * (1.0 + j)
@@ -143,7 +143,7 @@ def test_modulated_simulator_coupling_and_prefix():
     p1, p2 = sim.path(2, 0.0, t), sim.path(2, 3.0, t)
     r = sim.resets(2, 10.0)
     if r.size:
-        assert np.allclose(p1[t >= r[0]], p2[t >= r[0]])      # gleiche Resets → verschmolzen
+        assert np.allclose(p1[t >= r[0]], p2[t >= r[0]])      # same resets → merged
 
 
 def test_modulated_ensemble_matches_exact():
@@ -156,7 +156,7 @@ def test_local_index():
     from dcflow.analysis import spectra as sp
     pt = np.array([0.5, 5.0, 50.0])
     assert np.allclose(sp.local_index(lambda p: p ** -5.42, pt), 4.42, atol=1e-6)
-    # affine Form in p_T: r_loc = (r + 1) p/(p + c) − 1 → r weit jenseits des Knies
+    # affine form in p_T: r_loc = (r + 1) p/(p + c) − 1 → r far beyond the knee
     r, c = 4.4, 2.0
     f = lambda p: (1 + p / c) ** (-(r + 1))
     assert np.allclose(sp.local_index(f, pt), (r + 1) * pt / (pt + c) - 1, atol=1e-6)

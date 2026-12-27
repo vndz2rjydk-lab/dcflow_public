@@ -15,9 +15,9 @@ def main(k=1.0, lam=0.5, alpha0=1.0, sign=-1, n_nodes=1024):
 
     mu0 = DiracMeasure(np.array([alpha0]), np.array([1.0]))
 
-    # Referenz: μ∞ direkt per Gauß-Laguerre. Früher evolve(μ0, 60/λ) mit
-    # 64 Legendre-Knoten auf [0, 120]: Der grobe Kamm erzeugte ein Plateau
-    # in W1/MMD, das nichts mit der Relaxation zu tun hat.
+    # Reference: μ∞ directly via Gauss-Laguerre. Previously evolve(μ0, 60/λ) with
+    # 64 Legendre nodes on [0, 120]: the coarse comb produced a plateau
+    # in W1/MMD that has nothing to do with the relaxation.
     ref = stationary_measure(g, n=400)
     ts = np.linspace(0.5, 15.0, 30)
     with np.errstate(over="ignore"):
@@ -25,13 +25,13 @@ def main(k=1.0, lam=0.5, alpha0=1.0, sign=-1, n_nodes=1024):
     mmd = np.array([obs.mmd(m, ref) for m in mus])
     w1 = np.array([obs.wasserstein1(m, ref) for m in mus])
 
-    # Kontrolle: Monte Carlo gegen Quadratur
+    # check: Monte Carlo against quadrature
     mc = sg.evolve(mu0, 5.0, method="mc")
-    print("MC vs. Quadratur, W1:", obs.wasserstein1(mc, sg.evolve(mu0, 5.0)))
+    print("MC vs. quadrature, W1:", obs.wasserstein1(mc, sg.evolve(mu0, 5.0)))
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     plot_decay(ts, mmd, bound=2 * np.exp(-lam * ts), label="MMD", ax=axes[0])
-    # arctan ist 1-Lipschitz, also W1_z ≤ W1_α ≤ α0 e^{−λt} (für sign = −1)
+    # arctan is 1-Lipschitz, hence W1_z ≤ W1_α ≤ α0 e^{−λt} (for sign = −1)
     bound_w1 = alpha0 * np.exp(-lam * ts) if sign == -1 else None
     plot_decay(ts, w1, bound=bound_w1, label="W1", ax=axes[1])
     fig.savefig("results/relaxation.png", dpi=150)

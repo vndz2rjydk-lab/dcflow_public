@@ -19,7 +19,7 @@ def test_mass_conserved():
 
 
 def test_mass_relaxes_to_one():
-    """Quelle mit fester Rate λ: M(t) = 1 + (M0 − 1) e^{−λt}."""
+    """Source with fixed rate λ: M(t) = 1 + (M0 − 1) e^{−λt}."""
     sg, mu0 = make()
     lam = sg.g.reset_rate
     for M0 in (0.3, 2.0):
@@ -40,7 +40,7 @@ def test_stationary_measure_moments():
 
 
 def test_stationary_measure_plus_sign():
-    """sign=+1: Atome wachsen (α ≥ α0), früher fälschlich α0 e^{−kU}."""
+    """sign=+1: atoms grow (α ≥ α0), previously wrongly α0 e^{−kU}."""
     from dcflow.model.generators import stationary_measure
     g = DriftResetGenerator(k=1.0, lam=0.5, alpha0=1.0, sign=+1)
     assert np.all(stationary_measure(g).x >= 1.0)

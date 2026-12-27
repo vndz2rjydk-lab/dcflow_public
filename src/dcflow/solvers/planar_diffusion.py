@@ -1,4 +1,4 @@
-"""Euler-Sicht der 2D-Spirale mit Diffusion: ρ_t als Kamm aus Gauß-Paketen."""
+"""Euler view of the 2D spiral with diffusion: ρ_t as a comb of Gaussian packets."""
 import numpy as np
 
 from dcflow.model.measures import DiracMeasure
@@ -6,24 +6,24 @@ from dcflow.model.planar_diffusion import GaussianComb, PlanarDiffusionResetGene
 
 
 class GaussianCombSolver:
-    """Löser über die Duhamel-Formel, ohne Gitter und ohne Zeitschrittfehler.
+    """Solver via the Duhamel formula, without a grid and without time-step error.
 
         ρ_t = e^{−λt} P_t ρ_0 + ∫_0^t λ e^{−λu} P_u N(x0, v0 I) du,
 
-    P_t ist Drift plus Diffusion ohne Reset. Wie in SemiGroupEvolution hängt die Quelle
-    nicht vom Start ab, die Masse folgt M(t) = 1 + (M_0 − 1)e^{−λt}.
+    P_t is drift plus diffusion without reset. As in SemiGroupEvolution, the source does
+    not depend on the start, and the mass follows M(t) = 1 + (M_0 − 1)e^{−λt}.
 
-    Das Integral läuft über Gauß-Legendre auf Teilstücken, auf denen ein Paket höchstens um
-    eine halbe Breite wandert. Für v0 = 0 sind sie zu u = 0 hin geometrisch verfeinert.
+    The integral uses Gauss-Legendre on subintervals on which a packet moves by at most
+    half its width. For v0 = 0 they are refined geometrically towards u = 0.
 
     Parameters
     ----------
     generator : PlanarDiffusionResetGenerator
-        Modell.
+        Model.
     order : int, default 8
-        Gauß-Knoten je Teilstück.
+        Gauss nodes per subinterval.
     cutoff : float, default 40.0
-        Integration bis u = cutoff/λ, vernachlässigte Masse e^{−cutoff}.
+        Integration up to u = cutoff/λ, neglected mass e^{−cutoff}.
     """
 
     def __init__(self, generator: PlanarDiffusionResetGenerator, order: int = 8,
@@ -39,7 +39,7 @@ class GaussianCombSolver:
             width = np.sqrt(g.variance(g.reset_var, u))
             speed = speed0 * np.exp(g.sign * g.k * u)
             step = min(0.5 / g.k, 1.0 / g.reset_rate, 0.5 * width / max(speed, 1e-300))
-            # Verdopplung nur nötig, wenn die Breite bei u = 0 verschwindet
+            # doubling only needed when the width vanishes at u = 0
             u += step if g.reset_var > 0 else min(step, u)
         return np.array(edges + [U])
 
@@ -55,13 +55,13 @@ class GaussianCombSolver:
         return g.propagate(start, u)
 
     def stationary(self) -> GaussianComb:
-        """ρ∞ = ∫_0^∞ λ e^{−λu} P_u N(x0, v0 I) du, Masse 1."""
+        """ρ∞ = ∫_0^∞ λ e^{−λu} P_u N(x0, v0 I) du, mass 1."""
         return self._source(np.inf)
 
     def evolve(self, rho: GaussianComb | DiracMeasure, t: float) -> GaussianComb:
-        """ρ_0 ↦ ρ_t. Ein DiracMeasure (Atome (n, 2)) wird als Kamm der Breite 0 gelesen."""
+        """ρ_0 ↦ ρ_t. A DiracMeasure (atoms (n, 2)) is read as a comb of width 0."""
         if t < 0:
-            raise ValueError("t muss nichtnegativ sein")
+            raise ValueError("t must be nonnegative")
         if isinstance(rho, DiracMeasure):
             rho = GaussianComb.from_dirac(rho)
         if t == 0:

@@ -10,10 +10,6 @@ import ergodicity
 ergodicity.main(lam=1.0, n_ens=5_000)
 ```
 
-!!! note "Language of the output"
-    Console output, summary files, figure labels and the labels of the interactive views are in German
-    (e.g. `OK` / `AUFFÄLLIG` = "anomalous", „Beispielbahn" = sample path). This page describes them in English.
-
 !!! info "Overview"
     | Script | Question | Output in `results/` |
     |---|---|---|
@@ -47,7 +43,7 @@ Common model parameters: `k` (drift rate, default 1.0), `lam` (reset rate λ, 0.
 ## `ergodicity.py`
 
 Acceptance criteria 1–4 for the 1D model (`sign = −1`). Each criterion ends in the summary
-with `OK` or `AUFFÄLLIG` (anomalous; threshold \(\lvert z\rvert<3\)).
+with `OK` or `ANOMALOUS` (threshold \(\lvert z\rvert<3\)).
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -143,7 +139,7 @@ Needs `plotly`; the HTML file works offline.
 - Buttons: \(D=0\), 0.005, 0.05 (`Ds`) and the quantum case \(D=k/4\), \(v_0=\tfrac14\); drift toward 0 (\(s=-1\))
   or toward \(\infty\) (\(s=+1\)).
 - Time slider and start/pause (space bar), \(t\in[0,12]\); the last step is \(t=\infty\).
-- "Relief" raises the surface in proportion to the color value; "Beispielbahn" (sample path) shows a simulated path up to time \(t\)
+- "Relief" raises the surface in proportion to the color value; "Sample path" shows a simulated path up to time \(t\)
   (gaps at the resets; the same reset times for all cases).
 - Color: kernel embedding \(m_t\) as in `stationary_2d_sphere.html` (\(h=0.06\)), normalized to its maximum at each time.
   Displayed are \(\max m_t\), MMD(\(\mu_t,\mu_\infty\)) in this kernel and the fraction \(e^{-\lambda t}\) without a reset.
@@ -356,7 +352,7 @@ Interactive view of the Yosida approximation on the Riemann sphere, built and op
 - Start in the reset packet \(\mathcal N(x_0,v_0I)\), \(D=0.05\), \(v_0=0.01\).
 - Additionally displayed: MMD to \(e^{-tH}\) at the same \(t\) and the random clock \(t\pm\sqrt{2t/\nu}\). The fraction without a reset is
   \(e^{-\nu\lambda t/(\nu+\lambda)}\).
-- "Beispielbahn" (sample path): a path of \(e^{-tH}\) up to the clock time \(\tau(t)\); the particle sits at \(X_{\tau(t)}\) and jumps.
+- "Sample path": a path of \(e^{-tH}\) up to the clock time \(\tau(t)\); the particle sits at \(X_{\tau(t)}\) and jumps.
   Random stream of the clock: `spawn_key=(i, 5)`.
 - Checks before writing: mass (5e−3), \(\mu_\infty\) from the resolvent against the Gaussian comb (rel. 3e−2), the distance to
   \(e^{-tH}\) decreases with \(\nu\). If violated, the script stops.
@@ -540,7 +536,7 @@ Command line instead of `main(...)` parameters:
 | B HEPData | χ² with covariance for Pareto (multistart), Pareto with truncation \(p_{\max}=p_0e^{kt}\), Tsallis; AIC on the same range; local index \(r(p_{T,\min})\); with `--column all`, universality of \(r\) and onset of the power law per column | `load_hepdata_table`, `invariant_to_dndpt`, `spectrum_covariance`, `fit_binned`, `*_shape`, `power_law_onset` |
 | C Tracks | as A, for measured values | as A |
 
-Data in `data/validation/cern/` (never commit):
+Data in `data/validation/cern/` (not committed, except ALICE tables 5 and 6 of ins1784041):
 
 | HEPData | Contents | Use |
 |---|---|---|

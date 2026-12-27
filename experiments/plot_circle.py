@@ -14,14 +14,14 @@ def main(k=1.0, lam=0.5, alpha0=1.0, t_max=12.0):
     g = DriftResetGenerator(k=k, lam=lam, alpha0=alpha0, sign=+1)
     ts = np.linspace(0.0, t_max, 300)
 
-    alpha_atom = g.flow(alpha0, ts)            # α0·e^{kt}, Atom wandert nach ∞
+    alpha_atom = g.flow(alpha0, ts)            # α0·e^{kt}, atom moves to ∞
     theta = to_circle(alpha_atom)
-    mass = np.exp(-lam * ts)                   # Atommasse
+    mass = np.exp(-lam * ts)                   # atom mass
 
     fig = plt.figure(figsize=(12, 5.5))
-    fig.suptitle(f"Atome auf R̂ ≅ S¹  (sign=+1, λ={lam}, k={k})", fontsize=12)
+    fig.suptitle(f"Atoms on R̂ ≅ S¹  (sign=+1, λ={lam}, k={k})", fontsize=12)
 
-    # Links: Zylinder, Zeit als Höhe
+    # left: cylinder, time as height
     ax1 = fig.add_subplot(1, 2, 1, projection="3d")
     phi = np.linspace(0, 2 * np.pi, 200)
     for z in (0.0, t_max):
@@ -34,18 +34,18 @@ def main(k=1.0, lam=0.5, alpha0=1.0, t_max=12.0):
     ax1.set_xlabel("cos θ")
     ax1.set_ylabel("sin θ")
     ax1.set_zlabel("t")
-    ax1.set_title("Atomtrajektorie auf dem Kreis")
+    ax1.set_title("Atom trajectory on the circle")
     ax1.view_init(elev=22, azim=-60)
     ax1.legend(loc="upper left", fontsize=8, frameon=False)
-    fig.colorbar(sc, ax=ax1, shrink=0.5, pad=0.1, label="Atommasse")
+    fig.colorbar(sc, ax=ax1, shrink=0.5, pad=0.1, label="atom mass")
 
-    # Rechts: Winkel gegen Zeit, Grenzwert als Asymptote
+    # right: angle against time, limit as asymptote
     ax2 = fig.add_subplot(1, 2, 2)
-    ax2.plot(ts, theta, color="C1", lw=2, label="θ(t) des Atoms")
+    ax2.plot(ts, theta, color="C1", lw=2, label="θ(t) of the atom")
     ax2.axhline(np.pi, ls="--", color="0.5", label="θ = π  (∞)")
     ax2.set_xlabel("t")
     ax2.set_ylabel("θ")
-    ax2.set_title("Atom nähert sich ∞")
+    ax2.set_title("Atom approaches ∞")
     ax2.legend(frameon=False)
 
     fig.tight_layout()

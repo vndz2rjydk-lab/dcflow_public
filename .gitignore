@@ -8,6 +8,17 @@ quantum.txt
 local_experiments/
 data/*
 !data/.gitkeep
+# exception: ALICE tables 5 and 6 (HEPData ins1784041) for the Tsallis experiment.
+# Git cannot re-include a file inside an ignored directory, so each parent directory
+# is un-ignored and its other contents are ignored again.
+!data/validation/
+data/validation/*
+!data/validation/cern/
+data/validation/cern/*
+!data/validation/cern/HEPData-ins1784041-v1/
+data/validation/cern/HEPData-ins1784041-v1/*
+!data/validation/cern/HEPData-ins1784041-v1/Table_5.yaml
+!data/validation/cern/HEPData-ins1784041-v1/Table_6.yaml
 results/*
 !results/.gitkeep
 *.npz

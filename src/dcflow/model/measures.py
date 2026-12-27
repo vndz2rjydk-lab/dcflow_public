@@ -1,30 +1,30 @@
-"""Endliche Dirac-Maße (Dirac-Kämme) als gemeinsamer Datentyp aller Schichten."""
+"""Finite Dirac measures (Dirac combs) as the common data type of all layers."""
 from dataclasses import dataclass
 import numpy as np
 
 
 @dataclass(frozen=True)
 class DiracMeasure:
-    """Endliche Dirac-Mischung μ = Σ_i w_i δ_{x_i} auf R̂ = R ∪ {∞}
-    (x mit Form (n,)) oder auf R̂^d (x mit Form (n, d), Atome als Zeilen).
+    """Finite Dirac mixture μ = Σ_i w_i δ_{x_i} on R̂ = R ∪ {∞}
+    (x with shape (n,)) or on R̂^d (x with shape (n, d), atoms as rows).
 
-    Der Punkt ∞ wird als np.inf gespeichert.
+    The point ∞ is stored as np.inf.
 
-    Zentraler Datentyp des Projekts: Löser erzeugen DiracMeasure,
-    Analysefunktionen (MMD, W1, Aufenthaltsmaß) konsumieren sie.
-    Unveränderlich (frozen); Eingaben werden in float-Arrays umgewandelt.
+    Central data type of the project: solvers produce DiracMeasure,
+    analysis functions (MMD, W1, occupation measure) consume it.
+    Immutable (frozen); inputs are converted to float arrays.
 
     Parameters
     ----------
     x : np.ndarray
-        Atompositionen, Form (n,) in 1D oder (n, d) in R^d. Darf np.inf enthalten.
+        Atom positions, shape (n,) in 1D or (n, d) in R^d. May contain np.inf.
     w : np.ndarray
-        Nichtnegative Gewichte, Form (n,). Die Summe ist die Masse, muss nicht 1 sein.
+        Nonnegative weights, shape (n,). Their sum is the mass and need not be 1.
 
     Raises
     ------
     ValueError
-        Bei falschen Formen oder negativen Gewichten.
+        For wrong shapes or negative weights.
 
     Examples
     --------
@@ -39,38 +39,38 @@ class DiracMeasure:
         x = np.asarray(self.x, dtype=float)
         w = np.asarray(self.w, dtype=float)
         if x.ndim not in (1, 2) or w.ndim != 1 or x.shape[0] != w.shape[0]:
-            raise ValueError("x: (n,) oder (n, d), w: (n,) mit gleichem n")
+            raise ValueError("x: (n,) or (n, d), w: (n,) with the same n")
         if np.any(w < 0):
-            raise ValueError("Gewichte müssen nichtnegativ sein")
+            raise ValueError("weights must be nonnegative")
         object.__setattr__(self, "x", x)
         object.__setattr__(self, "w", w)
 
     @property
     def dim(self) -> int:
-        """Raumdimension d (1 für Atome der Form (n,))."""
+        """Space dimension d (1 for atoms of shape (n,))."""
         return 1 if self.x.ndim == 1 else self.x.shape[1]
 
     @property
     def mass(self) -> float:
-        """Gesamtmasse M = Σ_i w_i = ⟨μ, 1⟩."""
+        """Total mass M = Σ_i w_i = ⟨μ, 1⟩."""
         return float(self.w.sum())
 
     def normalized(self) -> "DiracMeasure":
-        """Wahrscheinlichkeitsmaß μ / M (gleiche Atome, Gewichte durch die Masse geteilt)."""
+        """Probability measure μ / M (same atoms, weights divided by the mass)."""
         return DiracMeasure(self.x, self.w / self.mass)
 
     def integrate(self, f) -> float:
-        """∫ f dμ für f ∈ C(R̂), z. B. f(x) = 1/(1+x²) mit f(∞) = 0.
+        """∫ f dμ for f ∈ C(R̂), e.g. f(x) = 1/(1+x²) with f(∞) = 0.
 
         Parameters
         ----------
         f : callable
-            Vektorisierte Testfunktion, wird auf das ganze Atomarray x angewendet.
-            Muss bei np.inf auswertbar sein, falls Atome bei ∞ liegen.
+            Vectorized test function, applied to the whole atom array x.
+            Must be defined at np.inf if there are atoms at ∞.
 
         Returns
         -------
         float
-            Die Paarung ⟨μ, f⟩ = Σ_i w_i f(x_i).
+            The pairing ⟨μ, f⟩ = Σ_i w_i f(x_i).
         """
         return float(np.sum(self.w * f(self.x)))

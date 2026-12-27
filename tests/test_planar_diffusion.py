@@ -48,7 +48,7 @@ def test_comb_mass_and_semigroup():
 
 
 def test_density_solves_fokker_planck():
-    """Unabhängig: stationäre Gleichung per finiten Differenzen, v0 > 0 (glatte Quelle)."""
+    """Independent check: stationary equation by finite differences, v0 > 0 (smooth source)."""
     g = PlanarDiffusionResetGenerator(1.0, 3.0, 0.5, 0.05, reset_var=0.1)
     h = 0.02
     q = h * np.arange(-80, 81)
@@ -64,7 +64,7 @@ def test_density_solves_fokker_planck():
 
 
 def test_wigner_equation_of_damped_oscillator():
-    """D = k/4, v0 = 1/4: Gauß-Kamm = Wigner-Funktion aus LindbladSolver."""
+    """D = k/4, v0 = 1/4: Gaussian comb = Wigner function from LindbladSolver."""
     N, alpha0, z = 30, 1.0, -0.5 + 0.6j
     s = GaussianCombSolver(PlanarDiffusionResetGenerator.wigner(1.0, 3.0, 0.5, alpha0))
     q = LindbladSolver(QuantumResetGenerator(1.0, 3.0, 0.5, coherent_state(alpha0, N)))
@@ -88,7 +88,7 @@ def test_simulator_small_noise_prefix_parallel():
 
 @pytest.mark.parametrize("times", [[0.0, 2.0], [0.3, 0.9, 1.1, 2.0]])
 def test_simulator_distribution(times):
-    """Exakt in Verteilung, unabhängig vom Zeitgitter."""
+    """Exact in distribution, independent of the time grid."""
     g = PlanarDiffusionResetGenerator(1.0, 3.0, 0.5, 0.05, reset_var=0.1)
     X = PlanarDiffusionSimulator(g, seed=3, n_workers=1).ensemble_paths(START.x[0], times, 6000)[:, -1]
     c = GaussianCombSolver(g).evolve(START, 2.0)

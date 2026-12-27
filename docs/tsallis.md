@@ -1,5 +1,7 @@
 # From the Pareto model to the Tsallis form
 
+[**Open the interactive 3D view: Tsallis model (ALICE protons) on the Riemann sphere**](interactive/tsallis_sphere_3d.html){ target=_blank rel=noopener }
+
 Model: `dcflow.model.tsallis`, simulator: `ModulatedPDMPSimulator`,
 experiment: `experiments/tsallis_modulated.py`, tests: `tests/test_tsallis.py`,
 interactive view: `experiments/tsallis_sphere_3d.py`.

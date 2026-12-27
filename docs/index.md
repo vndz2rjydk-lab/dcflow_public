@@ -8,8 +8,8 @@ and evolved as a Lagrangian simulation. Convergence is measured with **RKHS dist
 **Wasserstein metric \(W_1\)**. The goal is to study **ergodicity** (Birkhoff).
 
 !!! note
-    The documentation is in English. Code comments, docstrings (and therefore the
-    [API reference](reference/index.md)) and the output of the scripts are in German.
+    Everything is in English: the documentation, the docstrings (and therefore the
+    [API reference](reference/index.md)), comments, error messages, script output and figure labels.
 
 ## Guide
 

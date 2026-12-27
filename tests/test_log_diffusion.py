@@ -18,13 +18,13 @@ def dirac(a):
 
 
 def quad_both_sides(f, g):
-    """∫ f(x) p∞(x) dx, am Knick x0 geteilt."""
+    """∫ f(x) p∞(x) dx, split at the kink x0."""
     h = lambda x: f(x) * float(ld.stationary_log_density_ld(g, x))
     opts = dict(epsabs=1e-12, epsrel=1e-11, limit=200)
     return quad(h, -np.inf, g.x0, **opts)[0] + quad(h, g.x0, np.inf, **opts)[0]
 
 
-# -- AP 0 / AP 1: Formeln ------------------------------------------------------
+# -- WP 0 / WP 1: formulas -----------------------------------------------------
 
 @pytest.mark.parametrize("sign,alpha0,lam", [(-1, 1.0, 0.5), (-1, 2.0, 0.8), (1, 1.5, 3.0)])
 def test_moments_match_quadrature(sign, alpha0, lam):
@@ -35,7 +35,7 @@ def test_moments_match_quadrature(sign, alpha0, lam):
     assert quad_both_sides(lambda x: (x - mean) ** 2, g) == pytest.approx(
         ld.stationary_log_variance_ld(g), rel=1e-6)
     for q in (-0.2, 0.5, 1.0, 2.0):
-        # in einer Exponentialfunktion, sonst läuft e^{qx} für große x über
+        # in a single exponential, otherwise e^{qx} overflows for large x
         c = g.reset_rate / g.R * g.reset_point ** q
         val = c * (quad(lambda y: np.exp(-(g.r_plus + q) * y), 0, np.inf)[0]
                    + quad(lambda y: np.exp((g.r_minus + q) * y), 0, np.inf)[0])
@@ -77,7 +77,7 @@ def test_small_D_recovers_pdmp():
 
 
 def test_w1_zero_diffusion_closed_form_and_limit():
-    # gegen direkte Quadratur von |F_D − F_0| in x
+    # against direct quadrature of |F_D − F_0| in x
     f0 = lambda x: np.exp(0.5 * min(x, 0.0))
     diff = lambda x: abs(float(ld.stationary_log_cdf_ld(G, x)) - f0(x))
     num = quad(diff, -60, 0, limit=400, epsabs=1e-10)[0] + quad(diff, 0, 10, epsabs=1e-12)[0]
@@ -91,7 +91,7 @@ def test_w1_zero_diffusion_closed_form_and_limit():
 
 
 def test_fermi_second_order_exponent():
-    """μ = 3D (Impulsdiffusion): n = 1 + s₊ = −1/2 + √(9/4 + γ/D)."""
+    """μ = 3D (momentum diffusion): n = 1 + s₊ = −1/2 + √(9/4 + γ/D)."""
     D, lam = 0.1, 0.5
     g = ld.LogDiffusionResetGenerator(3 * D, lam, 1.0, D, sign=1)
     assert 1 - g.r_minus == pytest.approx(-0.5 + np.sqrt(2.25 + lam / D))
@@ -103,7 +103,7 @@ def test_potential_oscillator():
     assert np.allclose(V, kappa ** 2 * x ** 2 / (4 * D) - kappa / 2 + 0.5)
 
 
-# -- AP 2: Simulation -----------------------------------------------------------
+# -- WP 2: simulation -----------------------------------------------------------
 
 def test_simulator_parallel_and_shared_resets():
     t = np.linspace(0, 10, 11)
@@ -125,7 +125,7 @@ def test_simulator_prefix_stable_and_small_noise_limit():
 
 @pytest.mark.parametrize("times", [[0.0, 2.0], [0.0, 0.3, 0.9, 1.1, 2.0]])
 def test_simulator_means(times):
-    """Exakt in Verteilung, unabhängig vom Gitter."""
+    """Exact in distribution, independent of the grid."""
     X = LogDiffusionSimulator(G, seed=7, n_workers=1).ensemble_log_paths(0.5, times, 4000)[:, -1]
     m, se = erg.ensemble_mean(np.exp(X))
     assert abs(m - ld.mean_at_ld(G, 0.5, 2.0)) < 4 * se
@@ -153,7 +153,7 @@ def test_time_integral_trapezoid():
         s.time_integral(0, 0.4, [0.005])
 
 
-# -- AP 3: Löser -----------------------------------------------------------------
+# -- WP 3: solver ----------------------------------------------------------------
 
 def _errors(make, exact):
     return [np.abs(make(h).spectrum(exact.size) / exact - 1) for h in (0.02, 0.01)]
@@ -168,7 +168,7 @@ def test_box_spectrum_second_order():
 def test_oscillator_spectrum_second_order():
     exact = 0.5 + np.arange(5.0)
     e1, e2 = _errors(lambda h: SchroedingerSolver(0.1, lambda x: -x, 0.5, L1=4, L2=4, h=h), exact)
-    assert e2[0] < 1e-8                  # E_0 = λ exakt wegen Massenerhaltung
+    assert e2[0] < 1e-8                  # E_0 = λ exactly because of mass conservation
     assert np.allclose(np.log2(e1[1:] / e2[1:]), 2.0, atol=0.05)
 
 
@@ -185,7 +185,7 @@ def test_solver_mass_stationary_and_boundary():
     inf = s.stationary()
     assert abs(inf.mass - 1) < 1e-5
     assert inf.integrate(lambda a: a) == pytest.approx(ld.stationary_mean_ld(G), rel=2e-3)
-    # Randverlust: im kleinen Kasten fehlt die Masse links, ~e^{−r₊ L1}
+    # boundary loss: in the small box the mass on the left is missing, ~e^{−r₊ L1}
     small = SchroedingerSolver.from_generator(G, L1=5.0, h=0.02).stationary().mass
     assert 0.01 < 1 - small < 0.3
 
@@ -221,12 +221,12 @@ def test_distances_match_exact():
 
 
 def test_solver_guards():
-    with pytest.raises(ValueError):                                   # Gitter zu grob
+    with pytest.raises(ValueError):                                   # grid too coarse
         SchroedingerSolver(0.001, -1.0, 0.5, h=0.02)
-    with pytest.raises(ValueError):                                   # Quelle bei γ(x)
+    with pytest.raises(ValueError):                                   # source with γ(x)
         SchroedingerSolver(0.1, -1.0, lambda x: 0.5 + 0 * x, h=0.1).stationary()
     s = SchroedingerSolver.from_generator(G, L1=70.0, h=0.1)
     with pytest.raises(ValueError):                                   # max|Φ| > 300
         s.evolve_psi(np.ones(s.x.size), [1.0])
-    with pytest.raises(ValueError):                                   # Atom bei 0
+    with pytest.raises(ValueError):                                   # atom at 0
         s.weights(dirac(0.0))

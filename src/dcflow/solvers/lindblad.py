@@ -1,4 +1,4 @@
-"""Euler-Sicht des Quantenmodells: Evolution von Dichteoperatoren ρ_0 ↦ ρ_t."""
+"""Euler view of the quantum model: evolution of density operators ρ_0 ↦ ρ_t."""
 import numpy as np
 from scipy.special import binom
 
@@ -6,19 +6,19 @@ from dcflow.model.quantum import QuantumResetGenerator, annihilation, density
 
 
 class LindbladSolver:
-    """Löser für dρ/dt = L_D ρ + λ(|φ0><φ0| Tr ρ − ρ) ohne Zeitschrittfehler.
+    """Solver for dρ/dt = L_D ρ + λ(|φ0><φ0| Tr ρ − ρ) without time-step error.
 
-    Die Dämpfung E_t = e^{L_D t} ist in geschlossener Form bekannt (Kraus-Summe),
-    alle Summanden haben dasselbe Vorzeichen wie die Einträge von ρ. ρ∞ folgt aus
-    einer Rückwärtsrekursion längs der Nebendiagonalen. Damit gilt exakt
+    The damping E_t = e^{L_D t} is known in closed form (Kraus sum),
+    and all summands have the same sign as the entries of ρ. ρ∞ follows from
+    a backward recursion along the off-diagonals. Hence, exactly,
         e^{Lt} X = Tr(X) ρ∞ + e^{−λt} E_t(X − Tr(X) ρ∞).
-    Dämpfung führt nur nach unten, der Abschneidefehler steckt deshalb allein in
-    der Darstellung von φ0 und des Starts.
+    Damping only moves downwards, so the truncation error lies solely in
+    the representation of φ0 and of the start.
 
     Parameters
     ----------
     generator : QuantumResetGenerator
-        Modell; `generator.dim` ist die Basisgröße N.
+        Model; `generator.dim` is the basis size N.
     """
 
     def __init__(self, generator: QuantumResetGenerator):
@@ -28,13 +28,13 @@ class LindbladSolver:
         self._rho_inf = None
 
     def damp(self, X, t: float) -> np.ndarray:
-        """E_t(X): nur Dämpfung und Drehung, ohne Reset. X beliebig, Form (N, N).
+        """E_t(X): damping and rotation only, without reset. X arbitrary, shape (N, N).
 
         E_t(X)_mn = e^{iω(m−n)t} η^{(m+n)/2} Σ_l √(C(m+l,l) C(n+l,l)) (1−η)^l X_{m+l,n+l},
         η = e^{−2kt}.
         """
         if t < 0:
-            raise ValueError("t muss nichtnegativ sein")
+            raise ValueError("t must be nonnegative")
         X = np.asarray(X, dtype=complex)
         N, q = self.g.dim, -np.expm1(-2 * self.g.k * t)
         out = np.zeros((N, N), dtype=complex)
@@ -49,9 +49,9 @@ class LindbladSolver:
 
         Parameters
         ----------
-        source : array_like, Form (N, N), optional
-            Resetzustand als Dichteoperator. Standard |φ0><φ0|; ein gemischter
-            Zustand (z. B. ½(|α0><α0| + |−α0><−α0|)) ist ebenfalls erlaubt.
+        source : array_like, shape (N, N), optional
+            Reset state as a density operator. Default |φ0><φ0|; a mixed
+            state (e.g. ½(|α0><α0| + |−α0><−α0|)) is also allowed.
         """
         if source is None:
             if self._rho_inf is None:
@@ -71,15 +71,15 @@ class LindbladSolver:
         return R[:N, :N]
 
     def evolve(self, X, t: float) -> np.ndarray:
-        """e^{Lt} X. Linear in X; für einen Zustand ist das ρ_t mit Tr ρ_t = Tr ρ_0."""
+        """e^{Lt} X. Linear in X; for a state this is ρ_t with Tr ρ_t = Tr ρ_0."""
         X = np.asarray(X, dtype=complex)
         fixed = np.trace(X) * self.stationary()
         return fixed + np.exp(-self.g.reset_rate * t) * self.damp(X - fixed, t)
 
     def liouvillian(self) -> np.ndarray:
-        """L als N²×N²-Matrix auf zeilenweise gestapeltem ρ (nur für kleine N).
+        """L as an N²×N² matrix acting on row-stacked ρ (small N only).
 
-        Aus Operatorprodukten aufgebaut, unabhängig von `damp` und `stationary`.
+        Built from operator products, independently of `damp` and `stationary`.
         """
         g, N = self.g, self.g.dim
         a, I = annihilation(N), np.eye(N)
@@ -90,14 +90,14 @@ class LindbladSolver:
         return L + g.reset_rate * np.outer(density(g.reset_state).ravel(), I.ravel())
 
     def spectrum(self) -> np.ndarray:
-        """Numerische Eigenwerte von L, Form (N²,). Aufwand O(N⁶), N ≲ 10.
+        """Numerical eigenvalues of L, shape (N²,). Cost O(N⁶), N ≲ 10.
 
-        L ist stark nichtnormal; die Eigenwerte verlieren mit N schnell an Genauigkeit.
+        L is strongly non-normal; the eigenvalues lose accuracy quickly with N.
         """
         return np.linalg.eigvals(self.liouvillian())
 
     def correlation(self, taus) -> np.ndarray:
-        """<a†(0)a(τ)> − |<a>∞|² im stationären Zustand über Quantenregression.
+        """<a†(0)a(τ)> − |<a>∞|² in the stationary state via quantum regression.
 
         C(τ) = Tr(a e^{Lτ}(ρ∞ a†)) − |<a>∞|², τ ≥ 0.
         """

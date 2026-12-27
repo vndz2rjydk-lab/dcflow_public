@@ -1,0 +1,2091 @@
+independent_variables:
+- header: {name: '$p_{T}$ (GeV/c)'}
+  values:
+  - {low: 0.300000, high: 0.350000}
+  - {low: 0.350000, high: 0.400000}
+  - {low: 0.400000, high: 0.450000}
+  - {low: 0.450000, high: 0.500000}
+  - {low: 0.500000, high: 0.550000}
+  - {low: 0.550000, high: 0.600000}
+  - {low: 0.600000, high: 0.650000}
+  - {low: 0.650000, high: 0.700000}
+  - {low: 0.700000, high: 0.750000}
+  - {low: 0.750000, high: 0.800000}
+  - {low: 0.800000, high: 0.850000}
+  - {low: 0.850000, high: 0.900000}
+  - {low: 0.900000, high: 0.950000}
+  - {low: 0.950000, high: 1.000000}
+  - {low: 1.000000, high: 1.100000}
+  - {low: 1.100000, high: 1.200000}
+  - {low: 1.200000, high: 1.300000}
+  - {low: 1.300000, high: 1.400000}
+  - {low: 1.400000, high: 1.500000}
+  - {low: 1.500000, high: 1.600000}
+  - {low: 1.600000, high: 1.700000}
+  - {low: 1.700000, high: 1.800000}
+  - {low: 1.800000, high: 1.900000}
+  - {low: 1.900000, high: 2.000000}
+  - {low: 2.000000, high: 2.200000}
+  - {low: 2.200000, high: 2.400000}
+  - {low: 2.400000, high: 2.600000}
+  - {low: 2.600000, high: 2.800000}
+  - {low: 2.800000, high: 3.000000}
+  - {low: 3.000000, high: 3.200000}
+  - {low: 3.200000, high: 3.400000}
+  - {low: 3.400000, high: 3.600000}
+  - {low: 3.600000, high: 3.800000}
+  - {low: 3.800000, high: 4.000000}
+  - {low: 4.000000, high: 4.500000}
+  - {low: 4.500000, high: 5.000000}
+  - {low: 5.000000, high: 5.500000}
+  - {low: 5.500000, high: 6.000000}
+  - {low: 6.000000, high: 6.500000}
+  - {low: 6.500000, high: 7.000000}
+  - {low: 7.000000, high: 8.000000}
+  - {low: 8.000000, high: 10.000000}
+  - {low: 10.000000, high: 13.000000}
+  - {low: 13.000000, high: 20.000000}
+dependent_variables:
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class I}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 8.991811e-03, label: stat}
+    - {symerror: 6.140724e-02, label: 'full syst.'}
+    - {symerror: 1.423591e-02, label: 'unc. syst.'}
+    value: 6.439372e-01
+  - errors:
+    - {symerror: 8.001853e-03, label: stat}
+    - {symerror: 6.161547e-02, label: 'full syst.'}
+    - {symerror: 1.572359e-02, label: 'unc. syst.'}
+    value: 7.112300e-01
+  - errors:
+    - {symerror: 7.443016e-03, label: stat}
+    - {symerror: 5.762350e-02, label: 'full syst.'}
+    - {symerror: 1.728903e-02, label: 'unc. syst.'}
+    value: 7.820403e-01
+  - errors:
+    - {symerror: 4.230476e-03, label: stat}
+    - {symerror: 5.058454e-02, label: 'full syst.'}
+    - {symerror: 1.694555e-02, label: 'unc. syst.'}
+    value: 8.049202e-01
+  - errors:
+    - {symerror: 3.844166e-03, label: stat}
+    - {symerror: 5.253885e-02, label: 'full syst.'}
+    - {symerror: 1.750245e-02, label: 'unc. syst.'}
+    value: 8.313299e-01
+  - errors:
+    - {symerror: 3.769368e-03, label: stat}
+    - {symerror: 5.063862e-02, label: 'full syst.'}
+    - {symerror: 1.781183e-02, label: 'unc. syst.'}
+    value: 8.458610e-01
+  - errors:
+    - {symerror: 3.749462e-03, label: stat}
+    - {symerror: 5.467514e-02, label: 'full syst.'}
+    - {symerror: 1.814168e-02, label: 'unc. syst.'}
+    value: 8.614668e-01
+  - errors:
+    - {symerror: 4.183045e-03, label: stat}
+    - {symerror: 7.840735e-02, label: 'full syst.'}
+    - {symerror: 1.866708e-02, label: 'unc. syst.'}
+    value: 8.886636e-01
+  - errors:
+    - {symerror: 4.462775e-03, label: stat}
+    - {symerror: 7.801497e-02, label: 'full syst.'}
+    - {symerror: 1.886639e-02, label: 'unc. syst.'}
+    value: 8.981553e-01
+  - errors:
+    - {symerror: 4.778390e-03, label: stat}
+    - {symerror: 7.449342e-02, label: 'full syst.'}
+    - {symerror: 1.865941e-02, label: 'unc. syst.'}
+    value: 8.883009e-01
+  - errors:
+    - {symerror: 5.068360e-03, label: stat}
+    - {symerror: 7.380455e-02, label: 'full syst.'}
+    - {symerror: 1.881761e-02, label: 'unc. syst.'}
+    value: 8.958341e-01
+  - errors:
+    - {symerror: 5.410786e-03, label: stat}
+    - {symerror: 7.212025e-02, label: 'full syst.'}
+    - {symerror: 1.875263e-02, label: 'unc. syst.'}
+    value: 8.927373e-01
+  - errors:
+    - {symerror: 3.890806e-03, label: stat}
+    - {symerror: 6.449094e-02, label: 'full syst.'}
+    - {symerror: 1.732302e-02, label: 'unc. syst.'}
+    value: 8.245878e-01
+  - errors:
+    - {symerror: 3.819923e-03, label: stat}
+    - {symerror: 6.284965e-02, label: 'full syst.'}
+    - {symerror: 1.674194e-02, label: 'unc. syst.'}
+    value: 7.969621e-01
+  - errors:
+    - {symerror: 2.598357e-03, label: stat}
+    - {symerror: 5.750083e-02, label: 'full syst.'}
+    - {symerror: 1.558361e-02, label: 'unc. syst.'}
+    value: 7.419781e-01
+  - errors:
+    - {symerror: 2.426907e-03, label: stat}
+    - {symerror: 5.172441e-02, label: 'full syst.'}
+    - {symerror: 1.407788e-02, label: 'unc. syst.'}
+    value: 6.703126e-01
+  - errors:
+    - {symerror: 2.460989e-03, label: stat}
+    - {symerror: 4.729895e-02, label: 'full syst.'}
+    - {symerror: 1.288043e-02, label: 'unc. syst.'}
+    value: 6.133088e-01
+  - errors:
+    - {symerror: 2.352970e-03, label: stat}
+    - {symerror: 4.288237e-02, label: 'full syst.'}
+    - {symerror: 1.163068e-02, label: 'unc. syst.'}
+    value: 5.538108e-01
+  - errors:
+    - {symerror: 2.600983e-03, label: stat}
+    - {symerror: 3.885168e-02, label: 'full syst.'}
+    - {symerror: 1.050416e-02, label: 'unc. syst.'}
+    value: 5.001771e-01
+  - errors:
+    - {symerror: 2.237936e-03, label: stat}
+    - {symerror: 3.484475e-02, label: 'full syst.'}
+    - {symerror: 9.426767e-03, label: 'unc. syst.'}
+    value: 4.488797e-01
+  - errors:
+    - {symerror: 2.252834e-03, label: stat}
+    - {symerror: 3.094512e-02, label: 'full syst.'}
+    - {symerror: 8.348442e-03, label: 'unc. syst.'}
+    value: 3.975355e-01
+  - errors:
+    - {symerror: 2.131668e-03, label: stat}
+    - {symerror: 2.732229e-02, label: 'full syst.'}
+    - {symerror: 7.377504e-03, label: 'unc. syst.'}
+    value: 3.513033e-01
+  - errors:
+    - {symerror: 2.038337e-03, label: stat}
+    - {symerror: 2.460189e-02, label: 'full syst.'}
+    - {symerror: 6.645401e-03, label: 'unc. syst.'}
+    value: 3.164432e-01
+  - errors:
+    - {symerror: 1.965600e-03, label: stat}
+    - {symerror: 2.176780e-02, label: 'full syst.'}
+    - {symerror: 5.897483e-03, label: 'unc. syst.'}
+    value: 2.808293e-01
+  - errors:
+    - {symerror: 1.326486e-03, label: stat}
+    - {symerror: 1.796331e-02, label: 'full syst.'}
+    - {symerror: 4.842713e-03, label: 'unc. syst.'}
+    value: 2.306044e-01
+  - errors:
+    - {symerror: 1.278045e-03, label: stat}
+    - {symerror: 1.359401e-02, label: 'full syst.'}
+    - {symerror: 3.678629e-03, label: 'unc. syst.'}
+    value: 1.751723e-01
+  - errors:
+    - {symerror: 1.182778e-03, label: stat}
+    - {symerror: 1.051919e-02, label: 'full syst.'}
+    - {symerror: 2.860860e-03, label: 'unc. syst.'}
+    value: 1.362312e-01
+  - errors:
+    - {symerror: 8.506305e-04, label: stat}
+    - {symerror: 8.471768e-03, label: 'full syst.'}
+    - {symerror: 2.222955e-03, label: 'unc. syst.'}
+    value: 1.058549e-01
+  - errors:
+    - {symerror: 9.456480e-04, label: stat}
+    - {symerror: 6.290034e-03, label: 'full syst.'}
+    - {symerror: 1.705400e-03, label: 'unc. syst.'}
+    value: 8.120947e-02
+  - errors:
+    - {symerror: 6.490972e-04, label: stat}
+    - {symerror: 5.560176e-03, label: 'full syst.'}
+    - {symerror: 1.397954e-03, label: 'unc. syst.'}
+    value: 6.534257e-02
+  - errors:
+    - {symerror: 5.690890e-04, label: stat}
+    - {symerror: 4.433714e-03, label: 'full syst.'}
+    - {symerror: 1.096353e-03, label: 'unc. syst.'}
+    value: 5.101626e-02
+  - errors:
+    - {symerror: 4.933610e-04, label: stat}
+    - {symerror: 3.569014e-03, label: 'full syst.'}
+    - {symerror: 8.299238e-04, label: 'unc. syst.'}
+    value: 3.874719e-02
+  - errors:
+    - {symerror: 4.340623e-04, label: stat}
+    - {symerror: 2.824010e-03, label: 'full syst.'}
+    - {symerror: 6.474600e-04, label: 'unc. syst.'}
+    value: 2.970349e-02
+  - errors:
+    - {symerror: 3.437542e-04, label: stat}
+    - {symerror: 2.265514e-03, label: 'full syst.'}
+    - {symerror: 4.826651e-04, label: 'unc. syst.'}
+    value: 2.204083e-02
+  - errors:
+    - {symerror: 2.078914e-04, label: stat}
+    - {symerror: 1.420658e-03, label: 'full syst.'}
+    - {symerror: 3.111087e-04, label: 'unc. syst.'}
+    value: 1.434791e-02
+  - errors:
+    - {symerror: 1.437879e-04, label: stat}
+    - {symerror: 7.411897e-04, label: 'full syst.'}
+    - {symerror: 1.743402e-04, label: 'unc. syst.'}
+    value: 7.945947e-03
+  - errors:
+    - {symerror: 1.058396e-04, label: stat}
+    - {symerror: 4.231987e-04, label: 'full syst.'}
+    - {symerror: 1.009489e-04, label: 'unc. syst.'}
+    value: 4.671974e-03
+  - errors:
+    - {symerror: 7.860023e-05, label: stat}
+    - {symerror: 2.638718e-04, label: 'full syst.'}
+    - {symerror: 5.996601e-05, label: 'unc. syst.'}
+    value: 2.792613e-03
+  - errors:
+    - {symerror: 5.744488e-05, label: stat}
+    - {symerror: 1.917411e-04, label: 'full syst.'}
+    - {symerror: 3.942419e-05, label: 'unc. syst.'}
+    value: 1.759052e-03
+  - errors:
+    - {symerror: 4.619035e-05, label: stat}
+    - {symerror: 1.235180e-04, label: 'full syst.'}
+    - {symerror: 2.468984e-05, label: 'unc. syst.'}
+    value: 1.133264e-03
+  - errors:
+    - {symerror: 2.806515e-05, label: stat}
+    - {symerror: 7.318810e-05, label: 'full syst.'}
+    - {symerror: 1.490178e-05, label: 'unc. syst.'}
+    value: 6.715650e-04
+  - errors:
+    - {symerror: 1.624136e-05, label: stat}
+    - {symerror: 2.820845e-05, label: 'full syst.'}
+    - {symerror: 6.054864e-06, label: 'unc. syst.'}
+    value: 2.556001e-04
+  - errors:
+    - {symerror: 8.354920e-06, label: stat}
+    - {symerror: 8.583766e-06, label: 'full syst.'}
+    - {symerror: 1.903930e-06, label: 'unc. syst.'}
+    value: 7.777999e-05
+  - errors:
+    - {symerror: 3.132585e-06, label: stat}
+    - {symerror: 1.669194e-06, label: 'full syst.'}
+    - {symerror: 3.736317e-07, label: 'unc. syst.'}
+    value: 1.412701e-05
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class II}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 4.909066e-03, label: stat}
+    - {symerror: 5.332803e-02, label: 'full syst.'}
+    - {symerror: 1.246024e-02, label: 'unc. syst.'}
+    value: 5.589139e-01
+  - errors:
+    - {symerror: 4.361521e-03, label: stat}
+    - {symerror: 5.322535e-02, label: 'full syst.'}
+    - {symerror: 1.368858e-02, label: 'unc. syst.'}
+    value: 6.140123e-01
+  - errors:
+    - {symerror: 4.065625e-03, label: stat}
+    - {symerror: 4.984968e-02, label: 'full syst.'}
+    - {symerror: 1.506968e-02, label: 'unc. syst.'}
+    value: 6.759624e-01
+  - errors:
+    - {symerror: 2.294546e-03, label: stat}
+    - {symerror: 4.370985e-02, label: 'full syst.'}
+    - {symerror: 1.461722e-02, label: 'unc. syst.'}
+    value: 6.953154e-01
+  - errors:
+    - {symerror: 2.090798e-03, label: stat}
+    - {symerror: 4.515240e-02, label: 'full syst.'}
+    - {symerror: 1.501317e-02, label: 'unc. syst.'}
+    value: 7.141625e-01
+  - errors:
+    - {symerror: 2.006792e-03, label: stat}
+    - {symerror: 4.286938e-02, label: 'full syst.'}
+    - {symerror: 1.504778e-02, label: 'unc. syst.'}
+    value: 7.157570e-01
+  - errors:
+    - {symerror: 1.988732e-03, label: stat}
+    - {symerror: 4.547122e-02, label: 'full syst.'}
+    - {symerror: 1.505567e-02, label: 'unc. syst.'}
+    value: 7.161407e-01
+  - errors:
+    - {symerror: 2.313217e-03, label: stat}
+    - {symerror: 6.522069e-02, label: 'full syst.'}
+    - {symerror: 1.553355e-02, label: 'unc. syst.'}
+    value: 7.396304e-01
+  - errors:
+    - {symerror: 2.459799e-03, label: stat}
+    - {symerror: 6.383987e-02, label: 'full syst.'}
+    - {symerror: 1.551204e-02, label: 'unc. syst.'}
+    value: 7.386076e-01
+  - errors:
+    - {symerror: 2.639222e-03, label: stat}
+    - {symerror: 6.132798e-02, label: 'full syst.'}
+    - {symerror: 1.545326e-02, label: 'unc. syst.'}
+    value: 7.358081e-01
+  - errors:
+    - {symerror: 2.812799e-03, label: stat}
+    - {symerror: 6.005400e-02, label: 'full syst.'}
+    - {symerror: 1.536818e-02, label: 'unc. syst.'}
+    value: 7.317572e-01
+  - errors:
+    - {symerror: 3.036234e-03, label: stat}
+    - {symerror: 5.749372e-02, label: 'full syst.'}
+    - {symerror: 1.501367e-02, label: 'unc. syst.'}
+    value: 7.148748e-01
+  - errors:
+    - {symerror: 2.641531e-03, label: stat}
+    - {symerror: 5.121664e-02, label: 'full syst.'}
+    - {symerror: 1.378339e-02, label: 'unc. syst.'}
+    value: 6.562724e-01
+  - errors:
+    - {symerror: 2.569904e-03, label: stat}
+    - {symerror: 4.960589e-02, label: 'full syst.'}
+    - {symerror: 1.325085e-02, label: 'unc. syst.'}
+    value: 6.309240e-01
+  - errors:
+    - {symerror: 1.755703e-03, label: stat}
+    - {symerror: 4.467970e-02, label: 'full syst.'}
+    - {symerror: 1.212990e-02, label: 'unc. syst.'}
+    value: 5.775908e-01
+  - errors:
+    - {symerror: 1.652105e-03, label: stat}
+    - {symerror: 3.984754e-02, label: 'full syst.'}
+    - {symerror: 1.085533e-02, label: 'unc. syst.'}
+    value: 5.169055e-01
+  - errors:
+    - {symerror: 1.639822e-03, label: stat}
+    - {symerror: 3.589985e-02, label: 'full syst.'}
+    - {symerror: 9.778610e-03, label: 'unc. syst.'}
+    value: 4.656380e-01
+  - errors:
+    - {symerror: 1.550518e-03, label: stat}
+    - {symerror: 3.209165e-02, label: 'full syst.'}
+    - {symerror: 8.718801e-03, label: 'unc. syst.'}
+    value: 4.151743e-01
+  - errors:
+    - {symerror: 1.491055e-03, label: stat}
+    - {symerror: 2.850612e-02, label: 'full syst.'}
+    - {symerror: 7.750261e-03, label: 'unc. syst.'}
+    value: 3.690556e-01
+  - errors:
+    - {symerror: 1.408921e-03, label: stat}
+    - {symerror: 2.533323e-02, label: 'full syst.'}
+    - {symerror: 6.866351e-03, label: 'unc. syst.'}
+    value: 3.269661e-01
+  - errors:
+    - {symerror: 1.305846e-03, label: stat}
+    - {symerror: 2.210180e-02, label: 'full syst.'}
+    - {symerror: 5.994756e-03, label: 'unc. syst.'}
+    value: 2.854626e-01
+  - errors:
+    - {symerror: 1.221608e-03, label: stat}
+    - {symerror: 1.939265e-02, label: 'full syst.'}
+    - {symerror: 5.262977e-03, label: 'unc. syst.'}
+    value: 2.506167e-01
+  - errors:
+    - {symerror: 1.181899e-03, label: stat}
+    - {symerror: 1.716752e-02, label: 'full syst.'}
+    - {symerror: 4.660226e-03, label: 'unc. syst.'}
+    value: 2.219146e-01
+  - errors:
+    - {symerror: 1.100534e-03, label: stat}
+    - {symerror: 1.504749e-02, label: 'full syst.'}
+    - {symerror: 4.097576e-03, label: 'unc. syst.'}
+    value: 1.951220e-01
+  - errors:
+    - {symerror: 7.105918e-04, label: stat}
+    - {symerror: 1.224182e-02, label: 'full syst.'}
+    - {symerror: 3.317351e-03, label: 'unc. syst.'}
+    value: 1.579689e-01
+  - errors:
+    - {symerror: 6.191148e-04, label: stat}
+    - {symerror: 9.256526e-03, label: 'full syst.'}
+    - {symerror: 2.514223e-03, label: 'unc. syst.'}
+    value: 1.197248e-01
+  - errors:
+    - {symerror: 6.065045e-04, label: stat}
+    - {symerror: 6.949825e-03, label: 'full syst.'}
+    - {symerror: 1.885803e-03, label: 'unc. syst.'}
+    value: 8.980012e-02
+  - errors:
+    - {symerror: 5.306631e-04, label: stat}
+    - {symerror: 5.250451e-03, label: 'full syst.'}
+    - {symerror: 1.426052e-03, label: 'unc. syst.'}
+    value: 6.790721e-02
+  - errors:
+    - {symerror: 4.600404e-04, label: stat}
+    - {symerror: 4.047053e-03, label: 'full syst.'}
+    - {symerror: 1.085583e-03, label: 'unc. syst.'}
+    value: 5.169444e-02
+  - errors:
+    - {symerror: 3.677256e-04, label: stat}
+    - {symerror: 3.639975e-03, label: 'full syst.'}
+    - {symerror: 8.682505e-04, label: 'unc. syst.'}
+    value: 4.086877e-02
+  - errors:
+    - {symerror: 3.127489e-04, label: stat}
+    - {symerror: 2.730331e-03, label: 'full syst.'}
+    - {symerror: 6.672507e-04, label: 'unc. syst.'}
+    value: 3.086678e-02
+  - errors:
+    - {symerror: 2.637886e-04, label: stat}
+    - {symerror: 2.224682e-03, label: 'full syst.'}
+    - {symerror: 5.107773e-04, label: 'unc. syst.'}
+    value: 2.375793e-02
+  - errors:
+    - {symerror: 2.191405e-04, label: stat}
+    - {symerror: 1.767676e-03, label: 'full syst.'}
+    - {symerror: 3.856122e-04, label: 'unc. syst.'}
+    value: 1.804371e-02
+  - errors:
+    - {symerror: 1.652709e-04, label: stat}
+    - {symerror: 1.358883e-03, label: 'full syst.'}
+    - {symerror: 2.902217e-04, label: 'unc. syst.'}
+    value: 1.344402e-02
+  - errors:
+    - {symerror: 8.915648e-05, label: stat}
+    - {symerror: 8.646569e-04, label: 'full syst.'}
+    - {symerror: 1.851295e-04, label: 'unc. syst.'}
+    value: 8.642646e-03
+  - errors:
+    - {symerror: 6.237711e-05, label: stat}
+    - {symerror: 4.543571e-04, label: 'full syst.'}
+    - {symerror: 1.030353e-04, label: 'unc. syst.'}
+    value: 4.796161e-03
+  - errors:
+    - {symerror: 4.518779e-05, label: stat}
+    - {symerror: 2.536055e-04, label: 'full syst.'}
+    - {symerror: 5.777525e-05, label: 'unc. syst.'}
+    value: 2.731917e-03
+  - errors:
+    - {symerror: 3.389549e-05, label: stat}
+    - {symerror: 1.592053e-04, label: 'full syst.'}
+    - {symerror: 3.578706e-05, label: 'unc. syst.'}
+    value: 1.669371e-03
+  - errors:
+    - {symerror: 2.555968e-05, label: stat}
+    - {symerror: 1.140623e-04, label: 'full syst.'}
+    - {symerror: 2.271035e-05, label: 'unc. syst.'}
+    value: 1.062804e-03
+  - errors:
+    - {symerror: 2.022090e-05, label: stat}
+    - {symerror: 7.317669e-05, label: 'full syst.'}
+    - {symerror: 1.471683e-05, label: 'unc. syst.'}
+    value: 6.819101e-04
+  - errors:
+    - {symerror: 1.157647e-05, label: stat}
+    - {symerror: 4.053324e-05, label: 'full syst.'}
+    - {symerror: 7.943989e-06, label: 'unc. syst.'}
+    value: 3.777612e-04
+  - errors:
+    - {symerror: 6.737006e-06, label: stat}
+    - {symerror: 1.591697e-05, label: 'full syst.'}
+    - {symerror: 3.145109e-06, label: 'unc. syst.'}
+    value: 1.464305e-04
+  - errors:
+    - {symerror: 3.277237e-06, label: stat}
+    - {symerror: 4.804682e-06, label: 'full syst.'}
+    - {symerror: 9.515752e-07, label: 'unc. syst.'}
+    value: 4.420226e-05
+  - errors:
+    - {symerror: 1.282764e-06, label: stat}
+    - {symerror: 1.003903e-06, label: 'full syst.'}
+    - {symerror: 1.842666e-07, label: 'unc. syst.'}
+    value: 8.486034e-06
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class III}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 4.719464e-03, label: stat}
+    - {symerror: 4.835595e-02, label: 'full syst.'}
+    - {symerror: 1.137686e-02, label: 'unc. syst.'}
+    value: 5.066161e-01
+  - errors:
+    - {symerror: 4.132199e-03, label: stat}
+    - {symerror: 4.777640e-02, label: 'full syst.'}
+    - {symerror: 1.237134e-02, label: 'unc. syst.'}
+    value: 5.509006e-01
+  - errors:
+    - {symerror: 3.765598e-03, label: stat}
+    - {symerror: 4.404347e-02, label: 'full syst.'}
+    - {symerror: 1.340333e-02, label: 'unc. syst.'}
+    value: 5.968555e-01
+  - errors:
+    - {symerror: 2.092892e-03, label: stat}
+    - {symerror: 3.852201e-02, label: 'full syst.'}
+    - {symerror: 1.287500e-02, label: 'unc. syst.'}
+    value: 6.125467e-01
+  - errors:
+    - {symerror: 1.888288e-03, label: stat}
+    - {symerror: 3.955620e-02, label: 'full syst.'}
+    - {symerror: 1.314338e-02, label: 'unc. syst.'}
+    value: 6.253133e-01
+  - errors:
+    - {symerror: 1.797776e-03, label: stat}
+    - {symerror: 3.745369e-02, label: 'full syst.'}
+    - {symerror: 1.313836e-02, label: 'unc. syst.'}
+    value: 6.250666e-01
+  - errors:
+    - {symerror: 1.770408e-03, label: stat}
+    - {symerror: 3.938846e-02, label: 'full syst.'}
+    - {symerror: 1.303433e-02, label: 'unc. syst.'}
+    value: 6.200886e-01
+  - errors:
+    - {symerror: 1.957843e-03, label: stat}
+    - {symerror: 5.609064e-02, label: 'full syst.'}
+    - {symerror: 1.336142e-02, label: 'unc. syst.'}
+    value: 6.362194e-01
+  - errors:
+    - {symerror: 2.071832e-03, label: stat}
+    - {symerror: 5.440243e-02, label: 'full syst.'}
+    - {symerror: 1.323378e-02, label: 'unc. syst.'}
+    value: 6.301430e-01
+  - errors:
+    - {symerror: 2.177900e-03, label: stat}
+    - {symerror: 5.195830e-02, label: 'full syst.'}
+    - {symerror: 1.316520e-02, label: 'unc. syst.'}
+    value: 6.268785e-01
+  - errors:
+    - {symerror: 2.316859e-03, label: stat}
+    - {symerror: 5.019557e-02, label: 'full syst.'}
+    - {symerror: 1.287726e-02, label: 'unc. syst.'}
+    value: 6.131679e-01
+  - errors:
+    - {symerror: 2.512101e-03, label: stat}
+    - {symerror: 4.781727e-02, label: 'full syst.'}
+    - {symerror: 1.252793e-02, label: 'unc. syst.'}
+    value: 5.965326e-01
+  - errors:
+    - {symerror: 2.146985e-03, label: stat}
+    - {symerror: 4.191539e-02, label: 'full syst.'}
+    - {symerror: 1.128892e-02, label: 'unc. syst.'}
+    value: 5.375238e-01
+  - errors:
+    - {symerror: 2.118385e-03, label: stat}
+    - {symerror: 4.085113e-02, label: 'full syst.'}
+    - {symerror: 1.091236e-02, label: 'unc. syst.'}
+    value: 5.195980e-01
+  - errors:
+    - {symerror: 1.426562e-03, label: stat}
+    - {symerror: 3.645710e-02, label: 'full syst.'}
+    - {symerror: 9.899965e-03, label: 'unc. syst.'}
+    value: 4.714142e-01
+  - errors:
+    - {symerror: 1.338707e-03, label: stat}
+    - {symerror: 3.216556e-02, label: 'full syst.'}
+    - {symerror: 8.762781e-03, label: 'unc. syst.'}
+    value: 4.172671e-01
+  - errors:
+    - {symerror: 1.278640e-03, label: stat}
+    - {symerror: 2.859270e-02, label: 'full syst.'}
+    - {symerror: 7.802084e-03, label: 'unc. syst.'}
+    value: 3.715226e-01
+  - errors:
+    - {symerror: 1.209795e-03, label: stat}
+    - {symerror: 2.517614e-02, label: 'full syst.'}
+    - {symerror: 6.842605e-03, label: 'unc. syst.'}
+    value: 3.258350e-01
+  - errors:
+    - {symerror: 1.122576e-03, label: stat}
+    - {symerror: 2.197018e-02, label: 'full syst.'}
+    - {symerror: 5.985890e-03, label: 'unc. syst.'}
+    value: 2.850403e-01
+  - errors:
+    - {symerror: 1.088030e-03, label: stat}
+    - {symerror: 1.939585e-02, label: 'full syst.'}
+    - {symerror: 5.255495e-03, label: 'unc. syst.'}
+    value: 2.502603e-01
+  - errors:
+    - {symerror: 9.979158e-04, label: stat}
+    - {symerror: 1.675464e-02, label: 'full syst.'}
+    - {symerror: 4.546181e-03, label: 'unc. syst.'}
+    value: 2.164839e-01
+  - errors:
+    - {symerror: 9.312577e-04, label: stat}
+    - {symerror: 1.464864e-02, label: 'full syst.'}
+    - {symerror: 3.980465e-03, label: 'unc. syst.'}
+    value: 1.895454e-01
+  - errors:
+    - {symerror: 8.732945e-04, label: stat}
+    - {symerror: 1.270593e-02, label: 'full syst.'}
+    - {symerror: 3.455633e-03, label: 'unc. syst.'}
+    value: 1.645536e-01
+  - errors:
+    - {symerror: 8.220532e-04, label: stat}
+    - {symerror: 1.106410e-02, label: 'full syst.'}
+    - {symerror: 3.010632e-03, label: 'unc. syst.'}
+    value: 1.433632e-01
+  - errors:
+    - {symerror: 5.188923e-04, label: stat}
+    - {symerror: 8.901793e-03, label: 'full syst.'}
+    - {symerror: 2.413513e-03, label: 'unc. syst.'}
+    value: 1.149291e-01
+  - errors:
+    - {symerror: 4.713338e-04, label: stat}
+    - {symerror: 6.617065e-03, label: 'full syst.'}
+    - {symerror: 1.798163e-03, label: 'unc. syst.'}
+    value: 8.562677e-02
+  - errors:
+    - {symerror: 4.157234e-04, label: stat}
+    - {symerror: 5.053354e-03, label: 'full syst.'}
+    - {symerror: 1.368982e-03, label: 'unc. syst.'}
+    value: 6.518958e-02
+  - errors:
+    - {symerror: 3.507351e-04, label: stat}
+    - {symerror: 3.823255e-03, label: 'full syst.'}
+    - {symerror: 1.021279e-03, label: 'unc. syst.'}
+    value: 4.863230e-02
+  - errors:
+    - {symerror: 3.258735e-04, label: stat}
+    - {symerror: 2.838470e-03, label: 'full syst.'}
+    - {symerror: 7.571070e-04, label: 'unc. syst.'}
+    value: 3.605272e-02
+  - errors:
+    - {symerror: 2.568353e-04, label: stat}
+    - {symerror: 2.466500e-03, label: 'full syst.'}
+    - {symerror: 5.946695e-04, label: 'unc. syst.'}
+    value: 2.810174e-02
+  - errors:
+    - {symerror: 2.206417e-04, label: stat}
+    - {symerror: 1.993336e-03, label: 'full syst.'}
+    - {symerror: 4.560819e-04, label: 'unc. syst.'}
+    value: 2.144273e-02
+  - errors:
+    - {symerror: 1.837230e-04, label: stat}
+    - {symerror: 1.513587e-03, label: 'full syst.'}
+    - {symerror: 3.416663e-04, label: 'unc. syst.'}
+    value: 1.618771e-02
+  - errors:
+    - {symerror: 1.522786e-04, label: stat}
+    - {symerror: 1.233738e-03, label: 'full syst.'}
+    - {symerror: 2.574100e-04, label: 'unc. syst.'}
+    value: 1.214631e-02
+  - errors:
+    - {symerror: 1.166214e-04, label: stat}
+    - {symerror: 9.635951e-04, label: 'full syst.'}
+    - {symerror: 1.901869e-04, label: 'unc. syst.'}
+    value: 9.005571e-03
+  - errors:
+    - {symerror: 6.380212e-05, label: stat}
+    - {symerror: 5.863780e-04, label: 'full syst.'}
+    - {symerror: 1.242964e-04, label: 'unc. syst.'}
+    value: 5.765594e-03
+  - errors:
+    - {symerror: 4.411656e-05, label: stat}
+    - {symerror: 3.106808e-04, label: 'full syst.'}
+    - {symerror: 6.712292e-05, label: 'unc. syst.'}
+    value: 3.159354e-03
+  - errors:
+    - {symerror: 3.250578e-05, label: stat}
+    - {symerror: 1.760002e-04, label: 'full syst.'}
+    - {symerror: 3.966055e-05, label: 'unc. syst.'}
+    value: 1.857638e-03
+  - errors:
+    - {symerror: 2.405503e-05, label: stat}
+    - {symerror: 1.098202e-04, label: 'full syst.'}
+    - {symerror: 2.335148e-05, label: 'unc. syst.'}
+    value: 1.104882e-03
+  - errors:
+    - {symerror: 1.791210e-05, label: stat}
+    - {symerror: 7.534116e-05, label: 'full syst.'}
+    - {symerror: 1.487483e-05, label: 'unc. syst.'}
+    value: 7.016184e-04
+  - errors:
+    - {symerror: 1.454628e-05, label: stat}
+    - {symerror: 4.983442e-05, label: 'full syst.'}
+    - {symerror: 9.782156e-06, label: 'unc. syst.'}
+    value: 4.641306e-04
+  - errors:
+    - {symerror: 8.698317e-06, label: stat}
+    - {symerror: 2.952657e-05, label: 'full syst.'}
+    - {symerror: 5.804083e-06, label: 'unc. syst.'}
+    value: 2.750266e-04
+  - errors:
+    - {symerror: 4.925896e-06, label: stat}
+    - {symerror: 1.102054e-05, label: 'full syst.'}
+    - {symerror: 2.162374e-06, label: 'unc. syst.'}
+    value: 1.013294e-04
+  - errors:
+    - {symerror: 2.342921e-06, label: stat}
+    - {symerror: 3.049463e-06, label: 'full syst.'}
+    - {symerror: 6.008810e-07, label: 'unc. syst.'}
+    value: 2.803914e-05
+  - errors:
+    - {symerror: 8.604329e-07, label: stat}
+    - {symerror: 5.834608e-07, label: 'full syst.'}
+    - {symerror: 1.053855e-07, label: 'unc. syst.'}
+    value: 4.884046e-06
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class IV}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 4.792094e-03, label: stat}
+    - {symerror: 4.456425e-02, label: 'full syst.'}
+    - {symerror: 1.059599e-02, label: 'unc. syst.'}
+    value: 4.665102e-01
+  - errors:
+    - {symerror: 4.177332e-03, label: stat}
+    - {symerror: 4.367646e-02, label: 'full syst.'}
+    - {symerror: 1.142875e-02, label: 'unc. syst.'}
+    value: 5.031742e-01
+  - errors:
+    - {symerror: 3.797394e-03, label: stat}
+    - {symerror: 4.036641e-02, label: 'full syst.'}
+    - {symerror: 1.240903e-02, label: 'unc. syst.'}
+    value: 5.463329e-01
+  - errors:
+    - {symerror: 2.069731e-03, label: stat}
+    - {symerror: 3.494773e-02, label: 'full syst.'}
+    - {symerror: 1.167457e-02, label: 'unc. syst.'}
+    value: 5.554622e-01
+  - errors:
+    - {symerror: 1.840517e-03, label: stat}
+    - {symerror: 3.561639e-02, label: 'full syst.'}
+    - {symerror: 1.183115e-02, label: 'unc. syst.'}
+    value: 5.629101e-01
+  - errors:
+    - {symerror: 1.770434e-03, label: stat}
+    - {symerror: 3.375966e-02, label: 'full syst.'}
+    - {symerror: 1.183512e-02, label: 'unc. syst.'}
+    value: 5.630951e-01
+  - errors:
+    - {symerror: 1.738199e-03, label: stat}
+    - {symerror: 3.539549e-02, label: 'full syst.'}
+    - {symerror: 1.170447e-02, label: 'unc. syst.'}
+    value: 5.568470e-01
+  - errors:
+    - {symerror: 1.794968e-03, label: stat}
+    - {symerror: 4.980444e-02, label: 'full syst.'}
+    - {symerror: 1.187545e-02, label: 'unc. syst.'}
+    value: 5.654687e-01
+  - errors:
+    - {symerror: 1.890486e-03, label: stat}
+    - {symerror: 4.780853e-02, label: 'full syst.'}
+    - {symerror: 1.164067e-02, label: 'unc. syst.'}
+    value: 5.542907e-01
+  - errors:
+    - {symerror: 1.921398e-03, label: stat}
+    - {symerror: 4.566092e-02, label: 'full syst.'}
+    - {symerror: 1.161639e-02, label: 'unc. syst.'}
+    value: 5.531371e-01
+  - errors:
+    - {symerror: 2.074706e-03, label: stat}
+    - {symerror: 4.389326e-02, label: 'full syst.'}
+    - {symerror: 1.128897e-02, label: 'unc. syst.'}
+    value: 5.375456e-01
+  - errors:
+    - {symerror: 2.209154e-03, label: stat}
+    - {symerror: 4.170095e-02, label: 'full syst.'}
+    - {symerror: 1.094140e-02, label: 'unc. syst.'}
+    value: 5.209949e-01
+  - errors:
+    - {symerror: 1.876941e-03, label: stat}
+    - {symerror: 3.650803e-02, label: 'full syst.'}
+    - {symerror: 9.834277e-03, label: 'unc. syst.'}
+    value: 4.682676e-01
+  - errors:
+    - {symerror: 1.879429e-03, label: stat}
+    - {symerror: 3.534845e-02, label: 'full syst.'}
+    - {symerror: 9.436364e-03, label: 'unc. syst.'}
+    value: 4.493239e-01
+  - errors:
+    - {symerror: 1.228980e-03, label: stat}
+    - {symerror: 3.124212e-02, label: 'full syst.'}
+    - {symerror: 8.487776e-03, label: 'unc. syst.'}
+    value: 4.041710e-01
+  - errors:
+    - {symerror: 1.150031e-03, label: stat}
+    - {symerror: 2.707424e-02, label: 'full syst.'}
+    - {symerror: 7.372359e-03, label: 'unc. syst.'}
+    value: 3.510593e-01
+  - errors:
+    - {symerror: 1.092980e-03, label: stat}
+    - {symerror: 2.391573e-02, label: 'full syst.'}
+    - {symerror: 6.522058e-03, label: 'unc. syst.'}
+    value: 3.105709e-01
+  - errors:
+    - {symerror: 1.018925e-03, label: stat}
+    - {symerror: 2.090580e-02, label: 'full syst.'}
+    - {symerror: 5.683224e-03, label: 'unc. syst.'}
+    value: 2.706276e-01
+  - errors:
+    - {symerror: 9.522496e-04, label: stat}
+    - {symerror: 1.816006e-02, label: 'full syst.'}
+    - {symerror: 4.945438e-03, label: 'unc. syst.'}
+    value: 2.354957e-01
+  - errors:
+    - {symerror: 8.868471e-04, label: stat}
+    - {symerror: 1.575813e-02, label: 'full syst.'}
+    - {symerror: 4.274758e-03, label: 'unc. syst.'}
+    value: 2.035591e-01
+  - errors:
+    - {symerror: 8.531776e-04, label: stat}
+    - {symerror: 1.355576e-02, label: 'full syst.'}
+    - {symerror: 3.679802e-03, label: 'unc. syst.'}
+    value: 1.752282e-01
+  - errors:
+    - {symerror: 7.586641e-04, label: stat}
+    - {symerror: 1.172319e-02, label: 'full syst.'}
+    - {symerror: 3.185443e-03, label: 'unc. syst.'}
+    value: 1.516874e-01
+  - errors:
+    - {symerror: 6.951846e-04, label: stat}
+    - {symerror: 1.006839e-02, label: 'full syst.'}
+    - {symerror: 2.740261e-03, label: 'unc. syst.'}
+    value: 1.304884e-01
+  - errors:
+    - {symerror: 6.719690e-04, label: stat}
+    - {symerror: 8.767088e-03, label: 'full syst.'}
+    - {symerror: 2.385054e-03, label: 'unc. syst.'}
+    value: 1.135739e-01
+  - errors:
+    - {symerror: 4.313641e-04, label: stat}
+    - {symerror: 6.992476e-03, label: 'full syst.'}
+    - {symerror: 1.896174e-03, label: 'unc. syst.'}
+    value: 9.029395e-02
+  - errors:
+    - {symerror: 3.831686e-04, label: stat}
+    - {symerror: 5.118778e-03, label: 'full syst.'}
+    - {symerror: 1.384681e-03, label: 'unc. syst.'}
+    value: 6.593715e-02
+  - errors:
+    - {symerror: 3.570016e-04, label: stat}
+    - {symerror: 3.779518e-03, label: 'full syst.'}
+    - {symerror: 1.028229e-03, label: 'unc. syst.'}
+    value: 4.896326e-02
+  - errors:
+    - {symerror: 2.889242e-04, label: stat}
+    - {symerror: 2.814481e-03, label: 'full syst.'}
+    - {symerror: 7.604822e-04, label: 'unc. syst.'}
+    value: 3.621344e-02
+  - errors:
+    - {symerror: 2.523123e-04, label: stat}
+    - {symerror: 2.166064e-03, label: 'full syst.'}
+    - {symerror: 5.714371e-04, label: 'unc. syst.'}
+    value: 2.721129e-02
+  - errors:
+    - {symerror: 1.989012e-04, label: stat}
+    - {symerror: 1.856678e-03, label: 'full syst.'}
+    - {symerror: 4.485096e-04, label: 'unc. syst.'}
+    value: 2.114716e-02
+  - errors:
+    - {symerror: 1.694181e-04, label: stat}
+    - {symerror: 1.445723e-03, label: 'full syst.'}
+    - {symerror: 3.408870e-04, label: 'unc. syst.'}
+    value: 1.594560e-02
+  - errors:
+    - {symerror: 1.421815e-04, label: stat}
+    - {symerror: 1.139766e-03, label: 'full syst.'}
+    - {symerror: 2.533323e-04, label: 'unc. syst.'}
+    value: 1.199097e-02
+  - errors:
+    - {symerror: 1.174924e-04, label: stat}
+    - {symerror: 8.786496e-04, label: 'full syst.'}
+    - {symerror: 1.847932e-04, label: 'unc. syst.'}
+    value: 8.772932e-03
+  - errors:
+    - {symerror: 9.017305e-05, label: stat}
+    - {symerror: 6.924499e-04, label: 'full syst.'}
+    - {symerror: 1.361558e-04, label: 'unc. syst.'}
+    value: 6.475414e-03
+  - errors:
+    - {symerror: 5.257941e-05, label: stat}
+    - {symerror: 4.102772e-04, label: 'full syst.'}
+    - {symerror: 8.765520e-05, label: 'unc. syst.'}
+    value: 4.168601e-03
+  - errors:
+    - {symerror: 3.674878e-05, label: stat}
+    - {symerror: 2.231994e-04, label: 'full syst.'}
+    - {symerror: 4.908979e-05, label: 'unc. syst.'}
+    value: 2.330535e-03
+  - errors:
+    - {symerror: 2.692444e-05, label: stat}
+    - {symerror: 1.270392e-04, label: 'full syst.'}
+    - {symerror: 2.902249e-05, label: 'unc. syst.'}
+    value: 1.371443e-03
+  - errors:
+    - {symerror: 2.003275e-05, label: stat}
+    - {symerror: 8.120850e-05, label: 'full syst.'}
+    - {symerror: 1.759061e-05, label: 'unc. syst.'}
+    value: 8.305026e-04
+  - errors:
+    - {symerror: 1.456344e-05, label: stat}
+    - {symerror: 5.431579e-05, label: 'full syst.'}
+    - {symerror: 1.095314e-05, label: 'unc. syst.'}
+    value: 5.056149e-04
+  - errors:
+    - {symerror: 1.196408e-05, label: stat}
+    - {symerror: 3.645562e-05, label: 'full syst.'}
+    - {symerror: 7.214391e-06, label: 'unc. syst.'}
+    value: 3.393894e-04
+  - errors:
+    - {symerror: 7.209911e-06, label: stat}
+    - {symerror: 2.182010e-05, label: 'full syst.'}
+    - {symerror: 4.321094e-06, label: 'unc. syst.'}
+    value: 2.031608e-04
+  - errors:
+    - {symerror: 4.197150e-06, label: stat}
+    - {symerror: 8.291843e-06, label: 'full syst.'}
+    - {symerror: 1.645963e-06, label: 'unc. syst.'}
+    value: 7.620952e-05
+  - errors:
+    - {symerror: 1.772445e-06, label: stat}
+    - {symerror: 2.080632e-06, label: 'full syst.'}
+    - {symerror: 4.130944e-07, label: 'unc. syst.'}
+    value: 1.912326e-05
+  - errors:
+    - {symerror: 4.774336e-07, label: stat}
+    - {symerror: 4.111794e-07, label: 'full syst.'}
+    - {symerror: 7.827886e-08, label: 'unc. syst.'}
+    value: 3.573104e-06
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class V}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 4.758991e-03, label: stat}
+    - {symerror: 4.127166e-02, label: 'full syst.'}
+    - {symerror: 1.016804e-02, label: 'unc. syst.'}
+    value: 4.310670e-01
+  - errors:
+    - {symerror: 4.084694e-03, label: stat}
+    - {symerror: 3.991461e-02, label: 'full syst.'}
+    - {symerror: 1.081764e-02, label: 'unc. syst.'}
+    value: 4.586066e-01
+  - errors:
+    - {symerror: 3.697575e-03, label: stat}
+    - {symerror: 3.666187e-02, label: 'full syst.'}
+    - {symerror: 1.166097e-02, label: 'unc. syst.'}
+    value: 4.943588e-01
+  - errors:
+    - {symerror: 2.019468e-03, label: stat}
+    - {symerror: 3.199403e-02, label: 'full syst.'}
+    - {symerror: 1.066966e-02, label: 'unc. syst.'}
+    value: 5.076824e-01
+  - errors:
+    - {symerror: 1.803781e-03, label: stat}
+    - {symerror: 3.281834e-02, label: 'full syst.'}
+    - {symerror: 1.088048e-02, label: 'unc. syst.'}
+    value: 5.177333e-01
+  - errors:
+    - {symerror: 1.729235e-03, label: stat}
+    - {symerror: 3.091240e-02, label: 'full syst.'}
+    - {symerror: 1.081516e-02, label: 'unc. syst.'}
+    value: 5.146172e-01
+  - errors:
+    - {symerror: 1.682899e-03, label: stat}
+    - {symerror: 3.219205e-02, label: 'full syst.'}
+    - {symerror: 1.062364e-02, label: 'unc. syst.'}
+    value: 5.054920e-01
+  - errors:
+    - {symerror: 1.672233e-03, label: stat}
+    - {symerror: 4.510518e-02, label: 'full syst.'}
+    - {symerror: 1.076021e-02, label: 'unc. syst.'}
+    value: 5.123682e-01
+  - errors:
+    - {symerror: 1.744731e-03, label: stat}
+    - {symerror: 4.327725e-02, label: 'full syst.'}
+    - {symerror: 1.056149e-02, label: 'unc. syst.'}
+    value: 5.029073e-01
+  - errors:
+    - {symerror: 1.771638e-03, label: stat}
+    - {symerror: 4.069263e-02, label: 'full syst.'}
+    - {symerror: 1.035589e-02, label: 'unc. syst.'}
+    value: 4.931189e-01
+  - errors:
+    - {symerror: 1.882430e-03, label: stat}
+    - {symerror: 3.901610e-02, label: 'full syst.'}
+    - {symerror: 1.005866e-02, label: 'unc. syst.'}
+    value: 4.789659e-01
+  - errors:
+    - {symerror: 2.001269e-03, label: stat}
+    - {symerror: 3.686466e-02, label: 'full syst.'}
+    - {symerror: 9.689411e-03, label: 'unc. syst.'}
+    value: 4.613832e-01
+  - errors:
+    - {symerror: 1.630642e-03, label: stat}
+    - {symerror: 3.192665e-02, label: 'full syst.'}
+    - {symerror: 8.608752e-03, label: 'unc. syst.'}
+    value: 4.099172e-01
+  - errors:
+    - {symerror: 1.636279e-03, label: stat}
+    - {symerror: 3.091110e-02, label: 'full syst.'}
+    - {symerror: 8.258247e-03, label: 'unc. syst.'}
+    value: 3.932304e-01
+  - errors:
+    - {symerror: 1.084875e-03, label: stat}
+    - {symerror: 2.716588e-02, label: 'full syst.'}
+    - {symerror: 7.378536e-03, label: 'unc. syst.'}
+    value: 3.513527e-01
+  - errors:
+    - {symerror: 9.943314e-04, label: stat}
+    - {symerror: 2.336400e-02, label: 'full syst.'}
+    - {symerror: 6.365271e-03, label: 'unc. syst.'}
+    value: 3.031044e-01
+  - errors:
+    - {symerror: 9.374994e-04, label: stat}
+    - {symerror: 2.048404e-02, label: 'full syst.'}
+    - {symerror: 5.589762e-03, label: 'unc. syst.'}
+    value: 2.661768e-01
+  - errors:
+    - {symerror: 8.783977e-04, label: stat}
+    - {symerror: 1.770985e-02, label: 'full syst.'}
+    - {symerror: 4.813542e-03, label: 'unc. syst.'}
+    value: 2.292148e-01
+  - errors:
+    - {symerror: 8.164202e-04, label: stat}
+    - {symerror: 1.535439e-02, label: 'full syst.'}
+    - {symerror: 4.181481e-03, label: 'unc. syst.'}
+    value: 1.991173e-01
+  - errors:
+    - {symerror: 7.519947e-04, label: stat}
+    - {symerror: 1.321876e-02, label: 'full syst.'}
+    - {symerror: 3.585610e-03, label: 'unc. syst.'}
+    value: 1.707428e-01
+  - errors:
+    - {symerror: 6.869332e-04, label: stat}
+    - {symerror: 1.120062e-02, label: 'full syst.'}
+    - {symerror: 3.040864e-03, label: 'unc. syst.'}
+    value: 1.448027e-01
+  - errors:
+    - {symerror: 6.426336e-04, label: stat}
+    - {symerror: 9.654855e-03, label: 'full syst.'}
+    - {symerror: 2.622273e-03, label: 'unc. syst.'}
+    value: 1.248699e-01
+  - errors:
+    - {symerror: 5.826483e-04, label: stat}
+    - {symerror: 8.327026e-03, label: 'full syst.'}
+    - {symerror: 2.267254e-03, label: 'unc. syst.'}
+    value: 1.079643e-01
+  - errors:
+    - {symerror: 5.751385e-04, label: stat}
+    - {symerror: 7.177479e-03, label: 'full syst.'}
+    - {symerror: 1.954715e-03, label: 'unc. syst.'}
+    value: 9.308159e-02
+  - errors:
+    - {symerror: 3.491650e-04, label: stat}
+    - {symerror: 5.617174e-03, label: 'full syst.'}
+    - {symerror: 1.524974e-03, label: 'unc. syst.'}
+    value: 7.261778e-02
+  - errors:
+    - {symerror: 3.180853e-04, label: stat}
+    - {symerror: 4.094559e-03, label: 'full syst.'}
+    - {symerror: 1.113661e-03, label: 'unc. syst.'}
+    value: 5.303145e-02
+  - errors:
+    - {symerror: 2.791253e-04, label: stat}
+    - {symerror: 3.003714e-03, label: 'full syst.'}
+    - {symerror: 8.146973e-04, label: 'unc. syst.'}
+    value: 3.879511e-02
+  - errors:
+    - {symerror: 2.436819e-04, label: stat}
+    - {symerror: 2.282305e-03, label: 'full syst.'}
+    - {symerror: 6.082671e-04, label: 'unc. syst.'}
+    value: 2.896510e-02
+  - errors:
+    - {symerror: 2.023330e-04, label: stat}
+    - {symerror: 1.740755e-03, label: 'full syst.'}
+    - {symerror: 4.587878e-04, label: 'unc. syst.'}
+    value: 2.184704e-02
+  - errors:
+    - {symerror: 1.589709e-04, label: stat}
+    - {symerror: 1.433238e-03, label: 'full syst.'}
+    - {symerror: 3.453738e-04, label: 'unc. syst.'}
+    value: 1.637357e-02
+  - errors:
+    - {symerror: 1.353064e-04, label: stat}
+    - {symerror: 1.121114e-03, label: 'full syst.'}
+    - {symerror: 2.579762e-04, label: 'unc. syst.'}
+    value: 1.220675e-02
+  - errors:
+    - {symerror: 1.153976e-04, label: stat}
+    - {symerror: 9.122983e-04, label: 'full syst.'}
+    - {symerror: 1.921186e-04, label: 'unc. syst.'}
+    value: 9.108043e-03
+  - errors:
+    - {symerror: 9.674004e-05, label: stat}
+    - {symerror: 6.813894e-04, label: 'full syst.'}
+    - {symerror: 1.412395e-04, label: 'unc. syst.'}
+    value: 6.718750e-03
+  - errors:
+    - {symerror: 7.874644e-05, label: stat}
+    - {symerror: 5.435428e-04, label: 'full syst.'}
+    - {symerror: 1.095324e-04, label: 'unc. syst.'}
+    value: 5.210434e-03
+  - errors:
+    - {symerror: 4.531764e-05, label: stat}
+    - {symerror: 3.328904e-04, label: 'full syst.'}
+    - {symerror: 6.793426e-05, label: 'unc. syst.'}
+    value: 3.201817e-03
+  - errors:
+    - {symerror: 3.159283e-05, label: stat}
+    - {symerror: 1.765206e-04, label: 'full syst.'}
+    - {symerror: 3.790690e-05, label: 'unc. syst.'}
+    value: 1.798893e-03
+  - errors:
+    - {symerror: 2.290749e-05, label: stat}
+    - {symerror: 9.980716e-05, label: 'full syst.'}
+    - {symerror: 2.210559e-05, label: 'unc. syst.'}
+    value: 1.036463e-03
+  - errors:
+    - {symerror: 1.699543e-05, label: stat}
+    - {symerror: 5.948690e-05, label: 'full syst.'}
+    - {symerror: 1.319900e-05, label: 'unc. syst.'}
+    value: 6.263431e-04
+  - errors:
+    - {symerror: 1.265471e-05, label: stat}
+    - {symerror: 4.320190e-05, label: 'full syst.'}
+    - {symerror: 8.664781e-06, label: 'unc. syst.'}
+    value: 4.034858e-04
+  - errors:
+    - {symerror: 1.002196e-05, label: stat}
+    - {symerror: 2.725072e-05, label: 'full syst.'}
+    - {symerror: 5.425582e-06, label: 'unc. syst.'}
+    value: 2.545327e-04
+  - errors:
+    - {symerror: 6.160726e-06, label: stat}
+    - {symerror: 1.652621e-05, label: 'full syst.'}
+    - {symerror: 3.304011e-06, label: 'unc. syst.'}
+    value: 1.543790e-04
+  - errors:
+    - {symerror: 3.513211e-06, label: stat}
+    - {symerror: 6.286128e-06, label: 'full syst.'}
+    - {symerror: 1.278417e-06, label: 'unc. syst.'}
+    value: 5.796106e-05
+  - errors:
+    - {symerror: 2.294493e-06, label: stat}
+    - {symerror: 1.662338e-06, label: 'full syst.'}
+    - {symerror: 3.417236e-07, label: 'unc. syst.'}
+    value: 1.532784e-05
+  - errors:
+    - {symerror: 9.785411e-07, label: stat}
+    - {symerror: 3.191187e-07, label: 'full syst.'}
+    - {symerror: 6.219701e-08, label: 'unc. syst.'}
+    value: 2.708708e-06
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class VI}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 3.353465e-03, label: stat}
+    - {symerror: 3.679924e-02, label: 'full syst.'}
+    - {symerror: 8.693730e-03, label: 'unc. syst.'}
+    value: 3.854100e-01
+  - errors:
+    - {symerror: 2.897891e-03, label: stat}
+    - {symerror: 3.573830e-02, label: 'full syst.'}
+    - {symerror: 9.292260e-03, label: 'unc. syst.'}
+    value: 4.119440e-01
+  - errors:
+    - {symerror: 2.628573e-03, label: stat}
+    - {symerror: 3.283391e-02, label: 'full syst.'}
+    - {symerror: 1.003164e-02, label: 'unc. syst.'}
+    value: 4.447221e-01
+  - errors:
+    - {symerror: 1.447870e-03, label: stat}
+    - {symerror: 2.854880e-02, label: 'full syst.'}
+    - {symerror: 9.536125e-03, label: 'unc. syst.'}
+    value: 4.538219e-01
+  - errors:
+    - {symerror: 1.280509e-03, label: stat}
+    - {symerror: 2.877477e-02, label: 'full syst.'}
+    - {symerror: 9.559093e-03, label: 'unc. syst.'}
+    value: 4.549141e-01
+  - errors:
+    - {symerror: 1.214958e-03, label: stat}
+    - {symerror: 2.696125e-02, label: 'full syst.'}
+    - {symerror: 9.452856e-03, label: 'unc. syst.'}
+    value: 4.498454e-01
+  - errors:
+    - {symerror: 1.195239e-03, label: stat}
+    - {symerror: 2.798034e-02, label: 'full syst.'}
+    - {symerror: 9.253978e-03, label: 'unc. syst.'}
+    value: 4.403674e-01
+  - errors:
+    - {symerror: 1.261700e-03, label: stat}
+    - {symerror: 3.921096e-02, label: 'full syst.'}
+    - {symerror: 9.350461e-03, label: 'unc. syst.'}
+    value: 4.452488e-01
+  - errors:
+    - {symerror: 1.307788e-03, label: stat}
+    - {symerror: 3.715422e-02, label: 'full syst.'}
+    - {symerror: 9.075189e-03, label: 'unc. syst.'}
+    value: 4.321417e-01
+  - errors:
+    - {symerror: 1.384051e-03, label: stat}
+    - {symerror: 3.475324e-02, label: 'full syst.'}
+    - {symerror: 8.812813e-03, label: 'unc. syst.'}
+    value: 4.196481e-01
+  - errors:
+    - {symerror: 1.405695e-03, label: stat}
+    - {symerror: 3.313014e-02, label: 'full syst.'}
+    - {symerror: 8.552269e-03, label: 'unc. syst.'}
+    value: 4.072424e-01
+  - errors:
+    - {symerror: 1.479977e-03, label: stat}
+    - {symerror: 3.119878e-02, label: 'full syst.'}
+    - {symerror: 8.207850e-03, label: 'unc. syst.'}
+    value: 3.908419e-01
+  - errors:
+    - {symerror: 1.350162e-03, label: stat}
+    - {symerror: 2.698551e-02, label: 'full syst.'}
+    - {symerror: 7.275289e-03, label: 'unc. syst.'}
+    value: 3.464315e-01
+  - errors:
+    - {symerror: 1.352951e-03, label: stat}
+    - {symerror: 2.590589e-02, label: 'full syst.'}
+    - {symerror: 6.915612e-03, label: 'unc. syst.'}
+    value: 3.293057e-01
+  - errors:
+    - {symerror: 8.587939e-04, label: stat}
+    - {symerror: 2.227779e-02, label: 'full syst.'}
+    - {symerror: 6.054442e-03, label: 'unc. syst.'}
+    value: 2.883040e-01
+  - errors:
+    - {symerror: 7.846458e-04, label: stat}
+    - {symerror: 1.902459e-02, label: 'full syst.'}
+    - {symerror: 5.184123e-03, label: 'unc. syst.'}
+    value: 2.468614e-01
+  - errors:
+    - {symerror: 7.428201e-04, label: stat}
+    - {symerror: 1.649963e-02, label: 'full syst.'}
+    - {symerror: 4.499824e-03, label: 'unc. syst.'}
+    value: 2.142764e-01
+  - errors:
+    - {symerror: 6.837285e-04, label: stat}
+    - {symerror: 1.416794e-02, label: 'full syst.'}
+    - {symerror: 3.848915e-03, label: 'unc. syst.'}
+    value: 1.832811e-01
+  - errors:
+    - {symerror: 6.224330e-04, label: stat}
+    - {symerror: 1.212526e-02, label: 'full syst.'}
+    - {symerror: 3.303365e-03, label: 'unc. syst.'}
+    value: 1.573027e-01
+  - errors:
+    - {symerror: 5.754291e-04, label: stat}
+    - {symerror: 1.031672e-02, label: 'full syst.'}
+    - {symerror: 2.795853e-03, label: 'unc. syst.'}
+    value: 1.331356e-01
+  - errors:
+    - {symerror: 5.206626e-04, label: stat}
+    - {symerror: 8.772887e-03, label: 'full syst.'}
+    - {symerror: 2.381152e-03, label: 'unc. syst.'}
+    value: 1.133880e-01
+  - errors:
+    - {symerror: 4.754397e-04, label: stat}
+    - {symerror: 7.476098e-03, label: 'full syst.'}
+    - {symerror: 2.032966e-03, label: 'unc. syst.'}
+    value: 9.680784e-02
+  - errors:
+    - {symerror: 4.367104e-04, label: stat}
+    - {symerror: 6.335534e-03, label: 'full syst.'}
+    - {symerror: 1.722142e-03, label: 'unc. syst.'}
+    value: 8.200672e-02
+  - errors:
+    - {symerror: 4.025843e-04, label: stat}
+    - {symerror: 5.392353e-03, label: 'full syst.'}
+    - {symerror: 1.468040e-03, label: 'unc. syst.'}
+    value: 6.990663e-02
+  - errors:
+    - {symerror: 2.511663e-04, label: stat}
+    - {symerror: 4.219131e-03, label: 'full syst.'}
+    - {symerror: 1.144183e-03, label: 'unc. syst.'}
+    value: 5.448489e-02
+  - errors:
+    - {symerror: 2.229259e-04, label: stat}
+    - {symerror: 3.078975e-03, label: 'full syst.'}
+    - {symerror: 8.354239e-04, label: 'unc. syst.'}
+    value: 3.978209e-02
+  - errors:
+    - {symerror: 1.994722e-04, label: stat}
+    - {symerror: 2.223733e-03, label: 'full syst.'}
+    - {symerror: 6.024588e-04, label: 'unc. syst.'}
+    value: 2.868851e-02
+  - errors:
+    - {symerror: 1.623205e-04, label: stat}
+    - {symerror: 1.647394e-03, label: 'full syst.'}
+    - {symerror: 4.425248e-04, label: 'unc. syst.'}
+    value: 2.107261e-02
+  - errors:
+    - {symerror: 1.359252e-04, label: stat}
+    - {symerror: 1.256377e-03, label: 'full syst.'}
+    - {symerror: 3.295228e-04, label: 'unc. syst.'}
+    value: 1.569156e-02
+  - errors:
+    - {symerror: 1.084149e-04, label: stat}
+    - {symerror: 9.882514e-04, label: 'full syst.'}
+    - {symerror: 2.486557e-04, label: 'unc. syst.'}
+    value: 1.178456e-02
+  - errors:
+    - {symerror: 9.259172e-05, label: stat}
+    - {symerror: 8.242096e-04, label: 'full syst.'}
+    - {symerror: 1.871136e-04, label: 'unc. syst.'}
+    value: 8.842832e-03
+  - errors:
+    - {symerror: 7.635141e-05, label: stat}
+    - {symerror: 6.512084e-04, label: 'full syst.'}
+    - {symerror: 1.378207e-04, label: 'unc. syst.'}
+    value: 6.507860e-03
+  - errors:
+    - {symerror: 6.357944e-05, label: stat}
+    - {symerror: 5.157369e-04, label: 'full syst.'}
+    - {symerror: 1.022934e-04, label: 'unc. syst.'}
+    value: 4.829532e-03
+  - errors:
+    - {symerror: 4.784831e-05, label: stat}
+    - {symerror: 3.714448e-04, label: 'full syst.'}
+    - {symerror: 7.475109e-05, label: 'unc. syst.'}
+    value: 3.543766e-03
+  - errors:
+    - {symerror: 2.793108e-05, label: stat}
+    - {symerror: 2.414265e-04, label: 'full syst.'}
+    - {symerror: 4.766438e-05, label: 'unc. syst.'}
+    value: 2.254380e-03
+  - errors:
+    - {symerror: 1.907042e-05, label: stat}
+    - {symerror: 1.325217e-04, label: 'full syst.'}
+    - {symerror: 2.590307e-05, label: 'unc. syst.'}
+    value: 1.225597e-03
+  - errors:
+    - {symerror: 1.402782e-05, label: stat}
+    - {symerror: 7.287712e-05, label: 'full syst.'}
+    - {symerror: 1.528865e-05, label: 'unc. syst.'}
+    value: 7.229918e-04
+  - errors:
+    - {symerror: 1.057523e-05, label: stat}
+    - {symerror: 4.505756e-05, label: 'full syst.'}
+    - {symerror: 9.479861e-06, label: 'unc. syst.'}
+    value: 4.474100e-04
+  - errors:
+    - {symerror: 7.839768e-06, label: stat}
+    - {symerror: 3.069445e-05, label: 'full syst.'}
+    - {symerror: 6.040298e-06, label: 'unc. syst.'}
+    value: 2.863101e-04
+  - errors:
+    - {symerror: 6.393722e-06, label: stat}
+    - {symerror: 2.044751e-05, label: 'full syst.'}
+    - {symerror: 4.026197e-06, label: 'unc. syst.'}
+    value: 1.907463e-04
+  - errors:
+    - {symerror: 3.902164e-06, label: stat}
+    - {symerror: 1.218261e-05, label: 'full syst.'}
+    - {symerror: 2.418045e-06, label: 'unc. syst.'}
+    value: 1.136592e-04
+  - errors:
+    - {symerror: 2.128907e-06, label: stat}
+    - {symerror: 4.155921e-06, label: 'full syst.'}
+    - {symerror: 8.411315e-07, label: 'unc. syst.'}
+    value: 3.827223e-05
+  - errors:
+    - {symerror: 1.051699e-06, label: stat}
+    - {symerror: 1.239212e-06, label: 'full syst.'}
+    - {symerror: 2.515429e-07, label: 'unc. syst.'}
+    value: 1.141224e-05
+  - errors:
+    - {symerror: 4.209486e-07, label: stat}
+    - {symerror: 2.676169e-07, label: 'full syst.'}
+    - {symerror: 5.299478e-08, label: 'unc. syst.'}
+    value: 2.337810e-06
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class VII}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 3.087139e-03, label: stat}
+    - {symerror: 3.133478e-02, label: 'full syst.'}
+    - {symerror: 7.197963e-03, label: 'unc. syst.'}
+    value: 3.287780e-01
+  - errors:
+    - {symerror: 2.686592e-03, label: stat}
+    - {symerror: 3.062427e-02, label: 'full syst.'}
+    - {symerror: 7.744200e-03, label: 'unc. syst.'}
+    value: 3.537283e-01
+  - errors:
+    - {symerror: 2.425845e-03, label: stat}
+    - {symerror: 2.784653e-02, label: 'full syst.'}
+    - {symerror: 8.281463e-03, label: 'unc. syst.'}
+    value: 3.782686e-01
+  - errors:
+    - {symerror: 1.332686e-03, label: stat}
+    - {symerror: 2.425350e-02, label: 'full syst.'}
+    - {symerror: 8.111743e-03, label: 'unc. syst.'}
+    value: 3.860126e-01
+  - errors:
+    - {symerror: 1.174925e-03, label: stat}
+    - {symerror: 2.431513e-02, label: 'full syst.'}
+    - {symerror: 8.087287e-03, label: 'unc. syst.'}
+    value: 3.848313e-01
+  - errors:
+    - {symerror: 1.112171e-03, label: stat}
+    - {symerror: 2.260489e-02, label: 'full syst.'}
+    - {symerror: 7.938023e-03, label: 'unc. syst.'}
+    value: 3.776955e-01
+  - errors:
+    - {symerror: 1.081127e-03, label: stat}
+    - {symerror: 2.331138e-02, label: 'full syst.'}
+    - {symerror: 7.723426e-03, label: 'unc. syst.'}
+    value: 3.674621e-01
+  - errors:
+    - {symerror: 1.092472e-03, label: stat}
+    - {symerror: 3.243176e-02, label: 'full syst.'}
+    - {symerror: 7.734379e-03, label: 'unc. syst.'}
+    value: 3.682967e-01
+  - errors:
+    - {symerror: 1.122466e-03, label: stat}
+    - {symerror: 3.042232e-02, label: 'full syst.'}
+    - {symerror: 7.435077e-03, label: 'unc. syst.'}
+    value: 3.540451e-01
+  - errors:
+    - {symerror: 1.140876e-03, label: stat}
+    - {symerror: 2.830596e-02, label: 'full syst.'}
+    - {symerror: 7.205968e-03, label: 'unc. syst.'}
+    value: 3.431359e-01
+  - errors:
+    - {symerror: 1.177172e-03, label: stat}
+    - {symerror: 2.670255e-02, label: 'full syst.'}
+    - {symerror: 6.898721e-03, label: 'unc. syst.'}
+    value: 3.285056e-01
+  - errors:
+    - {symerror: 1.217344e-03, label: stat}
+    - {symerror: 2.502767e-02, label: 'full syst.'}
+    - {symerror: 6.593605e-03, label: 'unc. syst.'}
+    value: 3.139768e-01
+  - errors:
+    - {symerror: 1.083268e-03, label: stat}
+    - {symerror: 2.138866e-02, label: 'full syst.'}
+    - {symerror: 5.766837e-03, label: 'unc. syst.'}
+    value: 2.746051e-01
+  - errors:
+    - {symerror: 1.083834e-03, label: stat}
+    - {symerror: 2.031678e-02, label: 'full syst.'}
+    - {symerror: 5.421682e-03, label: 'unc. syst.'}
+    value: 2.581703e-01
+  - errors:
+    - {symerror: 6.776782e-04, label: stat}
+    - {symerror: 1.742330e-02, label: 'full syst.'}
+    - {symerror: 4.735695e-03, label: 'unc. syst.'}
+    value: 2.255077e-01
+  - errors:
+    - {symerror: 6.106274e-04, label: stat}
+    - {symerror: 1.461073e-02, label: 'full syst.'}
+    - {symerror: 3.982019e-03, label: 'unc. syst.'}
+    value: 1.896191e-01
+  - errors:
+    - {symerror: 5.619225e-04, label: stat}
+    - {symerror: 1.240824e-02, label: 'full syst.'}
+    - {symerror: 3.386451e-03, label: 'unc. syst.'}
+    value: 1.612591e-01
+  - errors:
+    - {symerror: 5.160314e-04, label: stat}
+    - {symerror: 1.051552e-02, label: 'full syst.'}
+    - {symerror: 2.857894e-03, label: 'unc. syst.'}
+    value: 1.360899e-01
+  - errors:
+    - {symerror: 4.716367e-04, label: stat}
+    - {symerror: 8.856323e-03, label: 'full syst.'}
+    - {symerror: 2.411490e-03, label: 'unc. syst.'}
+    value: 1.148327e-01
+  - errors:
+    - {symerror: 4.282450e-04, label: stat}
+    - {symerror: 7.451433e-03, label: 'full syst.'}
+    - {symerror: 2.020022e-03, label: 'unc. syst.'}
+    value: 9.619144e-02
+  - errors:
+    - {symerror: 3.786781e-04, label: stat}
+    - {symerror: 6.299535e-03, label: 'full syst.'}
+    - {symerror: 1.712374e-03, label: 'unc. syst.'}
+    value: 8.154157e-02
+  - errors:
+    - {symerror: 3.447445e-04, label: stat}
+    - {symerror: 5.271142e-03, label: 'full syst.'}
+    - {symerror: 1.432670e-03, label: 'unc. syst.'}
+    value: 6.822234e-02
+  - errors:
+    - {symerror: 3.174478e-04, label: stat}
+    - {symerror: 4.444625e-03, label: 'full syst.'}
+    - {symerror: 1.209137e-03, label: 'unc. syst.'}
+    value: 5.757791e-02
+  - errors:
+    - {symerror: 3.027358e-04, label: stat}
+    - {symerror: 3.716138e-03, label: 'full syst.'}
+    - {symerror: 1.011698e-03, label: 'unc. syst.'}
+    value: 4.817608e-02
+  - errors:
+    - {symerror: 1.847703e-04, label: stat}
+    - {symerror: 2.888411e-03, label: 'full syst.'}
+    - {symerror: 7.835032e-04, label: 'unc. syst.'}
+    value: 3.730968e-02
+  - errors:
+    - {symerror: 1.575784e-04, label: stat}
+    - {symerror: 2.046988e-03, label: 'full syst.'}
+    - {symerror: 5.564459e-04, label: 'unc. syst.'}
+    value: 2.649742e-02
+  - errors:
+    - {symerror: 1.445765e-04, label: stat}
+    - {symerror: 1.484034e-03, label: 'full syst.'}
+    - {symerror: 4.025733e-04, label: 'unc. syst.'}
+    value: 1.917016e-02
+  - errors:
+    - {symerror: 1.177430e-04, label: stat}
+    - {symerror: 1.092981e-03, label: 'full syst.'}
+    - {symerror: 2.907037e-04, label: 'unc. syst.'}
+    value: 1.384303e-02
+  - errors:
+    - {symerror: 9.817368e-05, label: stat}
+    - {symerror: 8.307472e-04, label: 'full syst.'}
+    - {symerror: 2.137750e-04, label: 'unc. syst.'}
+    value: 1.017976e-02
+  - errors:
+    - {symerror: 7.680255e-05, label: stat}
+    - {symerror: 7.025622e-04, label: 'full syst.'}
+    - {symerror: 1.626953e-04, label: 'unc. syst.'}
+    value: 7.553520e-03
+  - errors:
+    - {symerror: 6.171036e-05, label: stat}
+    - {symerror: 5.416299e-04, label: 'full syst.'}
+    - {symerror: 1.203583e-04, label: 'unc. syst.'}
+    value: 5.611960e-03
+  - errors:
+    - {symerror: 5.302115e-05, label: stat}
+    - {symerror: 4.292651e-04, label: 'full syst.'}
+    - {symerror: 8.983084e-05, label: 'unc. syst.'}
+    value: 4.181463e-03
+  - errors:
+    - {symerror: 4.579623e-05, label: stat}
+    - {symerror: 3.387256e-04, label: 'full syst.'}
+    - {symerror: 6.679552e-05, label: 'unc. syst.'}
+    value: 3.049751e-03
+  - errors:
+    - {symerror: 3.559784e-05, label: stat}
+    - {symerror: 2.550598e-04, label: 'full syst.'}
+    - {symerror: 4.914496e-05, label: 'unc. syst.'}
+    value: 2.254854e-03
+  - errors:
+    - {symerror: 2.125835e-05, label: stat}
+    - {symerror: 1.597137e-04, label: 'full syst.'}
+    - {symerror: 3.065177e-05, label: 'unc. syst.'}
+    value: 1.388705e-03
+  - errors:
+    - {symerror: 1.461115e-05, label: stat}
+    - {symerror: 8.348834e-05, label: 'full syst.'}
+    - {symerror: 1.644524e-05, label: 'unc. syst.'}
+    value: 7.685716e-04
+  - errors:
+    - {symerror: 1.065080e-05, label: stat}
+    - {symerror: 4.714557e-05, label: 'full syst.'}
+    - {symerror: 9.569611e-06, label: 'unc. syst.'}
+    value: 4.501195e-04
+  - errors:
+    - {symerror: 7.799963e-06, label: stat}
+    - {symerror: 2.776979e-05, label: 'full syst.'}
+    - {symerror: 5.736699e-06, label: 'unc. syst.'}
+    value: 2.687375e-04
+  - errors:
+    - {symerror: 5.832947e-06, label: stat}
+    - {symerror: 1.869987e-05, label: 'full syst.'}
+    - {symerror: 3.742928e-06, label: 'unc. syst.'}
+    value: 1.750635e-04
+  - errors:
+    - {symerror: 4.618142e-06, label: stat}
+    - {symerror: 1.190545e-05, label: 'full syst.'}
+    - {symerror: 2.488511e-06, label: 'unc. syst.'}
+    value: 1.114659e-04
+  - errors:
+    - {symerror: 2.844581e-06, label: stat}
+    - {symerror: 7.019031e-06, label: 'full syst.'}
+    - {symerror: 1.481991e-06, label: 'unc. syst.'}
+    value: 6.572376e-05
+  - errors:
+    - {symerror: 1.660653e-06, label: stat}
+    - {symerror: 2.705061e-06, label: 'full syst.'}
+    - {symerror: 5.639623e-07, label: 'unc. syst.'}
+    value: 2.499963e-05
+  - errors:
+    - {symerror: 8.118289e-07, label: stat}
+    - {symerror: 7.303096e-07, label: 'full syst.'}
+    - {symerror: 1.538446e-07, label: 'unc. syst.'}
+    value: 6.749507e-06
+  - errors:
+    - {symerror: 3.485362e-07, label: stat}
+    - {symerror: 1.742617e-07, label: 'full syst.'}
+    - {symerror: 3.475951e-08, label: 'unc. syst.'}
+    value: 1.467506e-06
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class VIII}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 2.847583e-03, label: stat}
+    - {symerror: 2.699653e-02, label: 'full syst.'}
+    - {symerror: 6.527172e-03, label: 'unc. syst.'}
+    value: 2.819764e-01
+  - errors:
+    - {symerror: 2.472457e-03, label: stat}
+    - {symerror: 2.637854e-02, label: 'full syst.'}
+    - {symerror: 7.017980e-03, label: 'unc. syst.'}
+    value: 3.031795e-01
+  - errors:
+    - {symerror: 2.241731e-03, label: stat}
+    - {symerror: 2.406061e-02, label: 'full syst.'}
+    - {symerror: 7.512724e-03, label: 'unc. syst.'}
+    value: 3.245527e-01
+  - errors:
+    - {symerror: 1.206437e-03, label: stat}
+    - {symerror: 2.055193e-02, label: 'full syst.'}
+    - {symerror: 6.852040e-03, label: 'unc. syst.'}
+    value: 3.260837e-01
+  - errors:
+    - {symerror: 1.050015e-03, label: stat}
+    - {symerror: 2.046135e-02, label: 'full syst.'}
+    - {symerror: 6.783331e-03, label: 'unc. syst.'}
+    value: 3.228037e-01
+  - errors:
+    - {symerror: 9.932030e-04, label: stat}
+    - {symerror: 1.888582e-02, label: 'full syst.'}
+    - {symerror: 6.609907e-03, label: 'unc. syst.'}
+    value: 3.145425e-01
+  - errors:
+    - {symerror: 9.570558e-04, label: stat}
+    - {symerror: 1.929166e-02, label: 'full syst.'}
+    - {symerror: 6.367101e-03, label: 'unc. syst.'}
+    value: 3.029760e-01
+  - errors:
+    - {symerror: 9.462293e-04, label: stat}
+    - {symerror: 2.676707e-02, label: 'full syst.'}
+    - {symerror: 6.386804e-03, label: 'unc. syst.'}
+    value: 3.041291e-01
+  - errors:
+    - {symerror: 9.579522e-04, label: stat}
+    - {symerror: 2.481112e-02, label: 'full syst.'}
+    - {symerror: 6.068122e-03, label: 'unc. syst.'}
+    value: 2.889545e-01
+  - errors:
+    - {symerror: 9.669524e-04, label: stat}
+    - {symerror: 2.282040e-02, label: 'full syst.'}
+    - {symerror: 5.809549e-03, label: 'unc. syst.'}
+    value: 2.766420e-01
+  - errors:
+    - {symerror: 9.738185e-04, label: stat}
+    - {symerror: 2.134433e-02, label: 'full syst.'}
+    - {symerror: 5.517775e-03, label: 'unc. syst.'}
+    value: 2.627485e-01
+  - errors:
+    - {symerror: 9.980792e-04, label: stat}
+    - {symerror: 1.977801e-02, label: 'full syst.'}
+    - {symerror: 5.219792e-03, label: 'unc. syst.'}
+    value: 2.485591e-01
+  - errors:
+    - {symerror: 9.326633e-04, label: stat}
+    - {symerror: 1.702798e-02, label: 'full syst.'}
+    - {symerror: 4.578630e-03, label: 'unc. syst.'}
+    value: 2.180265e-01
+  - errors:
+    - {symerror: 9.151614e-04, label: stat}
+    - {symerror: 1.597442e-02, label: 'full syst.'}
+    - {symerror: 4.255972e-03, label: 'unc. syst.'}
+    value: 2.026626e-01
+  - errors:
+    - {symerror: 5.394370e-04, label: stat}
+    - {symerror: 1.344249e-02, label: 'full syst.'}
+    - {symerror: 3.652065e-03, label: 'unc. syst.'}
+    value: 1.739070e-01
+  - errors:
+    - {symerror: 4.937228e-04, label: stat}
+    - {symerror: 1.113615e-02, label: 'full syst.'}
+    - {symerror: 3.031624e-03, label: 'unc. syst.'}
+    value: 1.443626e-01
+  - errors:
+    - {symerror: 4.347342e-04, label: stat}
+    - {symerror: 9.307972e-03, label: 'full syst.'}
+    - {symerror: 2.539845e-03, label: 'unc. syst.'}
+    value: 1.209448e-01
+  - errors:
+    - {symerror: 3.827652e-04, label: stat}
+    - {symerror: 7.732853e-03, label: 'full syst.'}
+    - {symerror: 2.103546e-03, label: 'unc. syst.'}
+    value: 1.001687e-01
+  - errors:
+    - {symerror: 3.527737e-04, label: stat}
+    - {symerror: 6.469311e-03, label: 'full syst.'}
+    - {symerror: 1.762960e-03, label: 'unc. syst.'}
+    value: 8.395039e-02
+  - errors:
+    - {symerror: 3.165579e-04, label: stat}
+    - {symerror: 5.332247e-03, label: 'full syst.'}
+    - {symerror: 1.445886e-03, label: 'unc. syst.'}
+    value: 6.885167e-02
+  - errors:
+    - {symerror: 2.795032e-04, label: stat}
+    - {symerror: 4.396818e-03, label: 'full syst.'}
+    - {symerror: 1.194915e-03, label: 'unc. syst.'}
+    value: 5.690068e-02
+  - errors:
+    - {symerror: 2.588838e-04, label: stat}
+    - {symerror: 3.693083e-03, label: 'full syst.'}
+    - {symerror: 1.004908e-03, label: 'unc. syst.'}
+    value: 4.785273e-02
+  - errors:
+    - {symerror: 2.273755e-04, label: stat}
+    - {symerror: 3.090806e-03, label: 'full syst.'}
+    - {symerror: 8.419129e-04, label: 'unc. syst.'}
+    value: 4.009108e-02
+  - errors:
+    - {symerror: 2.209184e-04, label: stat}
+    - {symerror: 2.568045e-03, label: 'full syst.'}
+    - {symerror: 6.980498e-04, label: 'unc. syst.'}
+    value: 3.324046e-02
+  - errors:
+    - {symerror: 1.323292e-04, label: stat}
+    - {symerror: 1.962472e-03, label: 'full syst.'}
+    - {symerror: 5.319827e-04, label: 'unc. syst.'}
+    value: 2.533251e-02
+  - errors:
+    - {symerror: 1.195036e-04, label: stat}
+    - {symerror: 1.375175e-03, label: 'full syst.'}
+    - {symerror: 3.734323e-04, label: 'unc. syst.'}
+    value: 1.778249e-02
+  - errors:
+    - {symerror: 1.060821e-04, label: stat}
+    - {symerror: 9.764695e-04, label: 'full syst.'}
+    - {symerror: 2.635743e-04, label: 'unc. syst.'}
+    value: 1.255115e-02
+  - errors:
+    - {symerror: 7.680114e-05, label: stat}
+    - {symerror: 7.134984e-04, label: 'full syst.'}
+    - {symerror: 1.915160e-04, label: 'unc. syst.'}
+    value: 9.119810e-03
+  - errors:
+    - {symerror: 6.822355e-05, label: stat}
+    - {symerror: 5.332709e-04, label: 'full syst.'}
+    - {symerror: 1.376329e-04, label: 'unc. syst.'}
+    value: 6.553947e-03
+  - errors:
+    - {symerror: 5.256341e-05, label: stat}
+    - {symerror: 4.343973e-04, label: 'full syst.'}
+    - {symerror: 1.062325e-04, label: 'unc. syst.'}
+    value: 4.850421e-03
+  - errors:
+    - {symerror: 4.216469e-05, label: stat}
+    - {symerror: 3.565362e-04, label: 'full syst.'}
+    - {symerror: 7.904895e-05, label: 'unc. syst.'}
+    value: 3.511236e-03
+  - errors:
+    - {symerror: 3.776869e-05, label: stat}
+    - {symerror: 2.870643e-04, label: 'full syst.'}
+    - {symerror: 5.872186e-05, label: 'unc. syst.'}
+    value: 2.682080e-03
+  - errors:
+    - {symerror: 3.408726e-05, label: stat}
+    - {symerror: 2.306609e-04, label: 'full syst.'}
+    - {symerror: 4.248848e-05, label: 'unc. syst.'}
+    value: 1.912934e-03
+  - errors:
+    - {symerror: 2.655474e-05, label: stat}
+    - {symerror: 1.768060e-04, label: 'full syst.'}
+    - {symerror: 3.106528e-05, label: 'unc. syst.'}
+    value: 1.431466e-03
+  - errors:
+    - {symerror: 1.664826e-05, label: stat}
+    - {symerror: 1.063964e-04, label: 'full syst.'}
+    - {symerror: 1.958388e-05, label: 'unc. syst.'}
+    value: 9.059906e-04
+  - errors:
+    - {symerror: 1.143668e-05, label: stat}
+    - {symerror: 5.388161e-05, label: 'full syst.'}
+    - {symerror: 1.116464e-05, label: 'unc. syst.'}
+    value: 4.920510e-04
+  - errors:
+    - {symerror: 8.273630e-06, label: stat}
+    - {symerror: 2.986779e-05, label: 'full syst.'}
+    - {symerror: 6.191138e-06, label: 'unc. syst.'}
+    value: 2.882304e-04
+  - errors:
+    - {symerror: 5.975754e-06, label: stat}
+    - {symerror: 1.842180e-05, label: 'full syst.'}
+    - {symerror: 3.587957e-06, label: 'unc. syst.'}
+    value: 1.646254e-04
+  - errors:
+    - {symerror: 4.219756e-06, label: stat}
+    - {symerror: 1.066405e-05, label: 'full syst.'}
+    - {symerror: 2.314745e-06, label: 'unc. syst.'}
+    value: 1.002491e-04
+  - errors:
+    - {symerror: 3.599815e-06, label: stat}
+    - {symerror: 7.579076e-06, label: 'full syst.'}
+    - {symerror: 1.606149e-06, label: 'unc. syst.'}
+    value: 7.125502e-05
+  - errors:
+    - {symerror: 2.092214e-06, label: stat}
+    - {symerror: 4.079222e-06, label: 'full syst.'}
+    - {symerror: 9.400210e-07, label: 'unc. syst.'}
+    value: 3.835543e-05
+  - errors:
+    - {symerror: 1.323724e-06, label: stat}
+    - {symerror: 1.773255e-06, label: 'full syst.'}
+    - {symerror: 3.867587e-07, label: 'unc. syst.'}
+    value: 1.645453e-05
+  - errors:
+    - {symerror: 6.860735e-07, label: stat}
+    - {symerror: 5.348794e-07, label: 'full syst.'}
+    - {symerror: 1.177570e-07, label: 'unc. syst.'}
+    value: 4.963395e-06
+  - errors:
+    - {symerror: 2.316521e-07, label: stat}
+    - {symerror: 8.816190e-08, label: 'full syst.'}
+    - {symerror: 1.918482e-08, label: 'unc. syst.'}
+    value: 7.776550e-07
+- header: {name: '$\frac{1}{N_{evt}}\frac{d^2N}{dydp_{T}}$ (GeV/c)$^{-1}$'}
+  qualifiers:
+  - {name: Mutliplicity, value: V0M Class IX}
+  - {name: RE, value: 'P P --> ($p + \bar{p}$) + $X$'}
+  - {name: SQRT(S), value: 13000.0 GEV}
+  - {name: YRAP(CM), value: '$-0.5 < y < 0.5$'}
+  values:
+  - errors:
+    - {symerror: 1.739470e-03, label: stat}
+    - {symerror: 2.084162e-02, label: 'full syst.'}
+    - {symerror: 4.900508e-03, label: 'unc. syst.'}
+    value: 2.182534e-01
+  - errors:
+    - {symerror: 1.506852e-03, label: stat}
+    - {symerror: 2.032687e-02, label: 'full syst.'}
+    - {symerror: 5.260683e-03, label: 'unc. syst.'}
+    value: 2.342945e-01
+  - errors:
+    - {symerror: 1.344114e-03, label: stat}
+    - {symerror: 1.814988e-02, label: 'full syst.'}
+    - {symerror: 5.519295e-03, label: 'unc. syst.'}
+    value: 2.458122e-01
+  - errors:
+    - {symerror: 7.441081e-04, label: stat}
+    - {symerror: 1.562396e-02, label: 'full syst.'}
+    - {symerror: 5.218795e-03, label: 'unc. syst.'}
+    value: 2.483628e-01
+  - errors:
+    - {symerror: 6.571826e-04, label: stat}
+    - {symerror: 1.549495e-02, label: 'full syst.'}
+    - {symerror: 5.146255e-03, label: 'unc. syst.'}
+    value: 2.449095e-01
+  - errors:
+    - {symerror: 6.111296e-04, label: stat}
+    - {symerror: 1.409047e-02, label: 'full syst.'}
+    - {symerror: 4.940029e-03, label: 'unc. syst.'}
+    value: 2.350869e-01
+  - errors:
+    - {symerror: 5.900312e-04, label: stat}
+    - {symerror: 1.422680e-02, label: 'full syst.'}
+    - {symerror: 4.704946e-03, label: 'unc. syst.'}
+    value: 2.238910e-01
+  - errors:
+    - {symerror: 6.268363e-04, label: stat}
+    - {symerror: 1.957718e-02, label: 'full syst.'}
+    - {symerror: 4.672911e-03, label: 'unc. syst.'}
+    value: 2.225181e-01
+  - errors:
+    - {symerror: 6.524788e-04, label: stat}
+    - {symerror: 1.805819e-02, label: 'full syst.'}
+    - {symerror: 4.407504e-03, label: 'unc. syst.'}
+    value: 2.098798e-01
+  - errors:
+    - {symerror: 6.391872e-04, label: stat}
+    - {symerror: 1.626037e-02, label: 'full syst.'}
+    - {symerror: 4.138128e-03, label: 'unc. syst.'}
+    value: 1.970527e-01
+  - errors:
+    - {symerror: 6.216902e-04, label: stat}
+    - {symerror: 1.496978e-02, label: 'full syst.'}
+    - {symerror: 3.877645e-03, label: 'unc. syst.'}
+    value: 1.846490e-01
+  - errors:
+    - {symerror: 6.350020e-04, label: stat}
+    - {symerror: 1.369801e-02, label: 'full syst.'}
+    - {symerror: 3.617845e-03, label: 'unc. syst.'}
+    value: 1.722776e-01
+  - errors:
+    - {symerror: 5.772498e-04, label: stat}
+    - {symerror: 1.146621e-02, label: 'full syst.'}
+    - {symerror: 3.092377e-03, label: 'unc. syst.'}
+    value: 1.472550e-01
+  - errors:
+    - {symerror: 5.554482e-04, label: stat}
+    - {symerror: 1.065722e-02, label: 'full syst.'}
+    - {symerror: 2.847711e-03, label: 'unc. syst.'}
+    value: 1.356045e-01
+  - errors:
+    - {symerror: 3.470406e-04, label: stat}
+    - {symerror: 8.869120e-03, label: 'full syst.'}
+    - {symerror: 2.410417e-03, label: 'unc. syst.'}
+    value: 1.147815e-01
+  - errors:
+    - {symerror: 2.985893e-04, label: stat}
+    - {symerror: 7.118874e-03, label: 'full syst.'}
+    - {symerror: 1.940239e-03, label: 'unc. syst.'}
+    value: 9.239224e-02
+  - errors:
+    - {symerror: 2.686098e-04, label: stat}
+    - {symerror: 5.831310e-03, label: 'full syst.'}
+    - {symerror: 1.590886e-03, label: 'unc. syst.'}
+    value: 7.575642e-02
+  - errors:
+    - {symerror: 2.354840e-04, label: stat}
+    - {symerror: 4.759946e-03, label: 'full syst.'}
+    - {symerror: 1.294138e-03, label: 'unc. syst.'}
+    value: 6.162559e-02
+  - errors:
+    - {symerror: 2.062494e-04, label: stat}
+    - {symerror: 3.871886e-03, label: 'full syst.'}
+    - {symerror: 1.055405e-03, label: 'unc. syst.'}
+    value: 5.025734e-02
+  - errors:
+    - {symerror: 1.795916e-04, label: stat}
+    - {symerror: 3.159082e-03, label: 'full syst.'}
+    - {symerror: 8.577775e-04, label: 'unc. syst.'}
+    value: 4.084654e-02
+  - errors:
+    - {symerror: 1.557092e-04, label: stat}
+    - {symerror: 2.553850e-03, label: 'full syst.'}
+    - {symerror: 6.942201e-04, label: 'unc. syst.'}
+    value: 3.305810e-02
+  - errors:
+    - {symerror: 1.392482e-04, label: stat}
+    - {symerror: 2.086007e-03, label: 'full syst.'}
+    - {symerror: 5.668897e-04, label: 'unc. syst.'}
+    value: 2.699475e-02
+  - errors:
+    - {symerror: 1.218917e-04, label: stat}
+    - {symerror: 1.702307e-03, label: 'full syst.'}
+    - {symerror: 4.633028e-04, label: 'unc. syst.'}
+    value: 2.206204e-02
+  - errors:
+    - {symerror: 1.111517e-04, label: stat}
+    - {symerror: 1.427510e-03, label: 'full syst.'}
+    - {symerror: 3.888329e-04, label: 'unc. syst.'}
+    value: 1.851585e-02
+  - errors:
+    - {symerror: 6.877196e-05, label: stat}
+    - {symerror: 1.073547e-03, label: 'full syst.'}
+    - {symerror: 2.907655e-04, label: 'unc. syst.'}
+    value: 1.384597e-02
+  - errors:
+    - {symerror: 6.137925e-05, label: stat}
+    - {symerror: 7.305555e-04, label: 'full syst.'}
+    - {symerror: 1.977919e-04, label: 'unc. syst.'}
+    value: 9.418661e-03
+  - errors:
+    - {symerror: 5.247874e-05, label: stat}
+    - {symerror: 5.120094e-04, label: 'full syst.'}
+    - {symerror: 1.383159e-04, label: 'unc. syst.'}
+    value: 6.586473e-03
+  - errors:
+    - {symerror: 4.091100e-05, label: stat}
+    - {symerror: 3.699365e-04, label: 'full syst.'}
+    - {symerror: 9.793223e-05, label: 'unc. syst.'}
+    value: 4.663439e-03
+  - errors:
+    - {symerror: 3.249657e-05, label: stat}
+    - {symerror: 2.777277e-04, label: 'full syst.'}
+    - {symerror: 7.053412e-05, label: 'unc. syst.'}
+    value: 3.358768e-03
+  - errors:
+    - {symerror: 2.592968e-05, label: stat}
+    - {symerror: 2.174378e-04, label: 'full syst.'}
+    - {symerror: 5.623322e-05, label: 'unc. syst.'}
+    value: 2.455455e-03
+  - errors:
+    - {symerror: 2.103902e-05, label: stat}
+    - {symerror: 1.772092e-04, label: 'full syst.'}
+    - {symerror: 4.256477e-05, label: 'unc. syst.'}
+    value: 1.847180e-03
+  - errors:
+    - {symerror: 1.896036e-05, label: stat}
+    - {symerror: 1.463437e-04, label: 'full syst.'}
+    - {symerror: 3.141971e-05, label: 'unc. syst.'}
+    value: 1.349628e-03
+  - errors:
+    - {symerror: 1.677589e-05, label: stat}
+    - {symerror: 1.172952e-04, label: 'full syst.'}
+    - {symerror: 2.308286e-05, label: 'unc. syst.'}
+    value: 9.174662e-04
+  - errors:
+    - {symerror: 1.287382e-05, label: stat}
+    - {symerror: 8.422100e-05, label: 'full syst.'}
+    - {symerror: 1.645744e-05, label: 'unc. syst.'}
+    value: 6.840545e-04
+  - errors:
+    - {symerror: 8.172879e-06, label: stat}
+    - {symerror: 5.044108e-05, label: 'full syst.'}
+    - {symerror: 9.951219e-06, label: 'unc. syst.'}
+    value: 4.255122e-04
+  - errors:
+    - {symerror: 5.533596e-06, label: stat}
+    - {symerror: 2.558023e-05, label: 'full syst.'}
+    - {symerror: 5.451940e-06, label: 'unc. syst.'}
+    value: 2.266862e-04
+  - errors:
+    - {symerror: 4.035880e-06, label: stat}
+    - {symerror: 1.522326e-05, label: 'full syst.'}
+    - {symerror: 3.148209e-06, label: 'unc. syst.'}
+    value: 1.366050e-04
+  - errors:
+    - {symerror: 3.031617e-06, label: stat}
+    - {symerror: 9.550415e-06, label: 'full syst.'}
+    - {symerror: 2.171953e-06, label: 'unc. syst.'}
+    value: 8.561397e-05
+  - errors:
+    - {symerror: 2.184464e-06, label: stat}
+    - {symerror: 5.769093e-06, label: 'full syst.'}
+    - {symerror: 1.320723e-06, label: 'unc. syst.'}
+    value: 5.420443e-05
+  - errors:
+    - {symerror: 1.841555e-06, label: stat}
+    - {symerror: 4.056065e-06, label: 'full syst.'}
+    - {symerror: 8.701113e-07, label: 'unc. syst.'}
+    value: 3.811281e-05
+  - errors:
+    - {symerror: 1.107913e-06, label: stat}
+    - {symerror: 2.307683e-06, label: 'full syst.'}
+    - {symerror: 4.977529e-07, label: 'unc. syst.'}
+    value: 2.168660e-05
+  - errors:
+    - {symerror: 6.372046e-07, label: stat}
+    - {symerror: 8.112132e-07, label: 'full syst.'}
+    - {symerror: 1.986727e-07, label: 'unc. syst.'}
+    value: 7.523514e-06
+  - errors:
+    - {symerror: 2.949612e-07, label: stat}
+    - {symerror: 2.052265e-07, label: 'full syst.'}
+    - {symerror: 5.349594e-08, label: 'unc. syst.'}
+    value: 1.903390e-06
+  - errors:
+    - {symerror: 1.124852e-07, label: stat}
+    - {symerror: 3.834474e-08, label: 'full syst.'}
+    - {symerror: 9.998536e-09, label: 'unc. syst.'}
+    value: 3.228078e-07

@@ -10,7 +10,8 @@ Measures are represented as **Dirac combs** in the space M(ℝ) (predual C₀(�
 Lagrangian simulation. Convergence is measured with **RKHS distances (MMD)** and the
 **Wasserstein metric W₁**. The goal is to study **ergodicity** (Birkhoff).
 
-> The documentation is in English. Code comments, docstrings and the output of the scripts are in German.
+> Everything is in English: the documentation, docstrings, comments, error messages, script output and
+> figure labels.
 
 <!-- --8<-- [start:overview] -->
 <!-- Section from here to [end:overview] is also shown in the MkDocs docs (docs/overview.md): use only absolute links -->

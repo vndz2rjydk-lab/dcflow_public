@@ -11,7 +11,7 @@ G = ld.LogDiffusionResetGenerator(k=1.0, lam=0.5, alpha0=1.0, D=0.1, sign=1)
 
 @pytest.fixture(scope="module")
 def small():
-    """Kleiner Kasten, dichte Matrixrechnungen sind hier gut konditioniert."""
+    """Small box, dense matrix computations are well conditioned here."""
     return YosidaSolver(G, N=81, L1=1.0, L2=1.0)
 
 
@@ -62,7 +62,7 @@ def test_stationary_measure(sign, L1, L2):
     assert w.sum() == pytest.approx(1.0, abs=1e-9) and w.min() > 0
     core = (s.x > s.x[0] + 3) & (s.x < s.x[-1] - 3)
     assert np.allclose(w[core] / s.h, ld.stationary_log_density_ld(g, s.x[core]), rtol=5e-3)
-    # Masse bei 0 und ∞: Wahrscheinlichkeit, den Rand vor dem Reset zu erreichen
+    # mass at 0 and ∞: probability of reaching the boundary before the reset
     assert w[-1] == pytest.approx(np.exp(g.r_minus * (s.x[-1] - g.x0)), rel=5e-3)
     assert w[0] == pytest.approx(np.exp(g.r_plus * (s.x[0] - g.x0)), rel=5e-3)
     for nu in (0.3, 5.0):

@@ -24,7 +24,7 @@ def test_resolvent_matches_dense():
     s = PlanarYosidaSolver(G, J=30, M=3)
     minus_T = np.diag(s._diag) - np.diag(s._lower, -1) - np.diag(s._upper, 1)
     row = np.zeros(s.n)
-    row[-(s.J + 1):] = 1.0                                        # Masse
+    row[-(s.J + 1):] = 1.0                                        # mass
     assert np.abs(row @ minus_T).max() < 1e-9
     H = minus_T + LAM * np.eye(s.n) - LAM * np.outer(s.source, row)
     U = np.column_stack([s.project(packet(-0.3, 0.4)), s.infinity()])
@@ -83,7 +83,7 @@ def test_pareto_tail_for_outward_drift():
     g = PlanarDiffusionResetGenerator(K, OMEGA, LAM, 0.05, sign=1, reset_var=0.01)
     s = PlanarYosidaSolver(g, J=3000, M=0, R=1e5, stretch=0.5)
     w = s.stationary()
-    tail = np.cumsum(w.real[::-1])[::-1]                          # tail[j]: jenseits edges[j]
+    tail = np.cumsum(w.real[::-1])[::-1]                          # tail[j]: beyond edges[j]
     sel = (s.edges > 10) & (s.edges < 1e4)
     assert np.polyfit(np.log(s.edges[sel]), np.log(tail[sel]), 1)[0] == pytest.approx(-LAM / K, rel=1e-2)
     assert s.mass(w) == pytest.approx(1.0, abs=1e-9)

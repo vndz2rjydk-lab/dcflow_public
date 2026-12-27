@@ -1,12 +1,12 @@
 # experiments/quantum_wigner_3d.py
-"""Interaktive 3D-Ansicht der Wigner-Funktion W_t(x, y) des Quantenmodells.
+"""Interactive 3D view of the Wigner function W_t(x, y) of the quantum model.
 
-Start im Resetzustand, ρ_0 = |φ0><φ0|, dann ρ_t = e^{Lt} ρ_0 → ρ∞. Dämpfung und Reset
-machen aus dem reinen Zustand ein Gemisch, eine Wellenfunktion ψ_t gibt es für ρ_t
-nicht. Die Wigner-Funktion bestimmt ρ_t vollständig; W < 0 ist nichtklassisch.
+Start in the reset state, ρ_0 = |φ0><φ0|, then ρ_t = e^{Lt} ρ_0 → ρ∞. Damping and reset
+turn the pure state into a mixture, there is no wave function ψ_t for ρ_t.
+The Wigner function determines ρ_t completely; W < 0 is nonclassical.
 
-Ausgabe: results/quantum_wigner_3d.html (läuft offline, braucht plotly zum Erzeugen)
-Ausführen: python experiments/quantum_wigner_3d.py (aus dem Projektwurzelverzeichnis)
+Output: results/quantum_wigner_3d.html (runs offline, needs plotly to generate)
+Run: python experiments/quantum_wigner_3d.py (from the project root)
 """
 import base64
 import json
@@ -25,14 +25,14 @@ from ergodicity_2d import _KEYBOARD_JS
 
 C1, C2 = "#257de0", "#f47230"
 INK, INK2 = "#191919", "#666666"
-W_MAX = 2 / np.pi                 # |W| ≤ 2/π für jeden Zustand
-Z_FLOOR = -0.95                   # Höhe der Karte unter der Fläche
+W_MAX = 2 / np.pi                 # |W| ≤ 2/π for every state
+Z_FLOOR = -0.95                   # height of the map below the surface
 
 
 def wigner_basis(N, x):
-    """Wigner-Funktionen der hermiteschen Basis: W = Σ_{m≤n} Re ρ_mn·R + Im ρ_mn·I.
+    """Wigner functions of the Hermitian basis: W = Σ_{m≤n} Re ρ_mn·R + Im ρ_mn·I.
 
-    W ist linear in ρ. Einmal berechnet, kostet jedes weitere ρ nur ein Matrixprodukt.
+    W is linear in ρ. Once computed, every further ρ costs only a matrix product.
     """
     pairs, R, I = np.triu_indices(N), [], []
     for m, n in zip(*pairs):
@@ -45,7 +45,7 @@ def wigner_basis(N, x):
 
 
 def wigner_frames(g, ts, x, basis):
-    """W_t auf dem Gitter, Form (len(ts), n, n), und Kennzahlen je Zeit."""
+    """W_t on the grid, shape (len(ts), n, n), and key figures per time."""
     s, start = LindbladSolver(g), density(g.reset_state)
     (m, n), R, I = basis
     rhos = np.array([s.evolve(start, t) for t in ts])
@@ -53,17 +53,17 @@ def wigner_frames(g, ts, x, basis):
     W = (c.real @ R + c.imag @ I).reshape(len(ts), x.size, x.size)
     h2 = (x[1] - x[0]) ** 2
 
-    # Kontrollen: Basis gegen direkte Rechnung, Normierung, Ursprung, Schranke, Grenzwert
+    # checks: basis against direct computation, normalization, origin, bound, limit
     mid, o = len(ts) // 3, x.size // 2
     errs = {
-        "Basis": np.abs(W[mid] - qa.wigner(rhos[mid], x, x)).max(),
+        "basis": np.abs(W[mid] - qa.wigner(rhos[mid], x, x)).max(),
         "∫W − 1": np.abs(W.sum(axis=(1, 2)) * h2 - 1).max(),
         "W(0)": max(abs(W[i, o, o] - qa.wigner_origin(r)) for i, r in enumerate(rhos)),
         "|W| − 2/π": max(np.abs(W).max() - W_MAX, 0.0),
     }
     for (key, err), tol in zip(errs.items(), (1e-10, 1e-3, 1e-10, 1e-10)):
         if err > tol:
-            raise RuntimeError(f"Kontrolle {key}: {err:.1e} > {tol:.0e}")
+            raise RuntimeError(f"check {key}: {err:.1e} > {tol:.0e}")
     rest = np.abs(W[-1] - qa.wigner(s.stationary(), x, x)).max()
     stats = [dict(t=float(t), min=float(w.min()), neg=float(np.clip(-w, 0, None).sum() * h2),
                   par=qa.parity(r)) for t, w, r in zip(ts, W, rhos)]
@@ -71,9 +71,9 @@ def wigner_frames(g, ts, x, basis):
 
 
 _PAGE = """<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wigner-Funktion W_t(x, y)</title>
+<title>Wigner function W_t(x, y)</title>
 <style>
  body {margin:0; height:100vh; display:flex; flex-direction:column; background:#fff;
        color:%(ink)s; font:14px system-ui, sans-serif}
@@ -88,19 +88,19 @@ _PAGE = """<!DOCTYPE html>
  #plot {flex:1; min-height:360px} #plot > div {height:100%%}
  footer {padding:0 20px 10px; color:%(ink2)s; font-size:12px}
 </style></head><body>
-<header><h1>Wigner-Funktion W<sub>t</sub>(x, y): gedämpfter Oszillator mit Reset</h1>
-<p>k = %(k)g, ω = %(omega)g. Start im Resetzustand, Relaxation gegen W<sub>∞</sub>.
-Blau: W &gt; 0, orange: W &lt; 0 (nichtklassisch).</p></header>
-<div class="row"><span>Resetzustand</span><span id="states"></span>
-<span>Resetrate</span><span id="rates"></span></div>
+<header><h1>Wigner function W<sub>t</sub>(x, y): damped oscillator with reset</h1>
+<p>k = %(k)g, ω = %(omega)g. Start in the reset state, relaxation towards W<sub>∞</sub>.
+Blue: W &gt; 0, orange: W &lt; 0 (nonclassical).</p></header>
+<div class="row"><span>Reset state</span><span id="states"></span>
+<span>Reset rate</span><span id="rates"></span></div>
 <div class="row"><button id="play">▶ Start</button>
-<input id="time" type="range" min="0" value="0" aria-label="Zeit">
+<input id="time" type="range" min="0" value="0" aria-label="Time">
 <span class="stat" id="s-t"></span><span class="stat" id="s-min"></span>
 <span class="stat" id="s-neg"></span><span class="stat" id="s-par"></span></div>
 <div id="plot">%(plot)s</div>
-<footer>Ziehen: drehen · Scrollen/Pinch: zoomen · Pfeiltasten, +/−, 0: Ansicht ·
-Leertaste: Start/Pause · Der Zeitregler löst frühe Zeiten feiner auf (t ∝ Schritt²).
-Negativität = ∫ max(−W, 0) dx dy.</footer>
+<footer>Drag: rotate · Scroll/pinch: zoom · Arrow keys, +/−, 0: view ·
+Space: start/pause · The time slider resolves early times more finely (t ∝ step²).
+Negativity = ∫ max(−W, 0) dx dy.</footer>
 <script>
 (function () {
 const D =%(data)s;
@@ -115,7 +115,7 @@ function frames(key) {
   }
   return cache[key];
 }
-const num = (v, d) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−').replace('.', ',');
+const num = (v, d) => (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d).replace('-', '−');
 async function draw() {
   if (busy || held) { dirty = true; return; }
   busy = true; dirty = false;
@@ -124,7 +124,7 @@ async function draw() {
   $('time').value = i;
   $('s-t').textContent = 't = ' + num(s.t, 3);
   $('s-min').textContent = 'min W = ' + num(s.min, 3);
-  $('s-neg').textContent = 'Negativität = ' + num(s.neg, 3);
+  $('s-neg').textContent = 'negativity = ' + num(s.neg, 3);
   $('s-par').textContent = '⟨Π⟩ = ' + num(s.par, 3);
   const path = D.paths[state];
   await Plotly.restyle(gd, {z: [Z, floor], surfacecolor: [Z, Z]}, [0, 1]);
@@ -166,11 +166,11 @@ $('play').onclick = () => play(!playing);
 document.addEventListener('keydown', e => {
   if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); play(!playing); }
 });
-// Während des Drehens nicht neu zeichnen, sonst springt die Kamera.
+// Do not redraw while rotating, otherwise the camera jumps.
 gd.addEventListener('pointerdown', () => { held = true; }, true);
 for (const ev of ['pointerup', 'pointercancel'])
   window.addEventListener(ev, () => setTimeout(() => { held = false; if (dirty) draw(); }, 50), true);
-// Erst zeichnen, wenn Plotly.newPlot fertig ist (Gegenstück im post_script).
+// Draw only once Plotly.newPlot has finished (counterpart in post_script).
 if (window.wignerReady) draw(); else window.wignerStart = draw;
 })();
 </script></body></html>
@@ -178,7 +178,7 @@ if (window.wignerReady) draw(); else window.wignerStart = draw;
 
 
 def figure(x, W0):
-    """Plotly-Figur: Fläche W, Karte darunter, klassische Bahn auf der Karte."""
+    """Plotly figure: surface W, map below it, classical path on the map."""
     scale = [[0, "#a8410c"], [0.25, C2], [0.5, "#f2f2f2"], [0.75, C1], [1, "#124a8c"]]
     color = dict(colorscale=scale, cmin=-W_MAX, cmax=W_MAX)
     mesh = dict(show=True, color="rgba(25,25,25,0.18)", width=1, start=x[0], end=x[-1],
@@ -190,13 +190,13 @@ def figure(x, W0):
                    lighting=dict(ambient=0.65, diffuse=0.55, specular=0.15, roughness=0.6),
                    hovertemplate="x = %{x:.2f}<br>y = %{y:.2f}<br>W = %{z:.3f}<extra></extra>"),
         go.Surface(x=x, y=x, z=np.full_like(W0, Z_FLOOR), surfacecolor=W0, **color,
-                   showscale=False, hoverinfo="skip", name="Karte",
+                   showscale=False, hoverinfo="skip", name="map",
                    contours=dict(x=dict(highlight=False), y=dict(highlight=False),
                                  z=dict(highlight=False)),
                    lighting=dict(ambient=1, diffuse=0, specular=0)),
         go.Scatter3d(x=[0], y=[0], z=[Z_FLOOR], mode="lines", line=dict(color=INK, width=3),
                      hoverinfo="skip", showlegend=True,
-                     name="klassische Bahn α0 e^((−k+iω)t) ohne Reset"),
+                     name="classical path α0 e^((−k+iω)t) without reset"),
     ])
     axis = dict(showbackground=False, gridcolor="#e5e5e5", zerolinecolor="#cccccc",
                 tickfont=dict(color=INK2), range=[x[0], x[-1]], showspikes=False)
@@ -206,26 +206,26 @@ def figure(x, W0):
                               tickvals=[-0.6, -0.3, 0, 0.3, 0.6]),
                    aspectmode="manual", aspectratio=dict(x=1.2, y=1.2, z=0.95),
                    camera=dict(eye=dict(x=1.35, y=-1.45, z=0.75))),
-        legend=dict(x=0.01, y=0.98), uirevision="fest", autosize=True,
+        legend=dict(x=0.01, y=0.98), uirevision="fixed", autosize=True,
         paper_bgcolor="white", font=dict(color=INK), margin=dict(l=0, r=0, t=0, b=0))
     return fig
 
 
 def main(k=1.0, omega=3.0, lams=(0.5, 4.0), alpha0=1.0, alpha_cat=2.0, N=40,
          t_max=4.0, n_t=61, x_max=3.8, n_x=81, path="results/quantum_wigner_3d.html"):
-    """HTML-Ansicht für drei Resetzustände und die Resetraten `lams` erzeugen.
+    """Generate the HTML view for three reset states and the reset rates `lams`.
 
-    Die kritische Rate für den Fock-Reset ist λ = 2k; die Standardwerte liegen
-    darunter und darüber.
+    The critical rate for the Fock reset is λ = 2k; the default values lie
+    below and above it.
     """
     if n_x % 2 == 0:
-        raise ValueError("n_x muss ungerade sein (Gitterpunkt im Ursprung)")
+        raise ValueError("n_x must be odd (grid point at the origin)")
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     x = np.linspace(-x_max, x_max, n_x)
-    ts = t_max * np.linspace(0.0, 1.0, n_t) ** 2          # früh fein: Dekohärenzrate 4k|α0|²
-    states = [(f"Katze |α0| = {alpha_cat:g}", cat_state(alpha_cat, N), (alpha_cat, -alpha_cat)),
+    ts = t_max * np.linspace(0.0, 1.0, n_t) ** 2          # fine at early times: decoherence rate 4k|α0|²
+    states = [(f"cat |α0| = {alpha_cat:g}", cat_state(alpha_cat, N), (alpha_cat, -alpha_cat)),
               ("Fock |1⟩", fock_state(1, N), ()),
-              (f"kohärent α0 = {alpha0:g}", coherent_state(alpha0, N), (alpha0,))]
+              (f"coherent α0 = {alpha0:g}", coherent_state(alpha0, N), (alpha0,))]
     basis = wigner_basis(N, x)
 
     cases, first = {}, None
@@ -244,7 +244,7 @@ def main(k=1.0, omega=3.0, lams=(0.5, 4.0), alpha0=1.0, alpha_cat=2.0, N=40,
     paths = []
     for _, _, points in states:
         z = [c * np.exp((-k + 1j * omega) * u) for c in points]
-        # None trennt die Teilbahnen
+        # None separates the partial paths
         paths.append(dict(x=[v for p in z for v in (*np.round(p.real, 4).tolist(), None)],
                           y=[v for p in z for v in (*np.round(p.imag, 4).tolist(), None)]))
     data = dict(n=n_x, nt=n_t, scale=W_MAX / 32767, floor=Z_FLOOR, rates=list(lams),
@@ -257,7 +257,7 @@ def main(k=1.0, omega=3.0, lams=(0.5, 4.0), alpha0=1.0, alpha_cat=2.0, N=40,
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(_PAGE % dict(plot=plot, data=json.dumps(data), k=k, omega=omega,
                               ink=INK, ink2=INK2, c1=C1))
-    print(f"interaktive Ansicht: {path} ({os.path.getsize(path) / 1e6:.1f} MB)")
+    print(f"interactive view: {path} ({os.path.getsize(path) / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

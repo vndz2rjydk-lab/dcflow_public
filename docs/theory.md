@@ -1,5 +1,7 @@
 # Model and mathematics
 
+[**Open the interactive 3D view: Yosida approximation of the 2D spiral on the Riemann sphere**](interactive/yosida_planar_sphere_3d.html){ target=_blank rel=noopener }
+
 ## The 1D model
 
 \[
