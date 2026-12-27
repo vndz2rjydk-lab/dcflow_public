@@ -1,7 +1,7 @@
 # dcflow
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
-[![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-009485)](https://vndz2rjydk-lab.github.io/dcflow_public/)
+[![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-4caf50)](https://vndz2rjydk-lab.github.io/dcflow_public/)
 
 **Documentation:** <https://vndz2rjydk-lab.github.io/dcflow_public/>
 
