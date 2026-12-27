@@ -7,10 +7,6 @@ Measures are represented as **Dirac combs** in the space \(\mathcal M(\mathbb R)
 and evolved as a Lagrangian simulation. Convergence is measured with **RKHS distances (MMD)** and the
 **Wasserstein metric \(W_1\)**. The goal is to study **ergodicity** (Birkhoff).
 
-!!! note
-    Everything is in English: the documentation, the docstrings (and therefore the
-    [API reference](reference/index.md)), comments, error messages, script output and figure labels.
-
 ## Guide
 
 | Page | Contents |
