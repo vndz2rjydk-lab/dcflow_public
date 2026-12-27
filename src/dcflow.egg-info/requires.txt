@@ -1,0 +1,14 @@
+numpy
+scipy
+numba
+matplotlib
+
+[dev]
+pytest
+
+[docs]
+mkdocs-material>=9.5
+mkdocstrings[python]>=0.26
+
+[pde]
+py-pde

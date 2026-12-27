@@ -1,0 +1,244 @@
+QUANTENMODELL ZUM DRIFT-RESET-PROZESS: KONZEPT
+Stand 2026-12-19. Entwurf zum Gegenprüfen, noch kein Code.
+Die Formeln sind von Hand hergeleitet und noch nicht numerisch geprüft.
+Abschnitt 9 enthält die Punkte, die vor dem Programmieren zu entscheiden sind.
+
+
+0. KURZFASSUNG
+==============
+Vorschlag: gedämpfter harmonischer Oszillator (eine Mode, Operator a) mit
+zufälligem Reset in einen festen Quantenzustand φ0, als Lindblad-Gleichung:
+
+    dρ/dt = iω[n, ρ] + 2k (a ρ a† − ½{n, ρ}) + λ (|φ0><φ0| Tr ρ − ρ),   n = a†a
+
+    k  Driftrate wie bisher      -> Amplitudendämpfung
+    ω  Drehung wie im 2D-Modell  -> ω = 0 ergibt das 1D-Modell
+    λ  Resetrate wie bisher
+    α0 Resetpunkt                -> Amplitude des Resetzustands
+
+Warum dieses Modell:
+ (1) Ist φ0 ein kohärenter Zustand |α0>, dann enthält es das vorhandene Modell
+     exakt: ρ_t = ∫ |z><z| dμ_t(z) mit genau dem μ_t aus model/planar.py.
+     Alle exakten Referenzen des Projekts gelten weiter.
+ (2) Ist φ0 ein Fock- oder Katzenzustand, gibt es kein klassisches Maß μ_t mehr.
+     Interferenz und negative Wigner-Funktion treten auf. Das ist der echte
+     Quantenteil.
+ (3) Derselbe Code rechnet beide Fälle, nur φ0 wird ausgetauscht. (1) prüft (2).
+
+
+1. WARUM DIE SCHRÖDINGER-FORM KEIN QUANTENMODELL IST
+====================================================
+                     vorhanden (schroedinger.py)    Quantenmodell
+  Zeit               imaginär, e^(−Ht)              reell, e^(−iHt/ħ)
+  Dichte             p = e^Φ ψ, linear in ψ         |ψ|² bzw. Diagonale von ρ
+  Zustand            ψ reell                        ψ komplex, ρ Dichteoperator
+  Überlagerung       Wahrscheinlichkeiten           Amplituden, Interferenz
+  Erhalten           ∫p dx                          Tr ρ, dazu ρ ≥ 0
+  Reset              Quelle λ δ(x − x0)             Sprungoperatoren (Lindblad)
+
+Zwei Folgerungen:
+ - Der Reset ist nicht unitär. Eine Schrödinger-Gleichung für ψ allein genügt
+   nicht, man braucht den Dichteoperator ρ.
+ - |x0><x0| hat keine endliche Spur. Der Resetzustand muss ein normierbares
+   Wellenpaket sein. Seine Breite ist durch die Unschärferelation begrenzt.
+
+
+2. DAS MODELL
+=============
+Konvention: [a, a†] = 1, Quadraturen X = (a + a†)/2, Y = (a − a†)/(2i).
+Damit ist <a> = <X> + i<Y> dieselbe Koordinate wie x1 + i x2 im 2D-Modell.
+Das Vakuum hat Var X = Var Y = 1/4.
+
+Generator L = L_D + L_R:
+    L_D ρ = iω[n, ρ] + 2k (a ρ a† − ½{n, ρ})
+    L_R ρ = λ (|φ0><φ0| Tr ρ − ρ)
+
+ - Vorzeichen: H = −ħω n. Damit gilt <a>(t) = e^((−k+iω)t) <a>(0), also dieselbe
+   Drehrichtung wie A = −kI + ωJ.
+ - L_R hat Lindblad-Form mit den Sprungoperatoren L_j = √λ |φ0><j|:
+   Σ L_j ρ L_j† = λ |φ0><φ0| Tr ρ und Σ L_j† L_j = λ·1.
+ - Der Faktor 2k (nicht k) ist nötig, weil L_D die Energie mit 2k und die
+   Amplitude mit k dämpft.
+ - Masse: Hier steht λ Tr ρ, also ist Tr ρ für jeden Anfangswert konstant. Im
+   klassischen Modell steht λ ohne Faktor M, und M relaxiert nach 1. Für
+   Tr ρ = 1 stimmen beide überein. Vorschlag: nur Zustände mit Tr ρ = 1.
+
+Lösung (Duhamel, gleiche Struktur wie beim Dirac-Kamm), E_t = e^(L_D t):
+    ρ_t = e^(−λt) E_t ρ_0 + ∫_0^t λ e^(−λu) E_u(|φ0><φ0|) du
+    ρ∞  = ∫_0^∞ λ e^(−λu) E_u(|φ0><φ0|) du
+Der Dirac-Kamm wird zu einem Kamm von Zuständen, mit denselben Gewichten.
+
+
+3. DREI RESETZUSTÄNDE
+=====================
+(A) Kohärent, φ0 = |α0>. Klassischer Anschluss.
+    E_u(|α0><α0|) = |z_u><z_u| mit z_u = α0 e^((−k+iω)u). Der Zustand bleibt rein.
+    Also ρ_t = ∫ |z><z| dμ_t(z), falls der Start ebenfalls diese Form hat. μ_t ist
+    die Glauber-Sudarshan-P-Darstellung von ρ_t und zugleich das klassische Maß.
+    Neu ist nur das Vakuumrauschen 1/4 je Quadratur.
+    Klassischer Grenzfall: α0 → ∞ bei festem a/α0. Das Rauschen in Einheiten von
+    α0 ist 1/(4α0²), 1/α0² spielt also die Rolle von ħ.
+
+(B) Fock-Zustand, φ0 = |1>. Einfachster nichtklassischer Fall, exakt lösbar.
+    ρ∞ = (1 − w)|0><0| + w|1><1|,  w = λ/(λ + 2k)
+    Wigner-Funktion im Ursprung: W∞(0) = (2/π)(1 − 2w)
+    W∞(0) < 0 genau für λ > 2k.
+    Die Resets halten den stationären Zustand also nur oberhalb einer scharfen
+    Schwelle Wigner-negativ. Mit den Standardwerten (k = 1, λ = 0.5) ist man
+    darunter. Für k = 1, λ = 4: w = 2/3, W∞(0) = −2/(3π) ≈ −0.212.
+
+(C) Katzenzustand, φ0 = N±(|α0> ± |−α0>), N±² = 1/(2(1 ± e^(−2|α0|²))).
+    Interferenz zweier klassischer Startpunkte. Mit η = e^(−2kt) bleibt der
+    Interferenzterm |α0><−α0| erhalten bis auf den Faktor
+        e^(−2|α0|²(1 − η)),   anfängliche Dekohärenzrate 4k|α0|².
+    Für große |α0| zerfällt die Interferenz viel schneller als die Energie (2k).
+    Vergleichsfall: klassische Mischung ½(|α0><α0| + |−α0><−α0|). Der Unterschied
+    zwischen beiden ist genau der Quanteneffekt.
+    Parität Π = (−1)^n, W(0) = (2/π)<Π>:
+        gerade Katze:    <Π>_t = cosh((1 − 2η)|α0|²) / cosh(|α0|²)
+        ungerade Katze:  <Π>_t = sinh((1 − 2η)|α0|²) / sinh(|α0|²)
+    Stationär mit Reset: über u gemittelt, η = e^(−2ku), Gewicht λe^(−λu).
+
+
+4. EXAKTE REFERENZEN
+====================
+Für jedes φ0 (<.>_0 = Erwartungswert in φ0):
+  <a>∞      = <a>_0 λ/(λ + k − iω)
+  <n>∞      = <n>_0 λ/(λ + 2k)
+              (<n>_0 = |α0|² kohärent, 1 Fock, |α0|² tanh|α0|² gerade Katze,
+               |α0|² coth|α0|² ungerade Katze)
+  <a>_t     = <a>∞ + e^((−λ−k+iω)t) (<a>_Start − <a>∞)
+  <n>_t     = <n>∞ + e^(−(λ+2k)t) (<n>_Start − <n>∞)
+  Korrelation (Quantenregression), τ ≥ 0:
+      <a†(0)a(τ)> − |<a>∞|² = e^((−λ−k+iω)τ) (<n>∞ − |<a>∞|²)
+      also Rate λ + k und Frequenz ω wie im klassischen Modell.
+  Spektrum von L: {0} und −λ − k(m+n') + iω(m−n'), (m,n') ≠ (0,0), m,n' ≥ 0.
+      Spektrallücke λ + k.
+
+Zusätzlich für kohärenten Reset:
+  Kovarianz von (X, Y): Σ_klassisch + ¼·1, Σ aus stationary_covariance_2d.
+  Zahlen für k = 1, λ = 0.5, α0 = 1:
+      ω = 0:  <X>∞ = 1/3, Var∞ X = 0.0889 + 0.25 = 0.3389, <n>∞ = 0.2
+      ω = 3:  <X>∞ = 0.0667, <Y>∞ = 0.1333
+              (wie m∞ in results/ergodicity_2d_summary.txt)
+
+
+5. ERGODIZITÄT UND ABSTÄNDE
+===========================
+Konvergenz. Für zwei beliebige Startzustände gilt exakt
+    ρ_t − ρ'_t = e^(−λt) E_t(ρ_0 − ρ'_0),
+also ‖ρ_t − ρ'_t‖_1 ≤ e^(−λt) ‖ρ_0 − ρ'_0‖_1. ρ∞ ist eindeutig, für jedes φ0.
+
+Spurabstand für zwei kohärente Starts, Δ = Differenz der Amplituden:
+    ‖ρ_t − ρ'_t‖_1 = 2 e^(−λt) √(1 − exp(−|Δ|² e^(−2kt)))
+    früh, t < ln|Δ|/k:   Rate λ       (wie klassische Totalvariation)
+    spät:                Rate λ + k   (wie klassisches W1)
+Klassisch bleiben zwei Dirac-Maße immer perfekt unterscheidbar, deshalb TV-Rate λ.
+Quantenmechanisch überlappen kohärente Zustände, sobald |Δ|e^(−kt) < 1. Der
+Spurabstand geht daher von der einen klassischen Rate in die andere über. Das ist
+eine scharfe, testbare Aussage.
+
+RKHS. Wegen |<z|w>|² = e^(−|z−w|²) gilt für P-Maße μ, ν
+    ‖ρ_μ − ρ_ν‖_HS² = ∬ e^(−|z−w|²) d(μ−ν)(z) d(μ−ν)(w) = MMD²(μ, ν).
+Der Hilbert-Schmidt-Abstand ist also genau die MMD mit Gauß-Kern der Bandbreite
+σ = 1/√2 in der Ebene. Der RKHS-Teil des Projekts bekommt damit eine physikalische
+Bedeutung. Achtung: Das ist ein Kern auf R², nicht der vorhandene auf S².
+
+Wasserstein. Auf Dichteoperatoren nicht eindeutig definiert. Vorschlag: W1 zwischen
+den Husimi-Funktionen Q(z) = <z|ρ|z>/π. Sie sind immer echte Wahrscheinlichkeits-
+dichten, auch für Katzenzustände. Zunächst nur die Randverteilungen (1D).
+
+Birkhoff. Eine einzelne Realisierung ist eine Quantentrajektorie (Quantensprünge):
+ - Reset mit Rate λ: Zustand wird φ0.
+ - Verlust eines Quants mit Rate 2k<n>: ψ -> aψ/‖aψ‖.
+ - dazwischen nichtunitäre Entwicklung mit −k n + iω n und Normierung.
+Zu prüfen: (1/T)∫_0^T <ψ_s|O|ψ_s> ds → Tr(ρ∞ O).
+ - Kohärenter Reset: a|z> = z|z>, Verluste ändern den Zustand nicht. Die
+   Trajektorie ist exakt die klassische PDMP-Bahn z(t).
+ - Katze: jeder Verlust kehrt die Parität um. Die Trajektorie ist ein klassischer
+   Prozess aus Amplitude z(t) und Parität ±1.
+Hinweis: Die Streuung des Zeitmittels hängt von der gewählten Zerlegung in
+Sprünge ab, ρ_t nicht. Reale Messwerte hätten zusätzlich Messrauschen.
+
+Kohärenz bekommt neben Autokorrelation und Kopplung eine dritte, hier die
+eigentliche Bedeutung: Größe der Nebendiagonalen von ρ.
+
+
+6. NUMERIK
+==========
+Fock-Basis |0>, ..., |N−1>, ρ als N×N-Matrix:
+    dρ_mn/dt = −[λ + k(m+n) − iω(m−n)] ρ_mn
+               + 2k √((m+1)(n+1)) ρ_(m+1,n+1) + λ (φ0 φ0†)_mn Tr ρ
+ - Ohne Reset entkoppeln die Nebendiagonalen m − n = const. Jede ist ein
+   bidiagonales System, also billig und parallel rechenbar.
+ - Dämpfung führt nur nach unten. Der Abschneidefehler steckt deshalb allein in der
+   Darstellung von φ0 und des Starts. Für |α0|² = 4 reicht N = 30 bis auf ~1e−16.
+ - Zeitentwicklung über das Matrixexponential je Nebendiagonale (kein
+   Zeitschrittfehler), ρ∞ über ein bidiagonales Gleichungssystem.
+ - Trajektorien: Resetzeiten aus PDMPSimulator.resets (gleiche Seeds, präfixstabil),
+   Verlustzeiten aus eigenem Strom, spawn_key = (i, 2).
+
+Dateien (Schichten wie in CLAUDE.md):
+  model/quantum.py         QuantumResetGenerator, Zustände, exakte Referenzen *_q
+  solvers/lindblad.py      LindbladSolver (ρ_t, ρ∞, Spektrum)
+  solvers/trajectories.py  QuantumJumpSimulator
+  analysis/quantum.py      Spurabstand, HS-Abstand, Husimi, Wigner, Parität
+  experiments/quantum.py   Kriterien Q1–Q8 -> results/quantum.png, _summary.txt
+  tests/test_quantum.py
+  docs/                    Theorie, Experimente, Tests, API-Referenz
+
+
+7. ABNAHMEKRITERIEN
+===================
+Q1 Mittel: <a>∞, <n>∞ aus Trajektorien gegen exakt, |z| < 3, für A, B, C.
+Q2 Zustand: |Tr ρ − 1| < 1e−10, kleinster Eigenwert > −1e−10, ρ = ρ†, t ≤ 60/λ.
+Q3 Birkhoff: Zeitmittel gegen Ensemble und exakt, |z| < 3 (Fehler über unabhängige
+   Trajektorien).
+Q4 Korrelation: Rate λ + k und Frequenz ω aus dem Löser (Quantenregression),
+   rel. Fehler < 1e−6.
+Q5 Klassischer Anschluss: kohärenter Reset, ρ_t gegen Σ w_i |z_i><z_i| aus
+   SemiGroupEvolution, Spurabstand < 1e−8. Zusätzlich HS-Abstand = MMD.
+Q6 Spektrum von L gegen Abschnitt 4, rel. Fehler < 1e−8.
+Q7 Spurabstand zweier kohärenter Starts gegen die Formel in Abschnitt 5, mit
+   sichtbarem Übergang von Rate λ zu λ + k (z. B. Δ = 6).
+Q8 Nichtklassisch: W∞(0) für |1> über λ/k, Nulldurchgang bei λ = 2k;
+   Katze gegen Mischung, Interferenzfaktor gegen e^(−2|α0|²(1−η)).
+
+Reihenfolge: Modell und Löser mit Q2, Q5, Q6 -> Abstände und Q4, Q7 -> Fock und
+Katze mit Q8 -> Trajektorien mit Q1, Q3 -> Doku. Q5 zuerst: Geht der klassische
+Anschluss schief, ist alles Weitere wertlos.
+
+
+8. ALTERNATIVEN
+===============
+(I) Direkte Wick-Drehung der vorhandenen Schrödinger-Form, x = ln α:
+        H = μ p + p²/2m,   ħ/2m = D,   Reset in ein Gauß-Paket der Breite s0 bei x0.
+    + Engster Bezug zu schroedinger.py: e^(μx/2D) wird zur Phase e^(iμx/2D), das
+      Potential μ²/4D zu einer globalen Phase. Die Rate λ + μ²/4D verschwindet.
+    + E∞[ln α] = x0 + μ/λ wie klassisch. Der Spurabstand fällt exakt wie e^(−λt).
+    − Das Paket läuft ballistisch auseinander:
+          Var_u = s0² + (D u/s0)²,   Var∞[ln α] = μ²/λ² + s0² + 2D²/(s0² λ²).
+      Daher ist E∞[α] = ∞ für jedes D > 0. Kriterium 1 in α ist nicht anwendbar.
+    − Kontinuierliches Spektrum, großer Kasten, komplexe Absorption am Rand.
+    − Ein einzelnes freies Gauß-Paket zeigt keine Interferenz in |ψ|².
+    Als zweiter Schritt sinnvoll, nicht als erster.
+
+(II) Nur die Drift unitär, H = −(k/2)(qp + pq):
+    Die Ortsdichte folgt exakt dem klassischen Transport. In α sieht man also keinen
+    Quanteneffekt. Der Impuls wächst wie e^(kt), <p²>∞ ist nur für λ > 2k endlich.
+    Nicht empfohlen.
+
+
+9. BITTE PRÜFEN UND ENTSCHEIDEN
+===============================
+ 1. Modellwahl: gedämpfter Oszillator (Empfehlung) oder Alternative (I)?
+    Das ist die Hauptfrage. Beim Oszillator wird α zur Amplitude <a>, bei (I)
+    bleibt ln α der Ort.
+ 2. Drift als Dämpfung: Die Kontraktion α -> e^(−kt)α kommt hier aus Verlusten an
+    ein Bad bei Temperatur 0, nicht aus einem Hamilton-Operator. Einverstanden?
+ 3. Reset auf Tr ρ = 1 beschränken (Abschnitt 2, Masse)?
+ 4. Parameter: k = 1, λ = 0.5 wie bisher, ω = 0 und 3, |α0| = 2 für die Katze.
+    Für Q8 zusätzlich λ bis 8, sonst liegt die Schwelle λ = 2k außerhalb.
+ 5. W1 nur über Husimi-Randverteilungen, oder weglassen?
+ 6. Endliche Temperatur: später? Dann käme Diffusion hinzu, aber additiv in a,
+    nicht in ln α wie in log_diffusion.py.

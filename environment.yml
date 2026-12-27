@@ -1,0 +1,8 @@
+name: pde
+channels:
+  - conda-forge
+dependencies:
+  - numba
+  - scipy
+  - matplotlib
+  - numpy

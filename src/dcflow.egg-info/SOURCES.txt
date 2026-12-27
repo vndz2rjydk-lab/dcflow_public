@@ -1,0 +1,17 @@
+pyproject.toml
+src/dcflow.egg-info/PKG-INFO
+src/dcflow.egg-info/SOURCES.txt
+src/dcflow.egg-info/dependency_links.txt
+src/dcflow.egg-info/requires.txt
+src/dcflow.egg-info/top_level.txt
+src/dcflow/analysis/ergodicity.py
+src/dcflow/analysis/observables.py
+src/dcflow/model/generators.py
+src/dcflow/model/measures.py
+src/dcflow/model/planar.py
+src/dcflow/solvers/semigroup.py
+src/dcflow/solvers/trajectories.py
+src/dcflow/viz/plots.py
+tests/test_ergodicity.py
+tests/test_planar.py
+tests/test_semigroup.py

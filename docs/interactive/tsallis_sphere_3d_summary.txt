@@ -1,0 +1,23 @@
+Tsallis-Modell auf S²: Kontrollen (h = 0.06, t_max = 4/k, Ensemble n = 40000, Seed 0)
+Parameter: docs/tsallis.md §6.3, full syst., ρ = 0.5; k = 1
+
+Tsallis (eine Phase), Klasse I, Start alle bei p_T = 0: |Masse − 1| 1e-15, MMD(t_max)/MMD(0) 2.3e-06, Kamm μ∞ E[α+c] rel. 4e-15, Ensemble gegen Kamm 6.2e-04
+  Eine Phase: λ/k = 10.79, Knie c = 6.46 GeV. μ∞ ist exakt eine q-Exponentialverteilung (Tsallis) in E = m_T − m mit q = 1.085.
+Tsallis (eine Phase), Klasse I, Start Ring bei p_T = 3 GeV: |Masse − 1| 2e-16, MMD(t_max)/MMD(0) 1.2e-05, Kamm μ∞ E[α+c] rel. 4e-15, Ensemble gegen Kamm 3.1e-03
+  Eine Phase: λ/k = 10.79, Knie c = 6.46 GeV. μ∞ ist exakt eine q-Exponentialverteilung (Tsallis) in E = m_T − m mit q = 1.085.
+Tsallis (eine Phase), Klasse X, Start alle bei p_T = 0: |Masse − 1| 1e-15, MMD(t_max)/MMD(0) 4.0e-06, Kamm μ∞ E[α+c] rel. 8e-15, Ensemble gegen Kamm 1.4e-03
+  Eine Phase: λ/k = 5.12, Knie c = 1.09 GeV. μ∞ ist exakt eine q-Exponentialverteilung (Tsallis) in E = m_T − m mit q = 1.163.
+Tsallis (eine Phase), Klasse X, Start Ring bei p_T = 3 GeV: |Masse − 1| 4e-16, MMD(t_max)/MMD(0) 2.0e-05, Kamm μ∞ E[α+c] rel. 8e-15, Ensemble gegen Kamm 6.8e-03
+  Eine Phase: λ/k = 5.12, Knie c = 1.09 GeV. μ∞ ist exakt eine q-Exponentialverteilung (Tsallis) in E = m_T − m mit q = 1.163.
+λ wechselt, Klasse I, Start alle bei p_T = 0: |Masse − 1| 1e-12, MMD(t_max)/MMD(0) 9.7e-04, Kamm μ∞ E[α+c] rel. 3e-15
+  Zwei Regime: hart λ_h/k = 8.62, weich λ_s/k = 24.30, Anteil hart 1.80 %, Wechselrate s/k = 0.871, T_s = 0.602 GeV, c = 15.23 GeV. Selten, aber lange im harten Regime: der flache Schwanz.
+λ wechselt, Klasse I, Start Ring bei p_T = 3 GeV: |Masse − 1| 5e-13, MMD(t_max)/MMD(0) 4.9e-03, Kamm μ∞ E[α+c] rel. 3e-15
+  Zwei Regime: hart λ_h/k = 8.62, weich λ_s/k = 24.30, Anteil hart 1.80 %, Wechselrate s/k = 0.871, T_s = 0.602 GeV, c = 15.23 GeV. Selten, aber lange im harten Regime: der flache Schwanz.
+λ wechselt, Klasse V, Start alle bei p_T = 0: |Masse − 1| 1e-12, MMD(t_max)/MMD(0) 1.1e-03, Kamm μ∞ E[α+c] rel. 8e-15
+  Zwei Regime: hart λ_h/k = 1.43, weich λ_s/k = 8.74, Anteil hart 0.57 %, Wechselrate s/k = 2.87, T_s = 0.395 GeV, c = 3.85 GeV. Selten, aber lange im harten Regime: der flache Schwanz.
+λ wechselt, Klasse V, Start Ring bei p_T = 3 GeV: |Masse − 1| 1e-12, MMD(t_max)/MMD(0) 5.5e-03, Kamm μ∞ E[α+c] rel. 8e-15
+  Zwei Regime: hart λ_h/k = 1.43, weich λ_s/k = 8.74, Anteil hart 0.57 %, Wechselrate s/k = 2.87, T_s = 0.395 GeV, c = 3.85 GeV. Selten, aber lange im harten Regime: der flache Schwanz.
+λ wechselt, Klasse X, Start alle bei p_T = 0: |Masse − 1| 1e-12, MMD(t_max)/MMD(0) 1.3e-03, Kamm μ∞ E[α+c] rel. 1e-14
+  Zwei Regime: hart λ_h/k = 2.23, weich λ_s/k = 5.33, Anteil hart 0.14 %, Wechselrate s/k = 0.000129, T_s = 0.181 GeV, c = 1.15 GeV. Selten, aber lange im harten Regime: der flache Schwanz.
+λ wechselt, Klasse X, Start Ring bei p_T = 3 GeV: |Masse − 1| 7e-13, MMD(t_max)/MMD(0) 6.1e-03, Kamm μ∞ E[α+c] rel. 1e-14
+  Zwei Regime: hart λ_h/k = 2.23, weich λ_s/k = 5.33, Anteil hart 0.14 %, Wechselrate s/k = 0.000129, T_s = 0.181 GeV, c = 1.15 GeV. Selten, aber lange im harten Regime: der flache Schwanz.

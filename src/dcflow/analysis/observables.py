@@ -1,0 +1,147 @@
+"""Abstände zwischen Maßen: MMD (RKHS) und Wasserstein-1 auf R̂ und R̂² ≅ S²."""
+import numpy as np
+from scipy.stats import wasserstein_distance
+
+
+class Observables:
+    """MMD im RKHS und Wasserstein-1 zwischen Dirac-Kämmen auf R̂.
+
+    Die Koordinate z = arctan(x) bildet R̂ homöomorph auf [−π/2, π/2] ab,
+    mit ∞ ↦ π/2. Der Gauß-Kern auf z ist beschränkt mit k(z,z) = 1 und auf R̂
+    charakteristisch. W1 bleibt endlich, auch wenn Masse nach ∞ wandert.
+    Die MMD-Werte sind V-Statistiken. Für MC-Stichproben ist der Schätzer
+    leicht verzerrt, O(1/N).
+
+    Parameters
+    ----------
+    sigma : float, default 0.3
+        Bandbreite des Gauß-Kerns k(z, z') = exp(−(z − z')² / 2σ²) in z = arctan x.
+    chunk : int, default 2000
+        Zeilenblockgröße der Kernmatrix (Speicher O(chunk · n)).
+    """
+
+    def __init__(self, sigma: float = 0.3, chunk: int = 2000):
+        self.sigma = sigma
+        self.chunk = chunk
+
+    @staticmethod
+    def _z(x):
+        return np.arctan(x)
+
+    def _pair(self, a, b):
+        """Σ_ij a.w_i b.w_j k(z_i, z_j), blockweise zur Speicherschonung."""
+        za, zb = self._z(a.x), self._z(b.x)
+        total = 0.0
+        for i in range(0, za.size, self.chunk):
+            d = za[i:i + self.chunk, None] - zb[None, :]
+            K = np.exp(-0.5 * (d / self.sigma) ** 2)
+            total += a.w[i:i + self.chunk] @ K @ b.w
+        return total
+
+    def mmd2(self, mu, nu):
+        """Quadrierte MMD ‖m_μ − m_ν‖²_H der normierten Maße (kann numerisch < 0 sein)."""
+        mu, nu = mu.normalized(), nu.normalized()
+        return self._pair(mu, mu) - 2 * self._pair(mu, nu) + self._pair(nu, nu)
+
+    def mmd(self, mu, nu) -> float:
+        """MMD(μ, ν) = sqrt(max(mmd2, 0)) zwischen zwei DiracMeasure (1D)."""
+        return float(np.sqrt(max(self.mmd2(mu, nu), 0.0)))
+
+    def wasserstein1(self, mu, nu) -> float:
+        """W1 der normierten Maße in der Koordinate z = arctan x (endlich auch bei Masse in ∞)."""
+        mu, nu = mu.normalized(), nu.normalized()
+        return float(wasserstein_distance(self._z(mu.x), self._z(nu.x), mu.w, nu.w))
+
+
+# -- Abstände ohne Kompaktifizierung ------------------------------------------
+
+def wasserstein1_direct(mu, nu, transform=None) -> float:
+    """W1 der normierten Maße direkt in der Koordinate der Atome, ohne arctan.
+
+    Parameters
+    ----------
+    mu, nu : DiracMeasure
+        Maße in 1D mit endlichen Atomen.
+    transform : callable, optional
+        Koordinatenwechsel vor dem Vergleich, z. B. np.log für W1 in x = ln α.
+    """
+    f = transform if transform is not None else (lambda a: a)
+    return float(wasserstein_distance(f(mu.x), f(nu.x), mu.w, nu.w))
+
+
+# -- R̂² ≅ S² ------------------------------------------------------------------
+
+def to_riemann_sphere(x) -> np.ndarray:
+    """Inverse stereographische Projektion R̂² → S² ⊂ R³, ∞ ↦ Nordpol (0, 0, 1).
+
+    0 ↦ Südpol, Einheitskreis ↦ Äquator. Nichtendliche Punkte gelten als ∞.
+    """
+    x = np.asarray(x, dtype=float)
+    finite = np.all(np.isfinite(x), axis=-1)
+    xs = np.where(finite[..., None], x, 0.0)
+    r2 = np.sum(xs ** 2, axis=-1)
+    z = np.concatenate([2 * xs, (r2 - 1)[..., None]], axis=-1) / (r2 + 1)[..., None]
+    return np.where(finite[..., None], z, np.array([0.0, 0.0, 1.0]))
+
+
+class SphereRFF:
+    """MMD auf R̂² mit Gauß-Kern auf S² (nach stereographischer Einbettung),
+    approximiert durch zufällige Fourier-Merkmale φ(z) = D^{-1/2}[cos Wz, sin Wz].
+
+    k̃(z, z') = φ(z)·φ(z') = (1/D) Σ cos(w_j·(z − z')) ist selbst ein positiv
+    definiter Kern. Die MMD bezüglich k̃ ist deshalb exakt ‖m_μ − m_ν‖ in R^{2D}
+    (keine Stichprobenverzerrung durch die Merkmale, nur ein anderer Kern).
+    Vorteil: Einbettungen sind Mittelwerte, Aufenthaltsmaße für alle T kosten O(n D).
+
+    Parameters
+    ----------
+    sigma : float, default 0.3
+        Bandbreite des Gauß-Kerns auf S² ⊂ R³.
+    n_features : int, default 512
+        Zahl D der Frequenzen; die Einbettung hat Dimension 2D.
+    seed : int, default 0
+        Seed der Frequenzen W ~ N(0, σ^{-2} I). Gleicher Seed heißt gleicher Kern.
+    chunk : int, default 20_000
+        Blockgröße beim Einbetten großer Maße.
+    """
+
+    def __init__(self, sigma: float = 0.3, n_features: int = 512, seed: int = 0,
+                 chunk: int = 20_000):
+        rng = np.random.default_rng(seed)
+        self.W = rng.normal(0.0, 1.0 / sigma, size=(3, n_features))
+        self.D = n_features
+        self.chunk = chunk
+
+    def features(self, x) -> np.ndarray:
+        """Merkmale φ(x) nach stereographischer Einbettung, Form (..., 2D)."""
+        P = to_riemann_sphere(x) @ self.W
+        return np.concatenate([np.cos(P), np.sin(P)], axis=-1) / np.sqrt(self.D)
+
+    def embed(self, mu) -> np.ndarray:
+        """Kernmittelwerteinbettung m_μ = Σ_i w_i φ(x_i) des normierten Maßes, Form (2D,)."""
+        mu = mu.normalized()
+        out = np.zeros(2 * self.D)
+        for i in range(0, mu.w.size, self.chunk):
+            out += mu.w[i:i + self.chunk] @ self.features(mu.x[i:i + self.chunk])
+        return out
+
+    def mmd(self, mu, nu) -> float:
+        """‖m_μ − m_ν‖ für DiracMeasure mit Atomen der Form (n, 2)."""
+        return float(np.linalg.norm(self.embed(mu) - self.embed(nu)))
+
+    def occupation_mmd(self, path, n_checks, ref_embedding) -> np.ndarray:
+        """MMD((1/n)Σ_{s<n} δ_{x_s}, ref) für jedes n in n_checks (aufsteigend).
+
+        path: (n_t, 2), äquidistant. Eine Kumulativsumme über die Merkmale.
+        """
+        n_checks = np.asarray(n_checks, dtype=int)
+        out = np.empty(n_checks.size)
+        acc, pos, j = np.zeros(2 * self.D), 0, 0
+        while j < n_checks.size:
+            stop = min(pos + self.chunk, n_checks[j])
+            acc += self.features(path[pos:stop]).sum(axis=0)
+            pos = stop
+            while j < n_checks.size and n_checks[j] == pos:
+                out[j] = np.linalg.norm(acc / pos - ref_embedding)
+                j += 1
+        return out

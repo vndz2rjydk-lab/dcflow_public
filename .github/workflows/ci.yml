@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: environment.yml
+          activate-environment: pde
+          auto-activate-base: false
+
+      - name: Paket installieren
+        shell: bash -el {0}
+        run: pip install -e ".[pde,dev]"
+
+      - name: Tests
+        shell: bash -el {0}
+        run: pytest -q

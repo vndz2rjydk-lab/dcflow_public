@@ -1,0 +1,83 @@
+name: Tsallis sphere 3D
+
+# Erzeugt die interaktive Ansicht der Maßentwicklung der an die ALICE-Protonen angepassten
+# Tsallis-Modelle auf S² (experiments/tsallis_sphere_3d.py). Das Ergebnis wird nach
+# docs/interactive/ committet. Veröffentlicht wird es erst im öffentlichen Repo dcflow_public (pages.yml).
+# Braucht keine Messdaten: die Fitparameter stehen im Skript (docs/tsallis.md §6.3).
+# Läuft nur, wenn sich etwas geändert hat, das die Ansicht beeinflusst, oder von Hand.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/dcflow/model/tsallis.py"
+      - "src/dcflow/model/generators.py"
+      - "src/dcflow/model/measures.py"
+      - "src/dcflow/solvers/semigroup.py"
+      - "src/dcflow/solvers/trajectories.py"
+      - "src/dcflow/analysis/spectra.py"
+      - "experiments/tsallis_sphere_3d.py"
+      - "experiments/tsallis_modulated.py"
+      - "experiments/planar_diffusion_sphere_3d.py"
+      - "experiments/ergodicity_2d.py"
+      - "environment.yml"
+      - "pyproject.toml"
+      - ".github/workflows/tsallis_sphere.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tsallis-sphere-3d
+  cancel-in-progress: true
+
+jobs:
+  render:
+    # nur im privaten Hauptrepo, nicht in Kopien wie dcflow_public
+    if: github.repository == 'vndz2rjydk-lab/dcflow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: environment.yml
+          activate-environment: pde
+          auto-activate-base: false
+
+      - name: Paket installieren
+        shell: bash -el {0}
+        run: pip install -e ".[dev,interactive]"
+
+      - name: Tests (Tsallis)
+        shell: bash -el {0}
+        run: pytest -q tests/test_tsallis.py
+
+      # bricht ab (RuntimeError), wenn eine Kontrolle verletzt ist; dann wird nichts committet
+      - name: Ansicht auf S² erzeugen
+        shell: bash -el {0}
+        run: |
+          mkdir -p results docs/interactive
+          python experiments/tsallis_sphere_3d.py
+          cp results/tsallis_sphere_3d.html results/tsallis_sphere_3d_summary.txt docs/interactive/
+
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Geänderte Dateien im Runner:"; git status --short
+          git add docs/interactive/tsallis_sphere_3d.html docs/interactive/tsallis_sphere_3d_summary.txt
+          if git diff --cached --quiet; then
+            echo "Ansicht unverändert, kein Commit."
+            exit 0
+          fi
+          # kein [skip ci]: Pushes mit GITHUB_TOKEN lösen hier ohnehin nichts aus, und in dcflow_public
+          # soll derselbe Commit pages.yml starten
+          git commit -m "Update Tsallis sphere 3D view"
+          # andere Änderungen im Runner beiseitelegen, nicht committen; yosida_planar.yml kann parallel pushen
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main

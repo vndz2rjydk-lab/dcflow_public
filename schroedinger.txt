@@ -1,0 +1,293 @@
+Projektplan: Fokker-Planck ↔ Schrödinger für das Drift-Reset-Modell
+Stand: 2026-12-19
+
+Status der Formeln: von Hand hergeleitet, noch nicht numerisch geprüft (siehe AP 0).
+
+
+0. KURZFASSUNG
+==============
+
+Ziel: Das Modell um Diffusion D in x = ln α erweitern, auf einen Schrödinger-Operator
+in imaginärer Zeit abbilden und damit die Konvergenz gegen μ∞ spektral untersuchen.
+
+Warum das zum Projekt passt: In x = ln α ist das vorhandene 1D-Modell genau die
+Leaky-Box-Gleichung mit D = 0, μ = s·k, γ = λ und einer Quelle λ δ(x − x0).
+
+Zentrale Fragen:
+  F1  Welche Konvergenzrate gilt in welcher Norm (TV, W1, gewichtetes L²)?
+  F2  Wie geht das Modell mit D > 0 für D → 0 in das vorhandene Modell über?
+  F3  Bleiben Birkhoff-Mittel und CLT mit Diffusion gültig, und wo versagen sie?
+  F4  Was ändert ein echtes, ortsabhängiges Potential (diskretes Spektrum)?
+
+
+1. KORREKTUREN AN DER URSPRÜNGLICHEN NOTIZ
+==========================================
+
+K1  Grenzfall falsch benannt.
+    Alt:  "Für starken Verlust ergibt sich s₊ ≈ γ/μ."
+    Neu:  s₊ ≈ γ/μ gilt für SCHWACHE Diffusion bzw. schwachen Verlust,
+          4Dγ ≪ μ², μ > 0.
+          Für starken Verlust, 4Dγ ≫ μ², gilt s₊ ≈ √(γ/D).
+
+K2  Zuordnung der Konstanten.
+    Alt:  ħ²/2m ↔ D
+    Neu:  ħ/(2m) ↔ D  und  V/ħ ↔ μ²/4D + γ.
+          ħ²/2m ↔ D stimmt nur in Einheiten mit ħ = 1.
+
+K3  Richtung der Wick-Rotation.
+    Alt:  "t → −iτ", ohne Angabe, welche Zeit gemeint ist.
+    Neu:  Mit t_S = −i t (t_S Schrödinger-Zeit, t Diffusionszeit) wird aus
+          iħ ∂ψ/∂t_S = −(ħ²/2m) ψ'' + Vψ  die Gleichung  ∂ₜψ = D ψ'' − (V/ħ) ψ.
+
+K4  Quelle fehlt.
+    Alt:  Das Potenzgesetz wird als stationäre Lösung der Gleichung ohne Quelle genannt.
+    Neu:  Ohne Quelle fällt die Masse wie e^(−γt), und der stationäre Zustand ist p = 0.
+          Das Potenzgesetz braucht eine Injektion Q δ(x − x0) und gilt rechts davon
+          (x > x0). Links von x0 gilt ein anderer Exponent (Abschnitt 2.3).
+
+K5  Was evaneszent ist.
+    Evaneszent ist ψ, nicht p: ψ∞ ∝ e^(−κ|x−x0|), κ = √(μ² + 4Dγ)/(2D).
+    p∞ entsteht daraus durch den Faktor e^(μ(x−x0)/2D) und ist deshalb asymmetrisch.
+    ψ∞ ist die Greensche Funktion des Operators H, kein Eigenzustand.
+
+K6  Konstantes Potential ist trivial.
+    Für konstante μ, γ lässt sich V durch ψ = e^(−Vt) φ ganz entfernen, es bleibt die
+    Wärmeleitungsgleichung. Neue Physik entsteht erst durch ortsabhängige μ(x), γ(x).
+
+Unverändert richtig: die Substitution p = e^(μx/2D) ψ, die Gleichung
+∂ₜψ = D ψ'' − (μ²/4D + γ) ψ, die Formel für s₊ und N(E) ∝ E^(−(1+s₊)).
+
+
+2. KORRIGIERTE MATHEMATIK
+=========================
+
+2.1 Transportgleichung mit Quelle
+---------------------------------
+x = ln E (Fermi) bzw. x = ln α (dcflow), p(x) = α ρ(α), x0 = ln α0:
+
+    ∂ₜp = −μ ∂ₓp + D ∂ₓ²p − γ p + Q δ(x − x0)
+
+Masse: dM/dt = Q − γM. Mit Q = γ = λ folgt dM/dt = λ(1 − M) wie im Projekt.
+Teilchenbild: dX = μ dt + √(2D) dW, dazu mit Rate λ ein Sprung nach x0.
+
+In der Variablen α, mit μ = −k:
+
+    ∂ₜρ = k ∂_α(αρ) + D ∂_α(α ∂_α(αρ)) − λρ + λ δ(α − α0)
+
+In Itô-Form: dα = (μ + D) α dt + √(2D) α dW. Der Zusatz D darf nicht vergessen werden.
+Der Träger ist jetzt (0, ∞), nicht mehr (0, α0].
+
+2.2 Schrödinger-Form
+--------------------
+p = e^(μx/2D) ψ ergibt
+
+    ∂ₜψ = −Hψ + λ e^(−μx0/2D) δ(x − x0),    H = −D ∂ₓ² + V
+
+    konstante Koeffizienten:   V = μ²/4D + λ
+    ortsabhängig:              V(x) = μ(x)²/4D + μ'(x)/2 + γ(x),
+                               p = e^Φ ψ mit Φ' = μ/2D
+
+Der Verlust γ ist eine Potentialverschiebung. Der Reset selbst ist ein Quellterm.
+Für die Differenz zweier Lösungen fällt die Quelle weg: d = p − p' erfüllt die
+homogene Gleichung. Daher bestimmt allein H die Relaxation in der ψ-Norm.
+
+Bei variablem γ(x) gilt: Soll die Masse erhalten bleiben, muss die Quelle
+δ(x − x0) ∫γp dx lauten. Sie hängt dann von p ab, das Argument oben gilt nicht mehr.
+
+2.3 Stationäre Lösung (μ, γ = λ konstant)
+-----------------------------------------
+    R  = √(μ² + 4Dλ)
+    r₊ = (μ + R)/(2D) > 0   für x < x0
+    r₋ = (μ − R)/(2D) < 0   für x > x0      (r₋ = −s₊)
+    p∞(x) = (λ/R) e^(r₊(x−x0))  für x < x0,   (λ/R) e^(r₋(x−x0))  für x > x0
+
+In α ist das eine doppelte Pareto-Verteilung. Grenzfall D → 0:
+    s = −1 (μ = −k):  r₊ → λ/k, r₋ → −∞.   Ergibt ρ∞ ∝ α^(λ/k−1) auf (0, α0].
+    s = +1 (μ = +k):  r₋ → −λ/k, r₊ → +∞.  Ergibt ρ∞ ∝ α^(−1−λ/k) auf [α0, ∞).
+
+2.4 Exakte Referenzen
+---------------------
+Momente:             E∞[α^q] = α0^q λ / (λ − qμ − Dq²), falls λ − qμ − Dq² > 0 und der
+                     Exponent zwischen den Polen liegt: −r₊ < q < −r₋
+Mittel (μ = −k):     E∞[α] = α0 λ / (λ + k − D),   endlich für D < λ + k
+Varianz (μ = −k):    α0² [λ/(λ+2k−4D) − λ²/(λ+k−D)²],  endlich für 4D < λ + 2k
+Log-Momente:         E∞[x] = x0 + μ/λ,   Var∞[x] = μ²/λ² + 2D/λ
+Autokorrelation:     Corr(x_0, x_τ) = e^(−λτ),   τ_int = 1/λ
+                     Corr(α_0, α_τ) = e^(−(λ+k−D)τ),   τ_int = 1/(λ+k−D)
+Kopplung:            gleiche Resetzeiten UND gleiche Brownsche Bahn:
+                     P(nicht verschmolzen) = e^(−λt)
+                     E|α_t − α'_t| = |α_0 − α'_0| e^(−(λ+k−D)t)
+                     E|x_t − x'_t| = |x_0 − x'_0| e^(−λt)
+Übergang D → 0:      W1(μ_D, μ_0) in x ≈ 2D/(e·k) für μ = −k (führende Ordnung)
+
+Für D = 0 gehen alle Formeln in die Referenzen aus CLAUDE.md über.
+
+Zahlenbeispiel k = 1, λ = 0.5, D = 0.1, α0 = 1 (Standardparameter des Plans):
+    R = 1.0954,  r₊ = 0.4772,  r₋ = −10.4772,  λ/R = 0.4564
+    Masse oberhalb α0: 0.0436    E∞[α] = 0.3571    Var∞[α] = 0.1105
+    Rate von α: 1.4              τ_int(α) = 0.7143  inf spec H = 3.0
+
+2.5 Drei Raten für denselben Prozess (Kern von F1)
+--------------------------------------------------
+    Abstand                                   Rate            Art der Aussage
+    Totalvariation                            λ               obere Schranke 2e^(−λt)
+    W1 in α, zwei Dirac-Starts, μ = −k        λ + k − D       exakt
+    W1 in x, zwei Dirac-Starts                λ               exakt
+    L² mit Gewicht e^(−μx/D), also ‖ψ‖        λ + μ²/4D       obere Schranke (inf spec H)
+    Punktweise p_t(x) − p'_t(x), x fest       λ + μ²/4D       Asymptotik, mal Potenz von t
+
+Die ψ-Rate ist größer, weil die feste Stelle x verlassen wird: Die Differenz wandert
+mit der Drift weg. Sie widerspricht der TV-Rate λ also nicht.
+Für D → 0 geht λ + μ²/4D → ∞, und das Gewicht entartet. Diese Rate überträgt sich
+nicht auf das vorhandene Modell.
+
+Auf ganz R ist das Spektrum von H rein stetig: [λ + μ²/4D, ∞). Im Kasten der Länge L
+mit Dirichlet-Rand wird es diskret: E_n = λ + μ²/4D + D(nπ/L)², n = 1, 2, ...
+
+2.6 Ortsabhängiges Potential (F4)
+---------------------------------
+Testfall mit exaktem Spektrum: μ(x) = −κx (Ornstein-Uhlenbeck), γ = λ konstant.
+    V(x) = κ²x²/4D − κ/2 + λ   (harmonischer Oszillator)
+    Eigenwerte E_n = λ + nκ, n = 0, 1, 2, ...
+Danach: γ(x) als Stufe oder Mulde, mit möglichen gebundenen Zuständen.
+
+2.7 Bezug zur Fermi-Beschleunigung
+----------------------------------
+    μ = 1/τ_acc, γ = 1/τ_esc. Für kleine Diffusion: N(E) ∝ E^(−(1 + τ_acc/τ_esc)).
+    Rein stochastische Beschleunigung (Fermi II, Impulsdiffusion D_pp = D p², E = pc):
+    μ = 3D, also N(E) ∝ E^(−n) mit n = −1/2 + √(9/4 + γ/D). Das prüft die Formel für s₊.
+
+2.8 Grenzen der Analogie
+------------------------
+    - Imaginäre Zeit: e^(−Ht) ist eine Kontraktion. Keine Interferenz, keine Unitarität.
+    - p ist selbst die Dichte, nicht |ψ|².
+    - D = 0 ist singulär: e^(μx/2D) existiert nicht. D → 0 entspricht dem
+      semiklassischen Grenzfall (ħ → 0), die Trajektorien sind dann die Bahnen des PDMP.
+
+
+3. ARBEITSPAKETE
+================
+
+Reihenfolge nach Abhängigkeit. AP 4 braucht nur AP 1, AP 3 kann parallel zu AP 2 laufen.
+
+AP 0  Formeln prüfen
+      - Momente, Masse und E∞[x] aus p∞ per Quadratur gegen 2.4.
+      - Potential aus 2.2 symbolisch oder über den Oszillator aus 2.6.
+      - W1(μ_D, μ_0) für D = 0.2, 0.1, 0.05, 0.025 gegen 2D/(e·k).
+      Fertig, wenn: relative Abweichung < 1e−6 (bei W1: Quotient → 1 für D → 0).
+
+AP 1  Modell: src/dcflow/model/log_diffusion.py
+      - Klasse LogDiffusionResetGenerator(k, lam, alpha0, D, sign=−1), D > 0.
+      - Nicht von Generator ableiten: Diese Klasse verlangt einen deterministischen
+        Fluss `flow`, den es für D > 0 nicht gibt. Daher sind auch stationary_measure
+        und SemiGroupEvolution nicht direkt verwendbar.
+      - Funktionen: stationary_density, stationary_cdf, Momente, Varianz,
+        Autokorrelation, τ_int, Kopplungsabstand, schroedinger_potential.
+      - Fehler bei nicht existierendem Moment statt negativer Werte.
+      Fertig, wenn: tests/test_log_diffusion.py AP 0 reproduziert und D = 1e−4 die
+      vorhandenen Referenzen aus model/generators.py trifft.
+
+AP 2  Lagrange-Simulation: Klasse in src/dcflow/solvers/trajectories.py
+      - Auf dem Gitter exakt: ohne Reset Schritt μΔt + √(2DΔt) Z, mit letztem Reset
+        bei r gilt X(t) = x0 + μ(t−r) + √(2D(t−r)) Z.
+      - Resetzeiten über die vorhandene Methode resets, also dieselben wie im PDMP.
+      - Brownsche Zuwächse aus eigenem Strom spawn_key=(i, 1), damit die Resetzeiten
+        unverändert bleiben. Gleicher Index heißt gleiche Resets und gleiches Rauschen.
+      - Parallel über _map / ProcessPoolExecutor, Ergebnis unabhängig von n_workers.
+      - Zeitintegrale ∫α ds sind nicht mehr exakt. Trapezregel, Konvergenz in dt prüfen.
+        Präfixstabil nur bei gleichem dt.
+      Fertig, wenn: seriell = parallel, Ensemble-Mittel mit |z| < 3 gegen 2.4.
+
+AP 3  Schrödinger-Löser: src/dcflow/solvers/schroedinger.py
+      - H auf [x0 − L₁, x0 + L₂] mit Dirichlet-Rand, symmetrisch tridiagonal,
+        Spektrum über scipy.linalg.eigh_tridiagonal (keine neue Abhängigkeit).
+      - Zeitentwicklung mit Quelle q ohne Zeitschrittfehler:
+        ψ_t = e^(−Ht) ψ_0 + H^(−1)(I − e^(−Ht)) q
+      - ψ relativ zu x0 skalieren: p = e^(μ(x−x0)/2D) ψ. Abbruch mit Fehlermeldung, falls
+        |μ| max(L₁, L₂)/2D > 300 (Überlaufgefahr in double).
+      - Ausgabe als DiracMeasure (Gitterpunkte mit Gewicht p·h), damit MMD und W1
+        unverändert nutzbar sind. Atome in α = e^x ablegen.
+      Fertig, wenn: Ordnung 2 in h für E_n im Kasten und im Oszillator (2.5, 2.6),
+      Masse und p∞ gegen 2.3, Randverlust vernachlässigbar (L variieren).
+
+AP 4  Grenzfall D → 0 (F2)
+      - W1(μ_D, μ_0) über D log-log, Soll: Steigung 1, Vorfaktor 2/(e·k).
+      - Dichte bei α0: Sprung für D = 0, Randschicht der Breite ~ D/k für D > 0.
+
+AP 5  Konvergenzraten (F1): experiments/schroedinger.py
+      - TV, W1(α), W1(x), ‖ψ‖ und punktweise Differenz über t, dazu die Raten aus 2.5.
+      - Die Potenz von t vor der Exponentialfunktion mit anpassen, sonst ist die
+        geschätzte ψ-Rate verzerrt.
+      - ψ-Rate nur aus dem Löser (AP 3). Monte Carlo löst so kleine Werte nicht auf.
+
+AP 6  Ergodizität und Kohärenz mit Diffusion (F3)
+      - Kriterien 1–4 aus CLAUDE.md mit den Referenzen aus 2.4 wiederholen.
+      - Parameterscan in D bis zu den Grenzen aus 2.4:
+            4D < λ + 2k              Varianz endlich, CLT und z-Scores gültig
+            (λ+2k)/4 ≤ D < λ + k     Mittel endlich, Varianz unendlich: Birkhoff gilt,
+                                     z-Scores sind wertlos
+            D ≥ λ + k                kein endliches Mittel
+      - Als robuste Observable immer x = ln α mitführen (alle Momente endlich).
+
+AP 7  Ortsabhängiges Potential (F4), optional
+      - Oszillator als Test, danach γ(x) mit Stufe oder Mulde.
+      - Vorher die Quelle massenerhaltend formulieren (siehe 2.2).
+
+AP 8  Dokumentation
+      - docs/theory.md: Abschnitt zur Abbildung und Tabelle aus 2.5.
+      - docs/experiments.md: experiments/schroedinger.py eintragen.
+      - docs/reference/: neue Module. Docstrings im NumPy-Stil.
+      - CLAUDE.md: Annahme "kein Diffusionsterm" und Stand des Codes anpassen.
+
+
+4. ABNAHMEKRITERIEN
+===================
+
+Standardparameter: k = 1, λ = 0.5, D = 0.1, α0 = 1, feste Seeds.
+
+A1  Ensemble-Mittel von α und x gegen 2.4:                    |z| < 3
+A2  Masse im Schrödinger-Löser mit M0 = 1 über t ≤ 60/λ:      |M − 1| < 1e−3
+A3  Zeitmittel gegen Ensemble-Mittel (unabhängige Bahnen):    |z| < 3
+A4  Gemessene Autokorrelationsraten gegen λ und λ + k − D:    innerhalb 3 Standardfehler
+A5  Kopplung: P(nicht verschmolzen) gegen e^(−λt):            innerhalb 3 Standardfehler
+A6  Eigenwerte im Kasten und im Oszillator:                   rel. Fehler < 1e−4, Ordnung 2
+A7  W1(μ_D, μ_0) für D → 0:                                   Steigung 1 ± 0.05
+A8  Dichte aus Löser und aus Simulation bei gleichem t:       W1 fällt wie N^(−1/2) bis
+                                                              zum Gitterfehler
+
+Ausgabe: results/schroedinger.png und results/schroedinger_summary.txt (nicht committen).
+
+
+5. RISIKEN
+==========
+
+R1  Kleines D: e^(μx/2D) läuft über, Randschicht ~ D/k braucht feines Gitter (h ≪ D/k).
+    Gegenmaßnahme: D ≥ 0.05 im Löser (mit k = 1 und L₁ = 30 ist |μ|L₁/2D = 300, also
+    genau die Grenze aus AP 3), kleinere D nur über die exakten Formeln.
+R2  Schwere Ränder in α für großes D: Schätzer von Varianz und z-Score werden unzuverlässig.
+    Schon der Fehler der Varianz braucht das 4. Moment, also 16D < λ + 4k.
+R3  Kasten zu klein: künstlicher Massenverlust am Rand. Links fällt p∞ nur wie e^(r₊x),
+    für die Standardparameter ist L₁ ≥ 30 nötig (e^(−0.477·30) ≈ 6e−7).
+    Mit |μ|L₁/2D = 150 bleibt das unter der Grenze aus AP 3.
+R4  W1 in z = arctan α (Observables.wasserstein1) ist nicht W1 in α oder x. Für die
+    Raten aus 2.5 W1 direkt in α bzw. x berechnen.
+
+
+6. OFFENE ENTSCHEIDUNGEN
+========================
+
+E1  Soll Diffusion überhaupt ins Modell? CLAUDE.md führt "kein Diffusionsterm" als offene
+    Annahme. Empfehlung: ja, als eigene Klasse. Das Modell mit D = 0 bleibt unverändert.
+E2  Diffusion konstant in x = ln α (multiplikatives Rauschen) oder konstant in α?
+    Empfehlung: in x, denn nur dann gelten die Formeln aus Abschnitt 2.
+E3  Dient Fermi nur als Motivation, oder sollen echte Spektren verglichen werden?
+    Empfehlung: nur Motivation.
+E4  AP 7 (ortsabhängiges Potential) erst nach AP 5 entscheiden.
+
+
+7. NÄCHSTER SCHRITT
+===================
+
+E1 und E2 bestätigen, dann AP 0 und AP 1. Damit sind alle Referenzen getestet, bevor
+Simulation und Löser entstehen. 
+
