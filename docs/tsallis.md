@@ -1,6 +1,6 @@
 # From the Pareto model to the Tsallis form
 
-As of 2026-12-25. Model: `dcflow.model.tsallis`, simulator: `ModulatedPDMPSimulator`,
+Model: `dcflow.model.tsallis`, simulator: `ModulatedPDMPSimulator`,
 experiment: `experiments/tsallis_modulated.py`, tests: `tests/test_tsallis.py`,
 interactive view: `experiments/tsallis_sphere_3d.py`.
 
@@ -208,7 +208,7 @@ Models over the full range (0.3–20 GeV), \(k = 1\):
 | M2 | \(r_h, \Delta, \lg\pi_h, \lg s, c\) | two regimes: hard \(r_h = \lambda_h/k\), soft \(r_h + \Delta\) (\(\Delta \ge 0\), no swapping), fraction \(\pi_h\) of the time in the hard regime, switching rate \(s\) |
 | Tsallis | \(n, C\) | Lévy–Tsallis, reference |
 
-### 6.1 Run 1: `full syst.`, \(\rho = 0.5\) (2026-12-25)
+### 6.1 Run 1: `full syst.`, \(\rho = 0.5\)
 
 Part A (construction) passes: conjugation exact, moments from comb and Duhamel to all digits, ensembles
 against exact KS p = 0.18 (affine) and 0.16 (two regimes), slow/fast limits 1.6·10⁻⁵ and
@@ -241,7 +241,7 @@ Limitations: \(\chi^2/\mathrm{ndf} \approx 0.2\)–0.4, so the errors are too ge
 bounds (\(\pi_0\), \(s\), \(c\)); positive pulls in class I (pattern of strongly correlated systematics).
 Hence a new parametrization, wider bounds and run 2.
 
-### 6.2 Run 2: `unc. syst.` (strict errors), local index, common hard regime (2026-12-25)
+### 6.2 Run 2: `unc. syst.` (strict errors), local index, common hard regime
 
 | | Σ χ²/ndf | ΔAIC M2 − Tsallis per class (I … X) |
 |---|---|---|
@@ -301,7 +301,7 @@ python experiments/tsallis_modulated.py --table $T5 $T6 --syst-label "full syst.
 
 Still open: spectra above 20 GeV (charged hadrons) to test the prediction of the flatter tail.
 
-### 6.3 Run 3: new parametrization, grid 0.5–7, both error assumptions (2026-12-25)
+### 6.3 Run 3: new parametrization, grid 0.5–7, both error assumptions
 
 Files: `results/tsallis_modulated_summary.txt` (`unc. syst.`), `results/tsallis_modulated_summary_full.txt`
 (`full syst.`, \(\rho = 0.5\)).

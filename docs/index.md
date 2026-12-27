@@ -1,5 +1,7 @@
 # dcflow
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
+
 Numerical study of a **Yosida semigroup as a piecewise deterministic Markov process (PDMP)**.
 Measures are represented as **Dirac combs** in the space \(\mathcal M(\mathbb R)\) (predual \(C_0(\mathbb R)\))
 and evolved as a Lagrangian simulation. Convergence is measured with **RKHS distances (MMD)** and the
@@ -13,6 +15,7 @@ and evolved as a Lagrangian simulation. Convergence is measured with **RKHS dist
 
 | Page | Contents |
 |---|---|
+| [Overview, related work and citation](overview.md) | Motivation, related research on PDMPs, semigroups, MMD and optimal transport, main results on the ALICE proton spectra, how to cite (DOI) |
 | [Model and mathematics](theory.md) | Equation, conservation form, exact references in 1D/2D, [diffusion and Schrödinger form](theory.md#schroedinger), quantum models, symbol ↔ code mapping |
 | [Architecture](architecture.md) | Layers, dependencies, class diagram, data flow, design decisions |
 | [Experiments](experiments.md) | All scripts in `experiments/`: purpose, parameters, outputs, API used |
@@ -88,6 +91,11 @@ print(paths[:, -1].mean(), stationary_mean(g))
 
 Dr. Bruns, [vndz2rjydk@icloud.com](mailto:vndz2rjydk@icloud.com).
 Questions, comments and ideas for applications are welcome.
+
+## Citation
+
+If you use this software, please cite it via its DOI
+[10.5281/zenodo.25574347](https://doi.org/10.5281/zenodo.25574347) (archived on Zenodo).
 
 ## Building the documentation
 

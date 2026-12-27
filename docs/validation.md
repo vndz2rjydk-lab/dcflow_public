@@ -1,6 +1,6 @@
 # Validation against measured data: proton spectra (ALICE, pp 13 TeV)
 
-As of 2026-12-24. Script: `experiments/validation_cern_protons.py`, analysis: `dcflow.analysis.spectra`,
+Script: `experiments/validation_cern_protons.py`, analysis: `dcflow.analysis.spectra`,
 tests: `tests/test_spectra.py`. Planning and discussion: `validation-chat.txt` (log outside the
 repository); this page is the authoritative documentation of the results. The extension to the full
 \(p_T\) range is described in [Tsallis from the Pareto model](tsallis.md).

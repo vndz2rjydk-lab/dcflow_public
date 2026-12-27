@@ -4,6 +4,9 @@ site_description: Yosida semigroup as a PDMP – Dirac combs, RKHS, Wasserstein,
 site_url: https://vndz2rjydk-lab.github.io/dcflow_public/
 docs_dir: docs
 site_dir: site
+# README.md is included in docs/overview.md; reload `mkdocs serve` when it changes
+watch:
+  - README.md
 
 theme:
   name: material
@@ -32,6 +35,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Overview, related work and citation: overview.md
   - Model and mathematics: theory.md
   - Architecture: architecture.md
   - Experiments: experiments.md
@@ -76,6 +80,10 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.highlight
   - pymdownx.inlinehilite
+  # docs/overview.md pulls sections of README.md; a missing file or section fails the build
+  - pymdownx.snippets:
+      base_path: [.]
+      check_paths: true
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.superfences:

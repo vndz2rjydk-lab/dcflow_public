@@ -12,6 +12,8 @@ Lagrangian simulation. Convergence is measured with **RKHS distances (MMD)** and
 
 > The documentation is in English. Code comments, docstrings and the output of the scripts are in German.
 
+<!-- --8<-- [start:overview] -->
+<!-- Section from here to [end:overview] is also shown in the MkDocs docs (docs/overview.md): use only absolute links -->
 ## Why this could be useful
 
 - **A test bed with exact answers.** PDMPs are the basis of modern non-reversible MCMC samplers (Zig-Zag, bouncy
@@ -103,7 +105,7 @@ proton–proton collisions at √s = 13 TeV, in ten event-multiplicity classes f
 ([HEPData ins1784041](https://www.hepdata.net/record/ins1784041), tables 5 and 6). Measured spectra are
 well known to follow a **Tsallis form**: thermal-like at low p_T, a knee, then a power-law tail. We derived this form
 from the drift-reset model itself, without leaving the measure-space / Dirac-comb / Duhamel construction
-(derivation: [`docs/tsallis.md`](docs/tsallis.md)).
+(derivation: [Tsallis from the Pareto model](https://vndz2rjydk-lab.github.io/dcflow_public/tsallis/)).
 
 ### The Tsallis model
 
@@ -136,8 +138,9 @@ In short: one drift-reset mechanism with a knee and a rarely occurring hard phas
 **Limits.** These fits test the shape of the stationary distribution, not the dynamics (ergodicity, relaxation), and
 only ratios to k are observable. M2 is phenomenological: the hard regime plays the role usually given to hard QCD
 scattering. Its own asymptotic index is not determined by data up to 20 GeV (only bounded from above); data at higher
-p_T would settle it. Full runs, tables and error treatment: [`docs/tsallis.md`](docs/tsallis.md) §6 and
-[`docs/validation.md`](docs/validation.md).
+p_T would settle it. Full runs, tables and error treatment:
+[Tsallis from the Pareto model](https://vndz2rjydk-lab.github.io/dcflow_public/tsallis/) §6 and
+[Validation](https://vndz2rjydk-lab.github.io/dcflow_public/validation/).
 
 Code: `src/dcflow/model/tsallis.py`, `ModulatedPDMPSimulator` in `src/dcflow/solvers/trajectories.py`,
 `src/dcflow/analysis/spectra.py`, `experiments/tsallis_modulated.py`, `experiments/validation_cern_protons.py`,
@@ -185,6 +188,7 @@ criteria:
 | Affine drift (Tsallis) and Markov-modulated rates | `model/tsallis.py` | `experiments/tsallis_modulated.py`, `experiments/tsallis_sphere_3d.py` |
 
 All paths are relative to `src/dcflow/` and the project root, respectively.
+<!-- --8<-- [end:overview] -->
 
 ## Installation
 
@@ -261,11 +265,16 @@ docs/            MkDocs documentation
 Dr. Bruns, [vndz2rjydk@icloud.com](mailto:vndz2rjydk@icloud.com).
 Questions, comments and ideas for applications are welcome.
 
+<!-- --8<-- [start:citation] -->
 ## Citation
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
 
 If you use this software, please cite it via its DOI
 [10.5281/zenodo.25574347](https://doi.org/10.5281/zenodo.25574347) (archived on Zenodo). GitHub also
-shows a "Cite this repository" button based on [`CITATION.cff`](CITATION.cff).
+shows a "Cite this repository" button based on
+[`CITATION.cff`](https://github.com/vndz2rjydk-lab/dcflow_public/blob/main/CITATION.cff).
+<!-- --8<-- [end:citation] -->
 
 ## License
 
