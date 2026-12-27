@@ -1,50 +1,60 @@
 name: GitHub Pages
 
-# Veröffentlicht die von yosida_planar.yml und tsallis_sphere.yml erzeugten Ansichten (docs/interactive/) samt Startseite
-# pages/index.html als GitHub Pages. Rechnet nichts selbst.
-# Läuft nur im öffentlichen Repo dcflow_public, nicht im privaten Hauptrepo:
-#   https://vndz2rjydk-lab.github.io/dcflow_public/
+# Baut die MkDocs-Dokumentation (mkdocs.yml, docs/) bei jedem Push und veröffentlicht sie als GitHub Pages.
+# Die von yosida_planar.yml und tsallis_sphere.yml erzeugten Ansichten (docs/interactive/) kopiert MkDocs
+# mit; die Startseite pages/index.html liegt unter /interactive/. Rechnet nichts selbst.
+#
+# Gebaut wird in jedem Repo (fängt kaputte Doku auch im privaten Hauptrepo ab), veröffentlicht nur im
+# öffentlichen Repo dcflow_public:
+#   https://vndz2rjydk-lab.github.io/dcflow_public/              (Dokumentation)
+#   https://vndz2rjydk-lab.github.io/dcflow_public/interactive/  (Ansichten auf S²)
 # Einmalig nötig in dcflow_public: Settings → Pages → Source: „GitHub Actions".
+#
+# Formeln: pymdownx.arithmatex + MathJax 3 (docs/javascripts/mathjax.js, MathJax vom CDN) – im Browser
+# gerendert, also genau wie bei `mkdocs serve` lokal.
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "docs/interactive/**"
-      - "pages/**"
-      - ".github/workflows/pages.yml"
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    if: github.repository == 'vndz2rjydk-lab/dcflow_public'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Seite zusammenstellen
-        run: |
-          mkdir -p _site
-          cp pages/index.html _site/
-          cp docs/interactive/yosida_planar_sphere_3d.html docs/interactive/yosida_planar_summary.txt _site/
-          # Tsallis-Ansicht (tsallis_sphere.yml); fehlt sie noch, zeigt die Startseite einen Hinweis
-          for f in tsallis_sphere_3d.html tsallis_sphere_3d_summary.txt; do
-            if [ -f "docs/interactive/$f" ]; then cp "docs/interactive/$f" _site/; fi
-          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: MkDocs installieren
+        run: pip install ".[docs]"
+
+      # --strict: Warnungen (kaputte Links, fehlende Seiten, mkdocstrings-Fehler) brechen den Build ab
+      - name: Dokumentation bauen
+        run: mkdocs build --strict
+
+      - name: Startseite der Ansichten
+        run: cp pages/index.html site/interactive/index.html
 
       - uses: actions/upload-pages-artifact@v3
+        if: github.repository == 'vndz2rjydk-lab/dcflow_public' && github.ref == 'refs/heads/main'
         with:
-          path: _site
+          path: site
 
   deploy:
     needs: build
+    if: github.repository == 'vndz2rjydk-lab/dcflow_public' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

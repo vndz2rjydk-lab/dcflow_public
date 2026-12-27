@@ -2,6 +2,10 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
+CLAUDE.md
+schroedinger.txt
+quantum.txt
+local_experiments/
 data/*
 !data/.gitkeep
 results/*

@@ -1,5 +1,7 @@
 site_name: dcflow
 site_description: Yosida semigroup as a PDMP – Dirac combs, RKHS, Wasserstein, ergodicity
+# needed by Material's instant navigation (and canonical links) on GitHub Pages
+site_url: https://vndz2rjydk-lab.github.io/dcflow_public/
 docs_dir: docs
 site_dir: site
 

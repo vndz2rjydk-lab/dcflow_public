@@ -19,7 +19,7 @@ abstract: >-
   diffusion, a damped quantum oscillator with reset, and a proton in a double
   well, each checked against exact reference solutions. A potential use case
   is the formation of power-law cosmic-ray spectra by Fermi acceleration with
-  particle escape (leaky-box model).
+  particle escape (leaky-box model). 
 keywords:
   - cosmic rays
   - Fermi acceleration
