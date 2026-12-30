@@ -2,6 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-3d9741)](https://vndz2rjydk-lab.github.io/dcflow_public/)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7079--0511-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7079-0511)
 
 **Documentation:** <https://vndz2rjydk-lab.github.io/dcflow_public/>
 
@@ -260,7 +261,8 @@ docs/            MkDocs documentation
 
 ## Contact
 
-Dr. Bruns, [vndz2rjydk@icloud.com](mailto:vndz2rjydk@icloud.com).
+Dr. Bruns, [vndz2rjydk@icloud.com](mailto:vndz2rjydk@icloud.com),
+ORCID [0009-0003-7079-0511](https://orcid.org/0009-0003-7079-0511).
 Questions, comments and ideas for applications are welcome.
 
 <!-- --8<-- [start:citation] -->

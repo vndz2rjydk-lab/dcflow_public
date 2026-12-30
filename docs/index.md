@@ -1,6 +1,7 @@
 # dcflow
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7079--0511-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7079-0511)
 
 Numerical study of a **Yosida semigroup as a piecewise deterministic Markov process (PDMP)**.
 Measures are represented as **Dirac combs** in the space \(\mathcal M(\mathbb R)\) (predual \(C_0(\mathbb R)\))
@@ -85,7 +86,8 @@ print(paths[:, -1].mean(), stationary_mean(g))
 
 ## Contact
 
-Dr. Bruns, [vndz2rjydk@icloud.com](mailto:vndz2rjydk@icloud.com).
+Dr. Bruns, [vndz2rjydk@icloud.com](mailto:vndz2rjydk@icloud.com),
+ORCID [0009-0003-7079-0511](https://orcid.org/0009-0003-7079-0511).
 Questions, comments and ideas for applications are welcome.
 
 ## Citation

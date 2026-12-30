@@ -4,7 +4,9 @@ title: "dcflow: Ergodicity of a Yosida semigroup as a piecewise deterministic Ma
 type: software
 authors:
   - family-names: Bruns
+    given-names: Philipp
     email: vndz2rjydk@icloud.com
+    orcid: "https://orcid.org/0009-0003-7079-0511"
 version: 0.1.0
 doi: 10.5281/zenodo.25574347
 date-released: 2026-12-23
