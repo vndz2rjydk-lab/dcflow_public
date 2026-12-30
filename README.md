@@ -3,6 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-3d9741)](https://vndz2rjydk-lab.github.io/dcflow_public/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7079--0511-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7079-0511)
+[![JOSS status](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3/status.svg)](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3)
 
 **Documentation:** <https://vndz2rjydk-lab.github.io/dcflow_public/>
 
@@ -269,9 +270,12 @@ Questions, comments and ideas for applications are welcome.
 ## Citation
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
+[![JOSS status](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3/status.svg)](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3)
 
 If you use this software, please cite it via its DOI
-[10.5281/zenodo.25574347](https://doi.org/10.5281/zenodo.25574347) (archived on Zenodo). GitHub also
+[10.5281/zenodo.25574347](https://doi.org/10.5281/zenodo.25574347) (archived on Zenodo). A paper describing the
+software has been submitted to the [Journal of Open Source Software](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3)
+and is under review. GitHub also
 shows a "Cite this repository" button based on
 [`CITATION.cff`](https://github.com/vndz2rjydk-lab/dcflow_public/blob/main/CITATION.cff).
 <!-- --8<-- [end:citation] -->

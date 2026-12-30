@@ -2,6 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25574347.svg)](https://doi.org/10.5281/zenodo.25574347)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7079--0511-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-7079-0511)
+[![JOSS status](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3/status.svg)](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3)
 
 Numerical study of a **Yosida semigroup as a piecewise deterministic Markov process (PDMP)**.
 Measures are represented as **Dirac combs** in the space \(\mathcal M(\mathbb R)\) (predual \(C_0(\mathbb R)\))
@@ -92,8 +93,12 @@ Questions, comments and ideas for applications are welcome.
 
 ## Citation
 
+[![JOSS status](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3/status.svg)](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3)
+
 If you use this software, please cite it via its DOI
-[10.5281/zenodo.25574347](https://doi.org/10.5281/zenodo.25574347) (archived on Zenodo).
+[10.5281/zenodo.25574347](https://doi.org/10.5281/zenodo.25574347) (archived on Zenodo). A paper describing the
+software has been submitted to the [Journal of Open Source Software](https://joss.theoj.org/papers/5b61a0b143cbd8ffd845955306c3a7d3)
+and is under review.
 
 ## Building the documentation
 
